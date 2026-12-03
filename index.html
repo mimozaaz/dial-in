@@ -399,6 +399,62 @@ html[data-role="tools"] #v-tools .subnav button:is([data-go="timer"],[data-go="f
 html[data-role="tools"] .bnav .in{grid-template-columns:1fr;max-width:200px}
 html[data-role="log"] .bnav a:not([data-tab="log"]){display:none}html[data-role="log"] .bnav .in{grid-template-columns:1fr;max-width:200px}
 .logout{display:none}html[data-role] .logout{display:flex}
+
+/* ---- global search (v99) ---- */
+.gs-fab{display:none;position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:21;width:54px;height:54px;border-radius:50%;border:0;background:var(--accent);color:#fff;place-items:center;box-shadow:0 6px 18px rgb(0 0 0/.22);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .18s,opacity .18s}
+.gs-fab svg{width:24px;height:24px}
+.gs-fab:active{transform:scale(.94)}
+html[data-role="full"] .gs-fab{display:grid}
+body.kb .gs-fab,body.gs-on .gs-fab{opacity:0;pointer-events:none;transform:scale(.8)}
+body.gs-on{overflow:hidden}
+.gs{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px))}
+.gs[hidden]{display:none}
+.gs-in{width:100%;max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:10px;min-height:0;flex:1}
+.gs-top{display:flex;gap:8px;align-items:center}
+.gs-top input[type=search]{flex:1;min-width:0;font-size:17px;padding:12px 14px;border-radius:14px;background:var(--surface)}
+.gs-top button{font:inherit;font-size:16px;font-weight:600;border:0;background:none;color:var(--accent);padding:10px 4px;min-height:44px;cursor:pointer}
+.gs-scope{display:flex;gap:8px}
+.gs-scope button{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;color:var(--fg);font:inherit;font-size:14px;font-weight:500;min-height:38px}
+.gs-scope button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:600}
+.gs-res{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
+.gs-h{display:flex;justify-content:space-between;align-items:baseline;margin:14px 2px 8px;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.gs-h:first-child{margin-top:4px}
+.gs-list{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.gs-it{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--fg);background:none;border:0;border-top:1px solid var(--line);padding:12px 14px;min-height:60px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gs-it:first-child{border-top:0}
+.gs-it:active{background:var(--sunk)}
+.gs-ic{flex:0 0 36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:var(--sunk)}
+.gs-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.gs-b b{font-size:15.5px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gs-b small{font-size:12.5px;color:var(--muted);line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gs-b small b{font-size:inherit;color:var(--fg)}
+.gs-n{flex:0 0 auto;text-align:right;font-family:var(--mono);font-size:13px;font-weight:700;line-height:1.3;color:var(--accent)}
+.gs-n span{display:block;color:var(--muted);font-weight:600;font-size:11.5px}
+.gs-more{display:block;width:100%;font:inherit;font-size:14px;font-weight:600;color:var(--accent);background:none;border:0;border-top:1px solid var(--line);padding:12px;min-height:44px;cursor:pointer}
+.gs-sug{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.gs-sug button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.gs-empty{text-align:center;padding:36px 12px;color:var(--muted)}
+.rc{scroll-margin-top:calc(var(--subnav-h,0px) + 14px)}
+@keyframes gsHit{0%,60%{box-shadow:0 0 0 3px var(--accent);border-color:var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
+.gs-hit{animation:gsHit 2.2s ease-out}
+.r-find{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.r-find .qrow{display:flex;gap:8px;align-items:center}
+.r-find .qrow input[type=search]{flex:1;min-width:0;font-size:16px;padding:11px 14px;border-radius:12px;background:var(--surface)}
+.r-find .qrow .chip{flex:0 0 auto;font-size:13px}
+.r-find .row{gap:10px;margin:0}
+.r-find .row{display:grid!important;grid-template-columns:1.25fr 1fr}.r-find .row>label.f{margin:0;grid-column:auto!important;min-width:0}.r-find select{width:100%;min-width:0}
+#r-clear{align-self:flex-start;font:inherit;font-size:13.5px;font-weight:600;color:var(--accent);background:none;border:0;padding:4px 2px;cursor:pointer}
+#r-filter{flex-wrap:nowrap!important}
+.r-comp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--sunk);border-radius:14px;padding:4px;margin-bottom:12px}
+.r-comp button{font:inherit;font-size:14.5px;font-weight:600;border:0;background:none;color:var(--muted);border-radius:11px;padding:8px 4px;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.r-comp button small{font-size:11.5px;font-weight:600;opacity:.75;font-family:var(--mono)}
+.r-comp button[aria-pressed="true"]{background:var(--surface);color:var(--accent);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.rt-calc{margin:0 0 14px}
+.rt-calc summary{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--ink2);padding:8px 14px;min-height:38px;border:1px solid var(--line);border-radius:999px;background:var(--surface);list-style:none;cursor:pointer}
+.rt-calc summary::-webkit-details-marker{display:none}
+.rt-calc[open]{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.rt-calc[open] summary{border:0;padding:0;min-height:0;background:none}
+#r-filter button small{font-family:var(--mono);font-size:12px;opacity:.7;margin-left:4px}
 </style>
 
 <div id="gate" hidden><form id="gate-f" autocomplete="on">
@@ -427,6 +483,13 @@ html[data-role="log"] .bnav a:not([data-tab="log"]){display:none}html[data-role=
     <a href="#tools" data-tab="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7"/><path d="M12 13.5V9.5M9.5 3h5M18 6.5l1.3-1.3"/></svg><span>ชง</span></a>
     <a href="#log" data-tab="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16h-11a2 2 0 0 1-2-2v-14a1 1 0 0 1 1-1z"/><path d="M5.5 18.5a2 2 0 0 1 2-2h11M9 8h6M9 11.5h4"/></svg><span>สมุด</span></a>
   </div></nav>
+
+  <button type="button" class="gs-fab" id="gs-open" aria-label="ค้นหาสูตรชงและสูตรน้ำ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20.5 20.5"/></svg></button>
+  <div class="gs" id="gs" hidden role="dialog" aria-modal="true" aria-label="ค้นหาสูตร"><div class="gs-in">
+    <div class="gs-top"><input id="gs-q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ค้นสูตรชง สูตรน้ำ: ชื่อ ประเทศ ปี เมล็ด…" aria-label="ค้นหา"><button type="button" id="gs-x">ปิด</button></div>
+    <div class="gs-scope" role="group" aria-label="ค้นในหมวด" id="gs-scope"><button type="button" data-s="all" aria-pressed="true">ทั้งหมด</button><button type="button" data-s="r" aria-pressed="false">☕ สูตรชง</button><button type="button" data-s="w" aria-pressed="false">💧 สูตรน้ำ</button></div>
+    <div class="gs-res" id="gs-res" aria-live="polite"></div>
+  </div></div>
 
   <!-- ============ GRIND ============ -->
   <section id="v-grind" data-view="grind">
@@ -1167,24 +1230,20 @@ html[data-role="log"] .bnav a:not([data-tab="log"]){display:none}html[data-role=
     <h2>สูตรชง</h2>
     <div class="subnav" role="group" aria-label="สูตรและอุปกรณ์"><a href="#recipes" aria-current="true">สูตรแชมป์</a><a href="#brewers">อุปกรณ์ชง</a><a href="#perme">กระดาษ Perme</a></div>
     <p class="sub">สูตรที่ชนะ World AeroPress Championship และ World Brewers Cup เรียบเรียงใหม่เป็นพารามิเตอร์และลำดับเวลา กด "แปลงค่าบด" เพื่อดูว่าเครื่องเราต้องตั้งเท่าไร</p>
-    <div class="panel row" style="align-items:flex-end;margin-bottom:16px">
+    <div class="r-find">
+      <div class="qrow"><input id="r-q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ค้น: ไต้หวัน, 2026, Geisha, C40…" aria-label="ค้นสูตรชง"><span class="chip acc" id="r-count"></span></div>
+    </div>
+    <div class="r-comp" role="group" aria-label="ประเภทการแข่ง" id="r-comp"></div>
+    <div class="seg" role="group" aria-label="ระดับ" id="r-filter"></div>
+    <div class="r-find"><div class="row">
+      <label class="f"><span class="k">ประเทศ</span><select id="r-cty"></select></label>
+      <label class="f"><span class="k">เครื่องบดที่แชมป์ใช้</span><select id="r-grinder"></select></label>
+    </div><button type="button" id="r-clear" hidden>ล้างการค้นและตัวกรองทั้งหมด</button></div>
+    <details class="rt-calc"><summary>คิดน้ำจากอัตราส่วน</summary><div class="row" style="align-items:flex-end;margin-top:10px">
       <label class="f"><span class="k">กาแฟ (g)</span><input id="rt-dose" type="number" min="1" step="0.1" value="18"></label>
       <label class="f"><span class="k">อัตราส่วน 1 :</span><input id="rt-ratio" type="number" min="1" step="0.1" value="15"></label>
       <div style="flex:1 1 160px"><div class="note">น้ำที่ต้องใช้</div><div class="grams" id="rt-water">—</div></div>
-    </div>
-    <div class="seg" role="group" aria-label="กรองสูตร" id="r-filter" style="margin-bottom:16px;flex-wrap:wrap">
-      <button type="button" data-f="all" aria-pressed="true">ทั้งหมด</button>
-      <button type="button" data-f="wac" aria-pressed="false">แชมป์ AeroPress</button>
-      <button type="button" data-f="wbrc" aria-pressed="false">แชมป์ Brewers Cup</button>
-      <button type="button" data-f="byp" aria-pressed="false">ชงเข้มแล้วเจือ</button>
-      <button type="button" data-f="nat" aria-pressed="false">แชมป์ระดับประเทศ</button>
-      <button type="button" data-f="classic" aria-pressed="false">สูตรคลาสสิก</button>
-      <button type="button" data-f="asia" aria-pressed="false">🇨🇳🇲🇾 จีน · มาเลเซีย</button>
-      <button type="button" data-f="ori" aria-pressed="false">ORIGAMI CUP</button>
-      <button type="button" data-f="th" aria-pressed="false">🇹🇭 ไทย</button>
-      <button type="button" data-f="perme" aria-pressed="false">กระดาษ Perme</button>
-    </div>
-    <label class="f" style="max-width:360px;margin-bottom:16px"><span class="k">เครื่องบดที่แชมป์ใช้</span><select id="r-grinder"></select></label>
+    </div></details>
     <div class="cards" id="rc-list"></div>
   </section>
 
@@ -1263,6 +1322,10 @@ html[data-role="log"] .bnav a:not([data-tab="log"]){display:none}html[data-role=
 (function(){
 "use strict";
 const $=s=>document.querySelector(s);
+/* ---------- Search helpers (v99) ---------- */
+const QAL={'ไทย':['thailand','thai'],'ไต้หวัน':['taiwan'],'ไทเป':['taipei'],'ญี่ปุ่น':['japan'],'จีน':['china','chinese'],'เกาหลี':['korea'],'มาเลเซีย':['malaysia'],'มาเล':['malaysia'],'ฮ่องกง':['hong kong'],'สิงคโปร์':['singapore'],'อินโดนีเซีย':['indonesia'],'อินโด':['indonesia'],'ฟิลิปปินส์':['philippine'],'เวียดนาม':['vietnam'],'ลาว':['lao'],'อินเดีย':['india'],'เนปาล':['nepal'],'ปากีสถาน':['pakistan'],'สวิส':['swiss','switzerland'],'สวิตเซอร์แลนด์':['swiss','switzerland'],'swiss':['switzerland'],'switzerland':['swiss'],'เยอรมัน':['german'],'เยอรมนี':['german'],'ฝรั่งเศส':['france','french'],'อังกฤษ':['uk ','united kingdom','british'],'เบลเยียม':['belgi'],'เนเธอร์แลนด์':['dutch','netherlands'],'ฮอลแลนด์':['dutch','netherlands'],'โปแลนด์':['polish','poland'],'เดนมาร์ก':['danish','denmark'],'สวีเดน':['swed'],'นอร์เวย์':['norw'],'ฟินแลนด์':['finn'],'ฮังการี':['hungar'],'โปรตุเกส':['portug'],'กรีซ':['greece','hellenic'],'ออสเตรีย':['austria'],'อเมริกา':['usa','us ','american'],'สหรัฐ':['usa','us ','american'],'แคนาดา':['canada'],'เม็กซิโก':['mexic'],'บราซิล':['brazil'],'โคลอมเบีย':['colombia'],'ปานามา':['panama'],'คอสตาริกา':['costa rica'],'กัวเตมาลา':['guatemala'],'ฮอนดูรัส':['hondur'],'เปรู':['peru'],'โบลิเวีย':['bolivia'],'เอกวาดอร์':['ecuador'],'ชิลี':['chile'],'อาร์เจนตินา':['argentin'],'เอธิโอเปีย':['ethiopia'],'เคนยา':['kenya'],'เยเมน':['yemen'],'ออสเตรเลีย':['australia'],'นิวซีแลนด์':['new zealand'],'ซาอุ':['saudi'],'ดูไบ':['uae'],'ตุรกี':['turk'],'เกอิชา':['geisha','gesha'],'เกชา':['geisha','gesha'],'geisha':['gesha'],'gesha':['geisha'],'เนเชอรัล':['natural'],'วอช':['washed'],'ฮันนี่':['honey'],'แอโรเพรส':['aeropress'],'แอโร':['aeropress'],'ออริกามิ':['origami'],'โลก':['world'],'แชมป์โลก':['world']};
+const qNorm=s=>String(s==null?'':s).replace(/<[^>]+>/g,' ').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+function qMatch(q,hay){const h=qNorm(hay)+' ';return qNorm(q).split(/\s+/).filter(Boolean).every(t=>h.includes(t)||(QAL[t]||[]).some(a=>h.includes(a)))}
 const fmt=(n,d=1)=>Number.isFinite(n)?(+n.toFixed(d)).toLocaleString('en-US',{maximumFractionDigits:d}):'—';
 
 /* ---------- Grinders: µm of burr travel per click ---------- */
@@ -1820,6 +1883,7 @@ function chWaterText(w){const u=w.d?['หยด',w.d]:w.g?['g',w.g]:w.gL?['g/L',
   const parts=Object.entries(u[1]).map(([k,v])=>`${apName(k)} <b>${fx(v)}</b>`).join(' + ');
   return `${parts} ${u[0]} · น้ำ ${w.vol>=1000?fx(w.vol/1000)+' L':w.vol+' ml'}${w.bn?' '+w.bn:''}${w.ppm?' · <b>'+w.ppm+' ppm</b>':''}`;}
 let chF='all',chCur=null;
+function chHay(e){return [e.who,e.info2,e.at,e.yr,CAT[e.cat],e.pl,e.x,e.info,...(e.cf||[]).flatMap(c=>[c.c,c.farm,c.v,c.p]),...(e.w||[]).flatMap(w=>[w.lb,w.bn,...Object.keys(w.d||w.g||w.gL||w.ppmE||w.r||{}).flatMap(k=>[k,apName(k)])])].filter(v=>v!=null).join(' ')}
 function chKeys(e){return new Set((e.cf||[]).map(c=>c.k).filter(Boolean))}
 function renderCh(){const q=($('#ch-q').value||'').trim().toLowerCase();
   const list=CH.map((e,i)=>({e,i})).filter(({e})=>{
@@ -1828,14 +1892,14 @@ function renderCh(){const q=($('#ch-q').value||'').trim().toLowerCase();
     if(chF==='th'&&!(e.at==='Thailand'||(e.cf||[]).some(c=>c.c==='Thailand')))return false;
     if('nwhf'.includes(chF)&&chF.length===1&&!chKeys(e).has(chF))return false;
     if(chF==='guide'&&e.cat!=='guide')return false;
-    if(q){const s=[e.who,e.at,e.yr,CAT[e.cat],e.x,e.info,...(e.cf||[]).flatMap(c=>[c.c,c.farm,c.v,c.p]),...(e.w||[]).flatMap(w=>Object.keys(w.d||w.g||w.gL||w.ppmE||w.r||{}))].join(' ').toLowerCase();if(!s.includes(q))return false}
+    if(q&&!qMatch(q,chHay(e)))return false;
     return true});
   $('#ch-count').textContent=list.length+' สูตร';
   $('#ch-list').innerHTML=list.map(({e,i})=>{
     const comp=e.cat==='guide'?'':`<span class="chip">${FLAG[e.at]||''} ${e.at==='World'?'ระดับโลก':e.at} ${e.yr}</span><span class="chip">${e.pl||'แชมป์'}</span>`;
     const cf=(e.cf||[]).map(c=>`<div class="ch-cf">☕ ${c.c?FLAG[c.c]+' '+c.c:'<span style="color:var(--muted)">ไม่ระบุประเทศ</span>'}${c.cs?`<span class="cs-flag" title="${c.cs==2?'ข้อมูลจากแหล่งอื่นที่ไม่ใช่หน้า APAX':'ต้นทางบอกแค่ชื่อฟาร์ม/ผู้ผลิต ประเทศเติมจากข้อมูลของฟาร์ม'}">${c.cs==2?'แหล่งอื่น':'อ้างจากฟาร์ม'}</span>`:''}${c.farm?' · '+c.farm:''}${c.v?' · '+c.v:''}${c.p?' · <b>'+c.p+'</b>':' · <span style="color:var(--muted)">ต้นทางไม่บอกโพรเซส</span>'}</div>`).join('');
     const ws=(e.w||[]).map((w,j)=>`<div class="ch-w"><div>💧 ${w.lb?'<b>'+w.lb+':</b> ':''}${chWaterText(w)}</div><button class="btn" type="button" data-ch="${i}" data-w="${j}">ใช้${w.lb?' '+w.lb:'สูตรนี้'}</button></div>`).join('');
-    return `<article class="rc ch"><div class="meta"><span class="chip acc">${CAT[e.cat]}</span>${comp}</div>
+    return `<article class="rc ch" data-chi="${i}"><div class="meta"><span class="chip acc">${CAT[e.cat]}</span>${comp}</div>
     <h3>${e.who}${e.info2?' <span style="font-weight:400;color:var(--muted);font-size:14px">· '+e.info2+'</span>':''}</h3>${cf}${ws}
     ${e.info?`<div class="note">🔒 ${e.info}</div>`:''}${e.x?`<div class="note">${e.x}</div>`:''}
     ${e.src?`<a class="note ch-src" href="${/^https?:/.test(e.src)?e.src:HOF+e.src}" target="_blank" rel="noopener">${/^https?:/.test(e.src)?'อ่านต้นทาง ↗':'อ่านต้นทางที่ APAX ↗'}</a>`:''}</article>`}).join('')||'<div class="note">ไม่เจอสูตรที่ตรง ลองคำอื่น</div>';}
@@ -2687,7 +2751,7 @@ const doseOf=i=>{const b=baseDose(R[i]);return b&&rDose[i]?rDose[i]:(b&&R[i].def
 const facOf=i=>{const b=baseDose(R[i]);return b?doseOf(i)/b:1};
 const rnd=v=>v>=10?String(Math.round(v)):String(Math.round(v*10)/10);
 function scaleTxt(t,f){if(f===1||t==null)return t;return String(t).replace(/(\d+(?:\.\d+)?)(\s*[–-]\s*(\d+(?:\.\d+)?))?(\s*)(g|ml)(?![\/\w])/g,(all,a,rng,b,sp,u)=>rnd(+a*f)+(rng?rng.replace(b,rnd(+b*f)):'')+sp+u)}
-function rcCard({r,i}){return `<article class="rc">
+function rcCard({r,i}){return `<article class="rc" data-ri="${i}">
   <div class="meta"><span class="chip acc">${r.t}</span><span class="chip">${r.dev}</span><span class="chip">⚙ ${r.gr}</span></div>
   <h3>${r.who}</h3>
   ${(()=>{const b=baseDose(r);if(!b)return '';const d=doseOf(i),f=facOf(i);return `<div class="dose" data-dose="${i}"><span class="k">ปรับปริมาณกาแฟ</span><button type="button" data-dd="-1" aria-label="ลด 1 g">−</button><input type="number" inputmode="decimal" min="1" max="200" step="0.5" value="${+d.toFixed(1)}" aria-label="กาแฟ (กรัม)"><span class="u">g</span><button type="button" data-dd="1" aria-label="เพิ่ม 1 g">+</button>${f!==1?`<span class="dose-f">×${f.toFixed(2)} จากสูตร ${b} g</span>`:''}${rDose[i]?`<button type="button" class="dose-r" data-dr>คืนค่า</button>`:''}</div>`})()}
@@ -2696,13 +2760,55 @@ function rcCard({r,i}){return `<article class="rc">
   <details class="steps-d"><summary>ขั้นตอน ${r.steps.length} สเต็ป</summary><ol class="steps">${r.steps.map(s=>`<li><span class="t">${s[0]}</span><span>${hlStep(scaleTxt(s[1],facOf(i)))}</span></li>`).join('')}</ol></details>
   <div class="card-actions"><button class="btn act-main" type="button" data-timer="${i}">จับเวลาสูตรนี้</button>${doseOf(i)?`<button class="btn" type="button" data-cut="${i}">🎯 เป้า EY</button>`:''}${r.conv?`<button class="btn" type="button" data-conv="${i}">แปลงค่าบด</button>`:''}</div>${r.src?`<a class="note ch-src" href="${r.src}" target="_blank" rel="noopener">ที่มา ↗</a>`:''}${r.src2t?`<span class="note ch-src" style="display:block">✓ ${r.src2t}</span>`:''}
 </article>`}
-function renderRecipes(){const gsel=$('#r-grinder').value;$('#rc-list').innerHTML=R.map((r,i)=>({r,i})).filter(x=>(rFilter==='all'||(rFilter==='asia'?['cn','my','hk'].includes(x.r.reg):rFilter==='th'?(x.r.reg==='th'||/ไทย/.test(x.r.who)):(rFilter==='byp'?isByp(x.r):rFilter==='perme'?(x.r.pm||x.r.cat==='perme'):x.r.cat===rFilter)))&&(!gsel||x.r.gr===gsel)).map(rcCard).join('')+(rFilter==='asia'?ASIA_DIR:rFilter==='ori'?ORI_DIR:'');{const pm=document.getElementById('pm-list');if(pm)pm.innerHTML=R.map((r,i)=>({r,i})).filter(x=>x.r.pm||x.r.cat==='perme').map(rcCard).join('');}}
+const RCAT={wac:'World AeroPress แชมป์โลก',wbrc:'World Brewers Cup แชมป์โลก',nat:'แชมป์ระดับประเทศ national',ori:'ORIGAMI CUP',classic:'สูตรคลาสสิก classic',byp:'ชงเข้มแล้วเจือ bypass',perme:'Perme'};
+const CT=[['Thailand','ไทย','🇹🇭','Thailand|Thai'],['Taiwan','ไต้หวัน','🇹🇼','Taiwanese|Taiwan'],['Japan','ญี่ปุ่น','🇯🇵','Japanese|Japan|Tokyo'],['China','จีน','🇨🇳','Chinese|China'],['South Korea','เกาหลีใต้','🇰🇷','South Korean|Korea'],['Hong Kong','ฮ่องกง','🇭🇰','Hong Kong'],['Malaysia','มาเลเซีย','🇲🇾','Malaysian|Malaysia'],['Singapore','สิงคโปร์','🇸🇬','Singapore'],['Indonesia','อินโดนีเซีย','🇮🇩','Indonesian'],['Philippines','ฟิลิปปินส์','🇵🇭','Philippine'],['Laos','ลาว','🇱🇦','Laotian'],['India','อินเดีย','🇮🇳','Indian'],['Nepal','เนปาล','🇳🇵','Nepali'],['Pakistan','ปากีสถาน','🇵🇰','Pakistan'],['Maldives','มัลดีฟส์','🇲🇻','Maldives'],['Australia','ออสเตรเลีย','🇦🇺','Australian|Australia'],['New Zealand','นิวซีแลนด์','🇳🇿','New Zealand'],['USA','สหรัฐฯ','🇺🇸','US|USA'],['Canada','แคนาดา','🇨🇦','Canada'],['Puerto Rico','เปอร์โตริโก','🇵🇷','Puerto Rican'],['Mexico','เม็กซิโก','🇲🇽','Mexican|Mexico'],['Honduras','ฮอนดูรัส','🇭🇳','Honduras'],['Costa Rica','คอสตาริกา','🇨🇷','Costa Rican'],['Panama','ปานามา','🇵🇦','Panama'],['Colombia','โคลอมเบีย','🇨🇴','Colombian'],['Venezuela','เวเนซุเอลา','🇻🇪','Venezuelan'],['Ecuador','เอกวาดอร์','🇪🇨','Ecuador'],['Peru','เปรู','🇵🇪','Peruvian'],['Bolivia','โบลิเวีย','🇧🇴','Bolivian'],['Brazil','บราซิล','🇧🇷','Brazilian'],['Chile','ชิลี','🇨🇱','Chilean'],['Argentina','อาร์เจนตินา','🇦🇷','Argentinian'],['Uruguay','อุรุกวัย','🇺🇾','Uruguay'],['UK','อังกฤษ','🇬🇧','UK'],['Netherlands','เนเธอร์แลนด์','🇳🇱','Dutch'],['Belgium','เบลเยียม','🇧🇪','Belgian|Belgium'],['Luxembourg','ลักเซมเบิร์ก','🇱🇺','Luxembourg'],['Germany','เยอรมนี','🇩🇪','German'],['Austria','ออสเตรีย','🇦🇹','Austrian'],['Switzerland','สวิตเซอร์แลนด์','🇨🇭','Swiss'],['Denmark','เดนมาร์ก','🇩🇰','Danish'],['Sweden','สวีเดน','🇸🇪','Swedish'],['Poland','โปแลนด์','🇵🇱','Polish'],['Hungary','ฮังการี','🇭🇺','Hungarian'],['Estonia','เอสโตเนีย','🇪🇪','Estonian'],['Bulgaria','บัลแกเรีย','🇧🇬','Bulgarian'],['Romania','โรมาเนีย','🇷🇴','Romanian'],['Greece','กรีซ','🇬🇷','Hellenic'],['Portugal','โปรตุเกส','🇵🇹','Portuguese'],['Spain','สเปน','🇪🇸','Spanish'],['Turkey','ตุรกี','🇹🇷','Turkish'],['Azerbaijan','อาเซอร์ไบจาน','🇦🇿','Azerbaijani'],['Saudi Arabia','ซาอุฯ','🇸🇦','Saudi Arabian'],['UAE','UAE','🇦🇪','UAE'],['Qatar','กาตาร์','🇶🇦','Qatar'],['Bahrain','บาห์เรน','🇧🇭','Bahraini'],['Oman','โอมาน','🇴🇲','Omani|Oman'],['Jordan','จอร์แดน','🇯🇴','Jordan'],['Iraq','อิรัก','🇮🇶','Iraqi'],['Egypt','อียิปต์','🇪🇬','Egyptian'],['Morocco','โมร็อกโก','🇲🇦','Moroccan'],['South Africa','แอฟริกาใต้','🇿🇦','South African'],['Finland','ฟินแลนด์','🇫🇮','Finnish'],['France','ฝรั่งเศส','🇫🇷','French'],['Belarus','เบลารุส','🇧🇾','Belarusian'],['Slovakia','สโลวาเกีย','🇸🇰','Slovak'],['Kuwait','คูเวต','🇰🇼','Kuwaiti']];
+const CTK={};CT.forEach(c=>CTK[c[0]]=c);
+function rDerive(r){
+  const t=r.t||'',other=['classic','byp','perme'].includes(r.cat);
+  const ap=/aeropress|^WAC/i.test(t)||(!other&&/aeropress/i.test(r.dev));
+  r._comp=other?'oth':ap?'ap':'brew';
+  r._lvl=other?r.cat:/^(WAC|WBrC)\b/.test(t)?'world':/^ORIGAMI CUP/.test(t)?'ori':'nat';
+  const cc=new Set();
+  const head=t.replace(/^ORIGAMI CUP\s+/,'').split(/\s+(?:AeroPress|Brewers Cup|20\d\d)\b/)[0].trim();
+  if(r._lvl!=='world'&&!other)for(const c of CT){if(c[3].split('|').some(a=>a===head)){cc.add(c[0]);break}}
+  const m=(r.who||'').match(/\(([^)]*)\)/);
+  if(m){const w=m[1].replace(/^ชาว/,'');for(const c of CT){if(w.startsWith(c[1])||w.startsWith(c[1].replace('ฯ',''))){cc.add(c[0]);break}}}
+  if(!cc.size&&r._lvl==='world'){/* nothing */}
+  r._cc=[...cc];}
+R.forEach(rDerive);
+const RREG={cn:'China จีน',my:'Malaysia มาเลเซีย',hk:'Hong Kong ฮ่องกง',th:'Thailand ไทย',sg:'Singapore สิงคโปร์'};
+function rHay(r){return [r.who,r.t,r.dev,r.gr,r.grind,r.bean,RCAT[r.cat],RREG[r.reg],...(r._cc||[]).flatMap(k=>[k,CTK[k][1]]),...(r.spec||[]).flat()].filter(v=>v!=null).join(' ')}
+const RCOMP=[['ap','AeroPress'],['brew','Brewer'],['oth','สูตรอื่นๆ'],['all','ทั้งหมด']];
+const RLVL={ap:[['all','ทั้งหมด'],['world','แชมป์โลก'],['nat','ระดับประเทศ']],brew:[['all','ทั้งหมด'],['world','แชมป์โลก'],['nat','ระดับประเทศ'],['ori','ORIGAMI']],oth:[['all','ทั้งหมด'],['classic','สูตรคลาสสิก'],['byp','ชงเข้มแล้วเจือ'],['perme','กระดาษ Perme']],all:[['all','ทั้งหมด']]};
+let rComp=store.get('rcomp','ap');if(!RLVL[rComp])rComp='ap';let rLvl='all';
+const rCompOk=r=>rComp==='all'||r._comp===rComp,rLvlOk=r=>rLvl==='all'||r._lvl===rLvl;
+function setRFilter(){rComp='all';rLvl='all';$('#r-cty').value=''}
+function renderRecipes(){const gsel=$('#r-grinder').value,q=($('#r-q').value||'').trim();
+  const base=R.map((r,i)=>({r,i})).filter(x=>(!gsel||x.r.gr===gsel)&&(!q||qMatch(q,rHay(x.r))));
+  $('#r-comp').innerHTML=RCOMP.map(([k,l])=>`<button type="button" data-c="${k}" aria-pressed="${k===rComp}">${l}<small>${base.filter(x=>k==='all'||x.r._comp===k).length}</small></button>`).join('');
+  const inC=base.filter(x=>rCompOk(x.r));
+  const lv=RLVL[rComp];$('#r-filter').hidden=lv.length<2;
+  $('#r-filter').innerHTML=lv.map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===rLvl}">${l}<small>${inC.filter(x=>k==='all'||x.r._lvl===k).length}</small></button>`).join('');
+  const inL=inC.filter(x=>rLvlOk(x.r));
+  const cs=$('#r-cty'),cv=cs.value,cnt={};inL.forEach(x=>x.r._cc.forEach(k=>cnt[k]=(cnt[k]||0)+1));
+  const keys=Object.keys(cnt).sort((a,b)=>CTK[a][1].localeCompare(CTK[b][1],'th'));
+  if(cv&&!cnt[cv])keys.push(cv);
+  cs.innerHTML=`<option value="">ทุกประเทศ (${keys.length})</option>`+keys.map(k=>`<option value="${k}">${CTK[k][2]} ${CTK[k][1]} · ${k} (${cnt[k]||0})</option>`).join('');cs.value=cv;
+  const list=inL.filter(x=>!cv||x.r._cc.includes(cv));
+  $('#r-count').textContent=list.length+' สูตร';
+  $('#r-clear').hidden=!(q||gsel||cv||rLvl!=='all');
+  const plain=!(q||gsel||cv);
+  $('#rc-list').innerHTML=(list.map(rcCard).join('')||'<div class="note" style="padding:18px 4px">ไม่เจอสูตรที่ตรง ลองคำอื่น หรือกด "ล้างการค้นและตัวกรองทั้งหมด"</div>')+(plain&&rLvl==='nat'?ASIA_DIR:plain&&rLvl==='ori'?ORI_DIR:'');{const pm=document.getElementById('pm-list');if(pm)pm.innerHTML=R.map((r,i)=>({r,i})).filter(x=>x.r.pm||x.r.cat==='perme').map(rcCard).join('');}}
 function keepOpen(fn){const open=[...document.querySelectorAll('#rc-list details[open],#pm-list details[open]')].map(d=>[...document.querySelectorAll('#rc-list details,#pm-list details')].indexOf(d));const y=scrollY;fn();const ds=document.querySelectorAll('#rc-list details,#pm-list details');open.forEach(k=>ds[k]&&(ds[k].open=true));scrollTo(0,y)}
 renderRecipes();
 document.querySelectorAll('#rc-list,#pm-list').forEach(L=>L.addEventListener('change',e=>{const dz=e.target.closest('[data-dose]');if(!dz||e.target.tagName!=='INPUT')return;const i=+dz.dataset.dose,b=baseDose(R[i]);let d=+e.target.value;if(!(d>0)){keepOpen(renderRecipes);return}d=Math.min(200,d);if(Math.abs(d-(R[i].def||b))<1e-9)delete rDose[i];else rDose[i]=d;saveDose();keepOpen(renderRecipes)}));
 $('#r-grinder').addEventListener('change',renderRecipes);
-$('#r-filter').addEventListener('click',e=>{const btn=e.target.closest('[data-f]');if(!btn)return;rFilter=btn.dataset.f;
-  $('#r-filter').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===btn));renderRecipes();});
+$('#r-q').addEventListener('input',renderRecipes);
+$('#r-q').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
+$('#r-clear').addEventListener('click',()=>{$('#r-q').value='';$('#r-grinder').value='';$('#r-cty').value='';rLvl='all';renderRecipes()});
+$('#r-filter').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;rLvl=b.dataset.f;renderRecipes()});
+$('#r-comp').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;rComp=b.dataset.c;rLvl='all';$('#r-cty').value='';store.set('rcomp',rComp);renderRecipes()});
+$('#r-cty').addEventListener('change',renderRecipes);
 document.querySelectorAll('#rc-list,#pm-list').forEach(L=>L.addEventListener('click',e=>{const dz=e.target.closest('[data-dose]');if(dz&&e.target.closest('button')){const i=+dz.dataset.dose,b=baseDose(R[i]);
     if(e.target.closest('[data-dr]'))delete rDose[i];else{const d=Math.max(1,Math.min(200,(doseOf(i)||b)+ +e.target.closest('button').dataset.dd));if(Math.abs(d-(R[i].def||b))<1e-9)delete rDose[i];else rDose[i]=d}
     saveDose();keepOpen(renderRecipes);return}
@@ -3119,6 +3225,49 @@ function route(){const h=(location.hash||'#grind').slice(1);let v=['grind','wate
   document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
   const nv=(v==='brewers'||v==='perme')?'recipes':v;{const ft=document.querySelector('footer');if(ft)ft.hidden=v!=='grind';}document.querySelectorAll('.bnav a').forEach(a=>{if(a.dataset.tab===nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo({top:0});}
 window.addEventListener('hashchange',route);window.__route=route;
+
+/* ---------- Global search (v99) ---------- */
+(()=>{const S=$('#gs'),Q=$('#gs-q'),OUT=$('#gs-res');let scope='all';const MAX=25;
+  const SUG=['AeroPress 2026','ไต้หวัน','ไทย','Geisha','Natural','Lylac','ORIGAMI','Brewers Cup','C40'];
+  const cut=(s,n)=>{s=String(s||'').replace(/<[^>]+>/g,'');return s.length>n?s.slice(0,n-1)+'…':s};
+  const sv=(r,re)=>{const x=(r.spec||[]).find(p=>re.test(p[0]));return x?String(x[1]).replace(/\s*\(.*$/,''):''};
+  function openS(){S.hidden=false;document.body.classList.add('gs-on');Q.focus();Q.select();draw()}
+  function closeS(){S.hidden=true;document.body.classList.remove('gs-on');Q.blur();document.body.classList.remove('kb')}
+  window.dibSearch=openS;
+  function rank(arr,q,head){const t=qNorm(q).split(/\s+/)[0]||'';return arr.map((x,k)=>({x,k,s:qMatch(t,head(x))?0:1})).sort((a,b)=>a.s-b.s||a.k-b.k).map(o=>o.x)}
+  function rRow({r,i}){const d=sv(r,/^กาแฟ/),w=sv(r,/^(น้ำรวม|น้ำชง|น้ำ$|เสิร์ฟ)/);
+    return `<button type="button" class="gs-it" data-gr="${i}"><span class="gs-ic">${/aeropress/i.test(r.dev)?'🫙':'☕'}</span><span class="gs-b"><b>${cut(r.who,60)}</b><small>${cut(r.t,70)}</small><small>${cut(r.dev,60)}</small></span>${d?`<span class="gs-n">${d}${w?`<span>${w}</span>`:''}</span>`:''}</button>`}
+  function wRow({e,i}){const comp=e.cat==='guide'?CAT[e.cat]:`${FLAG[e.at]||''} ${CAT[e.cat]} ${e.at==='World'?'ระดับโลก':e.at} ${e.yr||''}`;
+    const cf=(e.cf||[]).map(c=>[c.c,c.v,c.p].filter(Boolean).join(' ')).filter(Boolean).join(' + ');
+    const w=(e.w||[])[0];
+    return `<button type="button" class="gs-it" data-gw="${i}"><span class="gs-ic">💧</span><span class="gs-b"><b>${cut(e.who,60)}</b><small>${cut(comp,70)}${cf?' · '+cut(cf,50):''}</small>${w?`<small>${cut(chWaterText(w),80)}</small>`:''}</span>${w&&w.ppm?`<span class="gs-n">${w.ppm}<span>ppm</span></span>`:''}</button>`}
+  function draw(){const q=Q.value.trim();
+    if(!q){OUT.innerHTML=`<p class="note" style="margin:6px 2px 0">ค้นได้ทั้งชื่อแชมป์ ประเทศ (ไทยหรืออังกฤษก็ได้) ปี เมล็ด โพรเซส อุปกรณ์ เครื่องบด และชื่อแร่ พิมพ์หลายคำได้ เช่น "AeroPress 2026 ไต้หวัน"</p><div class="gs-sug">${SUG.map(x=>`<button type="button" data-sug="${x}">${x}</button>`).join('')}</div>`;return}
+    const rs=scope==='w'?[]:rank(R.map((r,i)=>({r,i})).filter(x=>qMatch(q,rHay(x.r))),q,x=>x.r.who+' '+x.r.t);
+    const ws=scope==='r'?[]:rank(CH.map((e,i)=>({e,i})).filter(x=>qMatch(q,chHay(x.e))),q,x=>x.e.who+' '+x.e.at);
+    if(!rs.length&&!ws.length){OUT.innerHTML=`<div class="gs-empty"><div style="font-size:34px">🔍</div><p>ไม่เจอ "${cut(q,40).replace(/[<>&"]/g,'')}"<br>ลองคำสั้นลง หรือสะกดเป็นภาษาอังกฤษ</p></div>`;return}
+    let h='';
+    if(rs.length)h+=`<div class="gs-h"><span>☕ สูตรชง</span><span>${rs.length} สูตร</span></div><div class="gs-list">${rs.slice(0,MAX).map(rRow).join('')}${rs.length>MAX?`<button type="button" class="gs-more" data-all="r">ดูสูตรชงทั้ง ${rs.length} สูตรในแท็บสูตร →</button>`:''}</div>`;
+    if(ws.length)h+=`<div class="gs-h"><span>💧 สูตรน้ำแชมป์</span><span>${ws.length} สูตร</span></div><div class="gs-list">${ws.slice(0,MAX).map(wRow).join('')}${ws.length>MAX?`<button type="button" class="gs-more" data-all="w">ดูสูตรน้ำทั้ง ${ws.length} สูตรในแท็บน้ำ →</button>`:''}</div>`;
+    OUT.innerHTML=h;OUT.scrollTop=0}
+  function nav(hash,fn){if(location.hash!==hash){location.hash=hash;setTimeout(fn,160)}else setTimeout(fn,40)}
+  function hit(el){if(!el)return;el.scrollIntoView({block:'start'});el.classList.remove('gs-hit');void el.offsetWidth;el.classList.add('gs-hit')}
+  function resetR(q){$('#r-q').value=q||'';$('#r-grinder').value='';setRFilter();renderRecipes()}
+  function resetW(q){chF='all';$('#ch-filter').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='all'));$('#ch-q').value=q||'';renderCh()}
+  function toWater(fn){nav('#water',()=>{showSub('v-water','apax');const box=$('#ch-list').closest('details');if(box)box.open=true;fn()})}
+  OUT.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+    if(b.dataset.sug){Q.value=b.dataset.sug;draw();return}
+    if(b.dataset.gr!=null){const i=b.dataset.gr;closeS();resetR('');nav('#recipes',()=>{const el=$(`#rc-list [data-ri="${i}"]`);if(el){const d=el.querySelector('details');if(d)d.open=true}hit(el)});return}
+    if(b.dataset.gw!=null){const i=b.dataset.gw;closeS();resetW('');toWater(()=>{const el=$(`#ch-list [data-chi="${i}"]`);hit(el)});return}
+    if(b.dataset.all==='r'){const q=Q.value.trim();closeS();resetR(q);nav('#recipes',()=>hit($('#r-q').closest('.r-find')));return}
+    if(b.dataset.all==='w'){const q=Q.value.trim();closeS();resetW(q);toWater(()=>hit($('#ch-q')));return}});
+  Q.addEventListener('input',draw);
+  Q.addEventListener('keydown',e=>{if(e.key==='Enter')Q.blur()});
+  $('#gs-scope').addEventListener('click',ev=>{const b=ev.target.closest('[data-s]');if(!b)return;scope=b.dataset.s;$('#gs-scope').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()});
+  $('#gs-open').addEventListener('click',openS);
+  $('#gs-x').addEventListener('click',closeS);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!S.hidden)closeS()});
+})();
 route();calcGrind();calcWater();calcDiy();calcRatio();calcEY();renderTimer();
 })();
 
