@@ -1605,7 +1605,7 @@ function apScaleNote(){const el=$('#ap-scale-note');const v=apVol();
   el.innerHTML=h;
   const live=$('#ap-pnote-live');if(live)live.innerHTML=`ขวดเรา (น้ำ ${fmt(v,0)} ml): <b class="readout">${$('#ap-tds').textContent}</b> · ${$('#ap-total').textContent}${$('#ap-need').textContent?'<br>'+$('#ap-need').innerHTML:''}`;}
 const HOF='https://apaxlab.com/blogs/hall-of-fames/';
-const FLAG={Thailand:'🇹🇭',Panama:'🇵🇦',Colombia:'🇨🇴',Ethiopia:'🇪🇹',Mexico:'🇲🇽',Bolivia:'🇧🇴','Costa Rica':'🇨🇷',Indonesia:'🇮🇩',Nicaragua:'🇳🇮',Guatemala:'🇬🇹',Ecuador:'🇪🇨',Honduras:'🇭🇳',Yemen:'🇾🇪',France:'🇫🇷',Belgium:'🇧🇪',Singapore:'🇸🇬',USA:'🇺🇸','Hong Kong':'🇭🇰','New Zealand':'🇳🇿',Turkey:'🇹🇷',Egypt:'🇪🇬',Japan:'🇯🇵',Norway:'🇳🇴',Austria:'🇦🇹',Spain:'🇪🇸',Australia:'🇦🇺',Germany:'🇩🇪',Denmark:'🇩🇰',Poland:'🇵🇱',Greece:'🇬🇷',Netherlands:'🇳🇱',Canada:'🇨🇦',UAE:'🇦🇪',Romania:'🇷🇴',Taiwan:'🇹🇼',Chile:'🇨🇱',World:'🌍',India:'🇮🇳','Saudi Arabia':'🇸🇦',Iran:'🇮🇷','El Salvador':'🇸🇻',Kenya:'🇰🇪',Switzerland:'🇨🇭'};
+const FLAG={Thailand:'🇹🇭',Panama:'🇵🇦',Colombia:'🇨🇴',Ethiopia:'🇪🇹',Mexico:'🇲🇽',Bolivia:'🇧🇴','Costa Rica':'🇨🇷',Indonesia:'🇮🇩',Nicaragua:'🇳🇮',Guatemala:'🇬🇹',Ecuador:'🇪🇨',Honduras:'🇭🇳',Yemen:'🇾🇪',France:'🇫🇷',Belgium:'🇧🇪',Singapore:'🇸🇬',USA:'🇺🇸','Hong Kong':'🇭🇰','New Zealand':'🇳🇿',Turkey:'🇹🇷',Egypt:'🇪🇬',Japan:'🇯🇵',Norway:'🇳🇴',Austria:'🇦🇹',Spain:'🇪🇸',Australia:'🇦🇺',Germany:'🇩🇪',Denmark:'🇩🇰',Poland:'🇵🇱',Greece:'🇬🇷',Netherlands:'🇳🇱',Canada:'🇨🇦',UAE:'🇦🇪',Romania:'🇷🇴',Taiwan:'🇹🇼',Chile:'🇨🇱',World:'🌍',India:'🇮🇳','Saudi Arabia':'🇸🇦',Iran:'🇮🇷','El Salvador':'🇸🇻',Kenya:'🇰🇪',Switzerland:'🇨🇭',Oman:'🇴🇲',Ukraine:'🇺🇦',Uganda:'🇺🇬',Kuwait:'🇰🇼'};
 /* k: n natural · w washed · h honey · f หมัก/โพรเซสพิเศษ */
 const CH=[
  {who:'Sabin Whang',cat:'ori',at:'Canada',yr:2026,pl:'ORIGAMI CUP Canada · อันดับ 2',src:'https://roguewavecoffee.ca/blogs/news-updates/origami-cup-canada-2026-recap',
@@ -1627,7 +1627,7 @@ const CH=[
   w:[{vol:1000,base:0,ppmE:{Konflux:100,Jamm:20},as:'ต้นทางให้เป็น ppm ของแต่ละตัว แอปแปลงเป็นหยดต่อลิตร'}],x:'แชมป์สิงคโปร์สมัยที่ 4'},
  {who:'Sofia Hernández',cat:'bc',at:'Mexico',yr:2026,src:'hall-of-fame-sofia-hernandez-2026-mexican-brewers-cup-champion',
   cf:[{c:'Mexico',farm:'Finca Pocitos (Carlos Cadena)',v:'Geisha',p:'Washed',k:'w'},{c:'Colombia',farm:'Finca Las Flores (Jhoan Vergara)',v:'Sidra',p:'Natural',k:'n'}],
-  w:[{vol:1000,base:0,d:{Jamm:20,Konflux:10},as:'ต้นทางไม่บอกปริมาณน้ำ แอปตั้งไว้ 1 L'}],x:'เบลนด์สองเมล็ด'},
+  w:[{vol:700,base:0,d:{Jamm:20,Konflux:10},ppm:95}],x:'เบลนด์สองเมล็ด · ต้นทาง: "Designed for balanced acidity, fruity sweetness, and a smooth, round texture"'},
  {who:'Ignacio Velasco Rueda',cat:'bc',at:'Bolivia',yr:2026,src:'hall-of-fame-ignacio-velasco-rueda-2026-bolivia-brewers-cup-champion',
   cf:[{c:'Bolivia',farm:'Samaipata · Finca El Celerino',v:'Geisha',p:'Controlled fermentation',k:'f'}],
   w:[{vol:1000,base:6,bn:'น้ำ 6 ppm',d:{Lylac:6,Jamm:7,Konflux:1}}]},
@@ -1661,6 +1661,12 @@ const CH=[
  {who:'Ali Mousa',cat:'ap',at:'Saudi Arabia',yr:2026,src:'ali-mousa-2026-saudi-arabia-aeropress-champion',
   cf:[{c:'Costa Rica',farm:'',v:'Catuai',p:'Natural',k:'n'}],
   w:[{lb:'ส่วนที่ผสมแร่',vol:150,base:0,bn:'น้ำไร้แร่',d:{Jamm:4,Tonik:2,Lylac:1,Konflux:4},as:'อีก 150 mL เป็นน้ำไร้แร่ล้วน ต้นทางไม่บอกว่ารวมหรือใช้แยกกันอย่างไร · รายงาน TDS สุดท้าย ~85 ppm'}]},
+ {who:'Abdulmalik Al Habsi',cat:'ap',at:'Oman',yr:2026,src:'abdulmalik-al-habsi-2026-oman-aeropress-champion',
+  cf:[{c:'Uganda',farm:'Uganda / Nicaragua (ต้นทางไม่บอกฟาร์ม)',v:'',p:'Natural',k:'n'}],
+  w:[{vol:250,base:0,bn:'น้ำ demin',d:{Jamm:3,Tonik:3,Lylac:2},ppm:88,as:'ต้นทางบอก 83–93 ppm แอปใช้ค่ากลาง'}],x:'เน้นหวานผลไม้ เปรี้ยวสด เนื้อดี จบดอกไม้ · ใช้น้ำอุณหภูมิต่ำและบดหยาบสุดที่ทำได้เพื่อลดฝาด (ไม่บอกเบอร์/องศา)'},
+ {who:'Julijian',cat:'ap',at:'Australia',yr:2026,src:'https://www.instagram.com/apaxlab/',
+  cf:[{c:'Colombia',farm:'',v:'Castillo',p:'Natural',k:'n'}],
+  w:[{vol:1000,base:0,d:{Jamm:8,Lylac:4},as:'⚠️ ต้นทางไม่บอกปริมาณน้ำและ ppm แอปตั้งไว้ 1 L'}],x:'เน้นหวาน บอดี้ ดอกไม้ แต่ยังสกัดเบาและสดใส'},
  {who:'Fateme Norouzi',cat:'ap',at:'Iran',yr:2026,src:'hall-of-fame-fateme-norouzi-2026-iranian-aeropress-champion',
   cf:[{c:'Kenya',farm:'',v:'',p:'Washed',k:'w'}],
   w:[{vol:450,base:0,bn:'น้ำกลั่น',d:{Tonik:7,Jamm:3,Lylac:2}}],x:'บดด้วย Kinu ละเอียดกว่าเดิม (ไม่บอกเบอร์)'},
@@ -1762,13 +1768,19 @@ const CH=[
   cf:[{c:'Panama',farm:'Ninety Plus Geisha Estate',v:'Geisha',p:'โพรเซสพิเศษ',k:'f'}],w:[],info:'สูตร 1:2:4 ที่ 60 ppm แต่ต้นทางไม่บอกว่าเลขไหนเป็นตัวไหน · ตัวหลักที่เลือกคือ Lylac เพราะเนื้อสัมผัส'},
  {who:'Sonam Sherpa',cat:'ap',at:'UAE',yr:2024,src:'champions-choice-sonam-sherpa-2024-uae-aeropress-winner',
   cf:[{c:'Yemen',farm:'',v:'',p:'Natural',k:'n'}],
-  w:[{vol:1000,base:0,g:{Jamm:2,Tonik:1.5}}],x:'ชง: กลับหัว · 18 g บดกลางละเอียด · น้ำ 70°C · เท 40 g คน 8 ครั้ง bloom 40 วิ · เติมจนรวม 200 g คน 10 ครั้ง ตักฟองออก · กระดาษ 2 แผ่น · พลิกที่ 2:00 · เริ่มกด 2:30'},
+  w:[{vol:1000,base:0,g:{Tonik:1.1,Jamm:2.2},as:'ตามโพสต์ IG ของ APAX (ส.ค. 2024) · หน้า Hall of Fame เขียนต่างออกไป (Jamm 2 + Tonik 1.5 g/L) ⚠️ ยังไม่รู้ว่าอันไหนถูก'}],x:'ชง: กลับหัว · 18 g บดกลางละเอียด · น้ำ 70°C · เท 40 g คน 8 ครั้ง bloom 40 วิ · เติมจนรวม 200 g คน 10 ครั้ง ตักฟองออก · กระดาษ 2 แผ่น · พลิกที่ 2:00 · เริ่มกด 2:30'},
  {who:'Sylvia Moon',cat:'ap',at:'Australia',yr:2024,src:'champions-choice-sylvia-moon-2024-australian-aeropress-champion',
   cf:[{c:'Ethiopia',farm:'',v:'',p:'Washed',k:'w'}],
   w:[{vol:600,base:0,bn:'demin 400 + น้ำแร่ 200 ml',d:{Jamm:2,Lylac:3},as:'ต้นทางผสมน้ำแร่ 200 ml โดยไม่บอกยี่ห้อ ใส่ TDS น้ำตั้งต้นเองถ้ารู้'}]},
  {who:'Coffee Project NY (Peace)',cat:'other',at:'USA',yr:2025,pl:'สูตรแข่งของทีม (ช่วง US Brewers Cup)',src:'in-the-spotlight-peace-from-coffee-project-ny-on-brewing-precision-with-apax-lab',
   cf:[{c:'Panama',farm:'Altieri · Satori',v:'Geisha',p:'',k:''},{c:'Thailand',farm:'',v:'Geisha',p:'Honey',k:'h'},{c:'Indonesia',farm:'',v:'',p:'Anaerobic Natural',k:'f'}],
   w:[{vol:1000,base:0,g:{Tonik:1,Jamm:1.5,Lylac:1.5},ppm:80}]},
+ {who:'Ivan Bilousov',cat:'cic',at:'Ukraine',yr:2027,pl:'แชมป์ Cezve/Ibrik ยูเครน',src:'hall-of-fame-ivan-bilousov-2026-ukrainian-cezve-ibrik-champion',
+  cf:[{c:'Colombia',farm:'Floral Symphony · Lohas Beans (Huila) · Nestor & Adriano Lasso',v:'Geisha',p:'',k:''}],
+  w:[{vol:1000,base:0,bn:'น้ำกลั่น',g:{Jamm:1.835,Lylac:1.835},ppm:110}],x:'ชงเซซเว: กาแฟ 8 g · น้ำ 60 g · 2:30–3:00 นาที · เน้นดอกไม้ หวาน เนื้อซิลกี้ · ⚠️ โพสต์ IG เขียนแชมป์ปี 2027 หน้า Hall of Fame เขียน 2026'},
+ {who:'red.abuel (IG)',cat:'other',at:'Colombia',yr:2026,pl:'สูตรแข่ง APAX หลังฤดู WBrC 2026 · ⚠️ โพสต์ไม่บอกชื่อจริงและรายการ',src:'https://www.instagram.com/apaxlab/',
+  cf:[{c:'Panama',cs:1,farm:'Finca Nuguo · Lot 1039-N-NF',v:'Geisha',p:'Naturally Fermented',k:'f'}],
+  w:[{vol:1100,base:0,d:{Konflux:22,Lylac:24,Jamm:8},ppm:140,as:'ต้นทางเขียน ~140 ppm ไม่บอกน้ำตั้งต้น'}],x:'เน้นเนื้อสัมผัสก่อน ดันดอกไม้ คงความใส'},
  /* สูตรจากคู่มือและผู้ผลิต */
  {who:'คู่มือ APAX · 2/1/1',cat:'guide',w:[{vol:1000,base:0,g:{Tonik:2,Jamm:1,Lylac:1}}]},
  {who:'คู่มือ APAX · 0/1/3',cat:'guide',w:[{vol:1000,base:0,g:{Jamm:1,Lylac:3}}]},
@@ -1781,7 +1793,7 @@ const CH=[
  {who:'TANAT Lucid · 2 หยด/200 ml',cat:'guide',w:[{vol:200,base:0,d:{TANAT:2}}]},
  {who:'La Cabra · 3 หยด/100 ml',cat:'guide',w:[{vol:100,base:0,bn:'น้ำกลั่น',d:{'La Cabra':3},as:'ผู้ผลิตบอก 2–3 หยดได้ราว 30–50 ppm'}]}
 ];
-const CAT={ori:'ORIGAMI CUP',bc:'Brewers Cup',ap:'AeroPress',wbc:'World Brewers Cup',wac:'World AeroPress',other:'ทีมแข่ง',guide:'คู่มือ/ผู้ผลิต'};
+const CAT={ori:'ORIGAMI CUP',bc:'Brewers Cup',ap:'AeroPress',wbc:'World Brewers Cup',wac:'World AeroPress',cic:'Cezve/Ibrik',other:'ทีมแข่ง',guide:'คู่มือ/ผู้ผลิต'};
 const apName=k=>{const a=AP.find(a=>a.n.startsWith(k));return a?a.n.replace(/ \(.*/,''):k};
 const fx=n=>String(+(+n).toFixed(2));
 function chDrops(w,exact){const D=dpg(),L=w.vol/1000,o={};const Mr=exact?(x=>x):Math.round;
@@ -1868,6 +1880,11 @@ $('#min-body').innerHTML=MIN.map(m=>`<tr><td><b>${m[0]}</b></td><td>${m[1]}</td>
 
 /* ---------- Recipes ---------- */
 const R=[
+ {cat:'wac',gr:'Comandante C40',t:'WAC 2026 · อันดับ 1',who:'Abdulrahman Alzamel (@kaffa_kw)',dev:'AeroPress · กลับหัว · กระดาษ 1 แผ่น ล้างน้ำ',
+  spec:[['กาแฟ','15 g'],['น้ำรวม','196 g'],['อุณหภูมิ','90°C'],['น้ำ','Arwa low-sodium']],
+  grind:'Comandante C40 21 คลิก',conv:{g:'c40',c:21},src:'https://www.instagram.com/aero.press/',
+  bean:'🇪🇹 Ethiopia Yirgacheffe · Halo Bariti · Heirloom · Washed',
+  steps:[['เตรียม','ล้างกระดาษ บดช้าๆ เป่าเปลือกเยื่อ (chaff) ออก ใส่ผงลง AeroPress กลับหัว'],['0:00','บลูม: เท 30 g วนวงเล็ก ยก AeroPress หมุนวนปานกลาง 3 รอบ (ให้เสร็จใน 10 วิ)'],['0:10','รอบลูมจนถึง 0:25'],['0:25','เทสายเล็กตรงกลาง ไม่ขยับกา จนรวม 196 g ภายใน 45 วิ (ให้ผงปั่นป่วนน้อยที่สุด)'],['1:10','คนด้วยไม้คนของ AeroPress วนปานกลาง 15 วิ แล้วปิดฝากรอง'],['1:35','พลิกแล้วกด 30–35 วิ'],['2:10','คนน้ำกาแฟแรงๆ · ทิ้งไว้ราว 1 นาทีก่อนชิม รสจะชัดขึ้น']]},
  {t:'WAC 2025 · อันดับ 1',who:'Nemo Pop (ออสเตรเลีย)',dev:'AeroPress · ตั้งปกติ + Flow Control Cap',
   spec:[['กาแฟ','18 g'],['น้ำรวม','170 g'],['อุณหภูมิ','84°C'],['น้ำ','125 ppm']],
   grind:'Comandante Trailmaster X25 ฟัน Tigershark 31 คลิก แล้วร่อนฝุ่นออกที่ 200 µm (คนละเครื่องกับ C40 แปลงตรงไม่ได้)',

@@ -1,4 +1,4 @@
-# Dial-In Bench — มีอะไรบ้าง (dib-v87 · 29 พ.ย. 2026)
+# Dial-In Bench — มีอะไรบ้าง (dib-v88 · 3 ธ.ค. 2026)
 
 แอปช่วยซ้อมชงกาแฟแข่ง ใช้บน iPhone เป็น PWA ผ่าน GitHub Pages
 มี 5 แท็บล่าง: **บด · น้ำ · สูตร · เครื่องมือ · สมุด**
@@ -47,7 +47,7 @@
 - **แท็บย่อย "กระดาษ Perme" (ใหม่):** อธิบายกระดาษ non-woven กันน้ำ, สูตร Inverse Bloom ทางการของ Brew Methods (15 g / 225 g / 97°C เทน้ำ 100 g ก่อนใส่กาแฟ), ตารางตัวแปรที่ทำให้กระดาษเปิดเร็ว/ช้า สูตร Simon Gautherin แชมป์ Australian Brewers Cup 2026 (Pulsar + Perme) และข้อมูล Lakis Psomas (WBrC 2025 อันดับ 7) กับ Simon ที่ WBrC 2026 (อันดับ 2) ที่ยังไม่เปิดสูตรเต็ม · กรองในหน้าสูตรด้วยปุ่ม "กระดาษ Perme" ได้
 - **ทำเนียบ ORIGAMI CUP ประเทศอื่น:** ผลแข่งกว่า 20 ประเทศที่ยังไม่มีสูตร รวมผลล่าสุดของ Belgium, South Africa และ Malaysia 2026
 - **ทำเนียบแชมป์จีน · มาเลเซีย**
-- **สูตรน้ำแชมป์ 65 รายการ:** Brewers Cup 34, AeroPress 15, World Brewers Cup 3, ORIGAMI 1, คู่มือผู้ผลิต 10 และอื่นๆ แต่ละรายการบอกแหล่งปลูกกับโพรเซสของกาแฟที่ใช้แข่ง
+- **สูตรน้ำแชมป์ 69 รายการ (เพิ่ม Cezve/Ibrik):** Brewers Cup 34, AeroPress 15, World Brewers Cup 3, ORIGAMI 1, คู่มือผู้ผลิต 10 และอื่นๆ แต่ละรายการบอกแหล่งปลูกกับโพรเซสของกาแฟที่ใช้แข่ง
   - กรองได้: Natural / Washed / Honey / หมัก / ไทย
 
 ## 4. เครื่องมือ (Tools)
@@ -74,6 +74,7 @@
 ---
 
 ## อัปเดต
+- **v88** สูตร WAC 2026 แชมป์โลก Abdulrahman Alzamel (15 g · 196 g · 90°C · C40 21 คลิก) · สูตรน้ำ APAX ใหม่: Oman AeroPress 2026, Australia AeroPress 2026 (Julijian), Ukrainian Cezve/Ibrik (Ivan Bilousov), Finca Nuguo 1100 ml (red.abuel) · แก้ Sofía Hernández เป็นน้ำ 700 g 95 ppm · Sonam Sherpa ใช้ค่าจากโพสต์ IG (Tonik 1.1 + Jamm 2.2 g/L) พร้อมป้ายว่าหน้า HoF ต่างกัน
 - **v87** สูตร WAC เพิ่ม 11 สูตรจากคลังทางการ: แชมป์ปี 2009, 2013, 2014, 2015 · อันดับ 2–3 ปี 2015, 2016, 2018, 2019, 2022, 2023 · จุดที่ต้นทางไม่ชัดติดป้าย ⚠ ไว้ในการ์ด
 - **v86** สูตร AeroPress ใหม่ 9 สูตร: WAC 2025 อันดับ 2 Jan Ahrend และอันดับ 3 Dharun Vyas · แชมป์อเมริกา 2025 Jeff Rambo + แชมป์ภาค Seattle/LA/NYC · อินฟลู: James Hoffmann Ultimate AeroPress, Tim Wendelboe, Tetsu Kasuya · สูตรน้ำแชมป์ AeroPress 2026 เพิ่ม ซาอุฯ (Ali Mousa) อิหร่าน (Fateme Norouzi) เอลซัลวาดอร์ (Douglas Carranza)
 - **v85** หน้าแปลงค่าบด: รายชื่อเครื่องแบ่งกลุ่มตามยี่ห้อ หาง่ายขึ้น · ปุ่ม ⇅ สลับต้นทาง/ปลายทาง (แปลงค่าให้ด้วย) · เครื่อง stepless เช่น Lagom 01 ช่องกรอกเป็น "เลขบนหน้าปัด" ทีละ 0.1 และผลลัพธ์บอกเป็นเลขหน้าปัด
