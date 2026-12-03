@@ -1,4 +1,4 @@
-# Dial-In Bench — มีอะไรบ้าง (dib-v88 · 3 ธ.ค. 2026)
+# Dial-In Bench — มีอะไรบ้าง (dib-v89 · 3 ธ.ค. 2026)
 
 แอปช่วยซ้อมชงกาแฟแข่ง ใช้บน iPhone เป็น PWA ผ่าน GitHub Pages
 มี 5 แท็บล่าง: **บด · น้ำ · สูตร · เครื่องมือ · สมุด**
@@ -74,6 +74,7 @@
 ---
 
 ## อัปเดต
+- **v89** สูตรแชมป์ AeroPress ประเทศ 2026 เพิ่ม 16 สูตร: นิวซีแลนด์, โบลิเวีย, เดนมาร์ก, อาร์เจนตินา, ฮอนดูรัส, ญี่ปุ่น, สหรัฐฯ, ฟิลิปปินส์, เปรู, ฮ่องกง, ปากีสถาน, เนปาล, ไต้หวัน, ซาอุฯ, สวีเดน, ฮังการี · สูตรน้ำ APAX ของ Oskar Larsson (สวีเดน) · จุดที่ไม่ชัดติด ⚠️
 - **v88** สูตร WAC 2026 แชมป์โลก Abdulrahman Alzamel (15 g · 196 g · 90°C · C40 21 คลิก) · สูตรน้ำ APAX ใหม่: Oman AeroPress 2026, Australia AeroPress 2026 (Julijian), Ukrainian Cezve/Ibrik (Ivan Bilousov), Finca Nuguo 1100 ml (red.abuel) · แก้ Sofía Hernández เป็นน้ำ 700 g 95 ppm · Sonam Sherpa ใช้ค่าจากโพสต์ IG (Tonik 1.1 + Jamm 2.2 g/L) พร้อมป้ายว่าหน้า HoF ต่างกัน
 - **v87** สูตร WAC เพิ่ม 11 สูตรจากคลังทางการ: แชมป์ปี 2009, 2013, 2014, 2015 · อันดับ 2–3 ปี 2015, 2016, 2018, 2019, 2022, 2023 · จุดที่ต้นทางไม่ชัดติดป้าย ⚠ ไว้ในการ์ด
 - **v86** สูตร AeroPress ใหม่ 9 สูตร: WAC 2025 อันดับ 2 Jan Ahrend และอันดับ 3 Dharun Vyas · แชมป์อเมริกา 2025 Jeff Rambo + แชมป์ภาค Seattle/LA/NYC · อินฟลู: James Hoffmann Ultimate AeroPress, Tim Wendelboe, Tetsu Kasuya · สูตรน้ำแชมป์ AeroPress 2026 เพิ่ม ซาอุฯ (Ali Mousa) อิหร่าน (Fateme Norouzi) เอลซัลวาดอร์ (Douglas Carranza)
