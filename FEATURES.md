@@ -1,4 +1,4 @@
-# Dial-In Bench — มีอะไรบ้าง (dib-v97 · 3 ธ.ค. 2026)
+# Dial-In Bench — มีอะไรบ้าง (dib-v98 · 3 ธ.ค. 2026)
 
 แอปช่วยซ้อมชงกาแฟแข่ง ใช้บน iPhone เป็น PWA ผ่าน GitHub Pages
 มี 5 แท็บล่าง: **บด · น้ำ · สูตร · เครื่องมือ · สมุด**
@@ -6,12 +6,13 @@
 ---
 
 ## 1. บด (Grind)
-- **แปลงค่าบด** ข้ามเครื่องด้วย µm ต่อคลิก รองรับ **27 เครื่อง** ทุกเครื่องเทียบบนสเกลเดียวกับ C40 (ปรับจากชาร์ต Honest Coffee Guide ไม่ใช้สเปกระยะเฟืองของผู้ผลิตตรงๆ)
+- **แปลงค่าบด** ข้ามเครื่องด้วย µm ต่อคลิก รองรับ **37 เครื่อง** ทุกเครื่องเทียบบนสเกลเดียวกับ C40 (ปรับจากชาร์ต Honest Coffee Guide ไม่ใช้สเปกระยะเฟืองของผู้ผลิตตรงๆ)
   - Comandante: C40 MK4, C40 + Red Clix, C40 Lab Series (Nitro Blade / Tigershark / Hammerhead), C60 Baracuda (คลิกมาตรฐาน / Gold Clix)
   - 1Zpresso: K-Ultra, K-Max / K-Plus / K-Pro, ZP6 Special, J-Ultra, J-Max, JX-Pro / JX-Pro S, X-Pro / X-Pro S, Q2 / J / JE
   - Timemore: Chestnut S3, C3 ESP / ESP Pro, C2, C3 / C3S, Chestnut X Lite
   - KINGrinder: K6 / K4, K2, P2
   - Option-O Lagom: 01, P64, Mini
+  - ใหม่ v98: Comandante X25 Trailmaster (+ Red Clix), Timemore S5 Pro, C5 Pro, Sculptor 078, Millab M01, Mahlkönig EK43 (0–16), Baratza Forté BG, MHW-3BOMBER Blade R3, Race M1
   - Exagrind และแบบ "กำหนดเอง" (ใส่ µm/คลิกเอง)
 - **ZP6 Special:** อ่านเบอร์แบบหน้าปัดจริง (เช่น 5.8 = เลข 5 + 8 คลิก) และเตือนเมื่อค่าที่แปลงได้ต่ำกว่า 2.0 เพราะช่วงนั้นเฟืองเสียดกัน ทำเอสเพรสโซไม่ได้
 - **ทุกเครื่อง:** ตารางเทียบค่าบดของทุกเครื่องในที่เดียว
@@ -74,6 +75,7 @@
 ---
 
 ## อัปเดต
+- **v98** เครื่องบดใหม่ 10 รุ่นในตัวแปลงค่าบด (X25, S5 Pro, C5 Pro, Sculptor 078, Millab M01, EK43, Forté BG, Blade R3, Race M1) · การ์ดสูตรแชมป์ 8 ใบกดแปลงค่าบดได้แล้ว
 - **v97** สูตรน้ำ Ali Mousa: ระบุว่าผสมรวม 300 mL ได้ ~85 ppm
 - **v96** สูตรแชมป์ AeroPress ประเทศ 2026 เพิ่มอีก 14 สูตร: เวเนซุเอลา, บัลแกเรีย, โมร็อกโก, เบลเยียม, โปรตุเกส, อินโดนีเซีย, อิรัก, เนเธอร์แลนด์, กรีซ, อาเซอร์ไบจาน, โรมาเนีย, มัลดีฟส์, บาห์เรน, ตุรกี
 - **v95** สูตร UAE (Apfia): เท 2 รอบ 80 + 120 g
