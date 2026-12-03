@@ -455,6 +455,31 @@ body.gs-on{overflow:hidden}
 .rt-calc[open]{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
 .rt-calc[open] summary{border:0;padding:0;min-height:0;background:none}
 #r-filter button small{font-family:var(--mono);font-size:12px;opacity:.7;margin-left:4px}
+
+/* ---- grind converter v100 ---- */
+.gc{position:relative;display:flex;flex-direction:column;gap:6px}
+.gc-row{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.gc-dst{background:color-mix(in srgb,var(--accent-soft) 55%,var(--surface));border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.gc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px}
+.gc-k{font-size:13px;font-weight:700;color:var(--muted)}
+.gc-unit button{font-size:13px;padding:5px 12px;min-height:30px}
+.gc-sel{width:100%;font-size:17px!important;font-weight:600;padding:12px 14px!important;border-radius:12px!important;background:var(--bg)}
+.gc-rec{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:-2px 0}
+.gc-rec::-webkit-scrollbar{display:none}
+.gc-rec:empty{display:none}
+.gc-rec button{flex:0 0 auto;font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:999px;padding:6px 12px;min-height:34px;white-space:nowrap;cursor:pointer}
+.gc-val{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:8px;align-items:center}
+.gc-st{font:inherit;font-size:28px;font-weight:500;line-height:1;height:56px;border-radius:14px;border:0;background:var(--accent);color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gc-st:active{transform:scale(.95)}
+.gc-num{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.gc-num input{width:100%;text-align:center;font-family:var(--mono)!important;font-size:34px!important;font-weight:600;padding:6px 8px!important;border-radius:12px!important;background:var(--bg)}
+.gc-num span{font-size:12px;color:var(--muted);text-align:center}
+.gc-swap{position:absolute;left:50%;top:var(--gc-swap-y,50%);transform:translate(-50%,-50%);z-index:2;width:46px;height:46px;border-radius:50%;border:4px solid var(--bg);background:var(--fg);color:var(--bg);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gc-swap svg{width:20px;height:20px}
+.gc-swap:active{transform:translate(-50%,-50%) rotate(180deg);transition:transform .2s}
+.gc-out{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0 2px}
+.gc-out .big{font-size:clamp(56px,17vw,76px);text-align:center}
+.gc-near{font-size:14px;font-weight:600;color:var(--fg);text-align:center}
 </style>
 
 <div id="gate" hidden><form id="gate-f" autocomplete="on">
@@ -503,33 +528,36 @@ body.gs-on{overflow:hidden}
       <li>เครื่องไม่อยู่ในลิสต์ เลือก "กำหนดเอง" แล้วใส่ µm/คลิกจากคู่มือเครื่อง</li>
     </ol></details>
     <div data-sub="conv" data-sublabel="แปลงค่าบด" data-order="1" class="grid2">
-      <div class="panel stack">
-        <label class="f"><span class="k">เครื่องต้นทาง</span><select id="g-from"></select></label>
-        <div class="row" id="g-from-custom" hidden>
-          <label class="f"><span class="k">µm ต่อคลิก (เครื่องต้นทาง)</span><input id="g-from-um" type="number" min="1" step="0.1" value="20"></label>
-        </div>
-        <div class="status" style="justify-content:space-between;flex-wrap:wrap">
-          <div class="seg" role="group" aria-label="หน่วยที่ใส่">
-            <button type="button" id="mode-clicks" aria-pressed="true">คลิก</button>
-            <button type="button" id="mode-um" aria-pressed="false">ไมครอน</button>
+      <div class="gc">
+        <div class="gc-row">
+          <div class="gc-head"><span class="gc-k">จากเครื่อง</span>
+            <div class="seg gc-unit" role="group" aria-label="หน่วยที่ใส่"><button type="button" id="mode-clicks" aria-pressed="true">คลิก</button><button type="button" id="mode-um" aria-pressed="false">ไมครอน</button></div></div>
+          <select id="g-from" class="gc-sel" aria-label="เครื่องต้นทาง"></select>
+          <div class="gc-rec" id="g-from-rec"></div>
+          <div class="row" id="g-from-custom" hidden>
+            <label class="f"><span class="k">µm ต่อคลิก (เครื่องต้นทาง)</span><input id="g-from-um" type="number" min="1" step="0.1" value="20"></label>
+          </div>
+          <div class="gc-val">
+            <button type="button" class="gc-st" data-st="-1" aria-label="ลด">−</button>
+            <label class="gc-num"><input id="g-val" type="number" inputmode="decimal" min="0" step="0.5" value="24" aria-label="ค่าบดเครื่องต้นทาง"><span id="g-val-label">จำนวนคลิก (นับจาก 0)</span></label>
+            <button type="button" class="gc-st" data-st="1" aria-label="เพิ่ม">+</button>
           </div>
         </div>
-        <label class="f"><span class="k" id="g-val-label">จำนวนคลิก (นับจาก 0)</span><input id="g-val" type="number" min="0" step="0.5" value="24"></label>
-        <button type="button" class="btn" id="g-swap" style="align-self:flex-start">⇅ สลับต้นทาง ↔ ปลายทาง</button>
-        <label class="f"><span class="k">เครื่องปลายทาง</span><select id="g-to"></select></label>
-        <div class="row" id="g-to-custom" hidden>
-          <label class="f"><span class="k">µm ต่อคลิก (เครื่องปลายทาง)</span><input id="g-to-um" type="number" min="1" step="0.1" value="20"></label>
+        <button type="button" class="gc-swap" id="g-swap" aria-label="สลับต้นทางกับปลายทาง"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v15M4 15l4 4 4-4M16 20V5M12 9l4-4 4 4"/></svg></button>
+        <div class="gc-row gc-dst" aria-live="polite">
+          <div class="gc-head"><span class="gc-k">เป็นเครื่อง</span><span class="chip acc" id="r-to-name" hidden>—</span></div>
+          <select id="g-to" class="gc-sel" aria-label="เครื่องปลายทาง"></select>
+          <div class="gc-rec" id="g-to-rec"></div>
+          <div class="row" id="g-to-custom" hidden>
+            <label class="f"><span class="k">µm ต่อคลิก (เครื่องปลายทาง)</span><input id="g-to-um" type="number" min="1" step="0.1" value="20"></label>
+          </div>
+          <div class="gc-out"><div class="big" id="r-clicks">—<span class="u">คลิก</span></div><div class="gc-near" id="r-near">—</div></div>
         </div>
       </div>
-      <div class="panel stack" aria-live="polite">
-        <div>
-          <div class="chip acc" id="r-to-name">—</div>
-          <div class="big" id="r-clicks" style="margin-top:10px">—<span class="u">คลิก</span></div>
-        </div>
+      <div class="panel stack">
         <dl class="kv">
           <dt>อ่านบนหน้าปัด</dt><dd id="r-dial">—</dd>
           <dt>ขนาดเทียบ (สเกล C40)</dt><dd id="r-um">—</dd>
-          <dt>ตั้งได้จริง</dt><dd id="r-near">—</dd>
           <dt>ช่วงที่ตกอยู่</dt><dd id="r-range">—</dd>
         </dl>
         <div class="scale" aria-hidden="true"><svg id="r-scale" viewBox="0 0 400 96"></svg></div>
@@ -1455,6 +1483,19 @@ $('#g-swap').onclick=()=>{const fu=umOf(gFrom,'#g-from-um'),v=Math.max(0,+gVal.v
   const f=gFrom.value;gFrom.value=gTo.value;gTo.value=f;const fu2=$('#g-from-um').value;$('#g-from-um').value=$('#g-to-um').value;$('#g-to-um').value=fu2;
   if(mode==='clicks'){const c=Math.max(0,(um-offOf(gFrom))/umOf(gFrom,'#g-from-um'));gVal.value=+c.toFixed(isDialG(byId[gFrom.value])?1:0)}calcGrind()};
 $('#mode-clicks').onclick=()=>setMode('clicks');$('#mode-um').onclick=()=>setMode('um');
+
+/* grind v100: steppers + recent grinders */
+document.querySelectorAll('.gc-st').forEach(b=>b.addEventListener('click',()=>{const d=mode==='um'?10:isDialG(byId[gFrom.value])?0.1:1;gVal.value=+Math.max(0,(+gVal.value||0)+d*(+b.dataset.st)).toFixed(1);calcGrind()}));
+let gRec=[];try{gRec=JSON.parse(store.get('grecent','[]'))||[]}catch(e){gRec=[]}
+const gShort=g=>(g.b?g.b.replace('Comandante','Comandante').split(' ')[0]+' ':'')+g.n.replace(/\s*\(.*?\)\s*/g,' ').trim();
+function gRecPush(){[gTo.value,gFrom.value].forEach(id=>{if(!byId[id]||id==='custom')return;gRec=[id,...gRec.filter(x=>x!==id)].slice(0,6)});store.set('grecent',JSON.stringify(gRec));gRecDraw()}
+function gRecDraw(){[[gFrom,'#g-from-rec'],[gTo,'#g-to-rec']].forEach(([sel,box])=>{$(box).innerHTML=gRec.filter(id=>id!==sel.value&&byId[id]).slice(0,4).map(id=>`<button type="button" data-gid="${id}">${gShort(byId[id])}</button>`).join('')})}
+[[gFrom,'#g-from-rec'],[gTo,'#g-to-rec']].forEach(([sel,box])=>$(box).addEventListener('click',e=>{const b=e.target.closest('[data-gid]');if(!b)return;sel.value=b.dataset.gid;calcGrind();gRecPush()}));
+['#g-from','#g-to'].forEach(x=>$(x).addEventListener('change',gRecPush));
+$('#g-swap').addEventListener('click',gRecDraw);
+function gSwapPos(){const c=document.querySelector('.gc'),r=c&&c.querySelector('.gc-row');if(r&&r.offsetHeight)c.style.setProperty('--gc-swap-y',(r.offsetHeight+3)+'px')}
+new ResizeObserver(gSwapPos).observe(document.querySelector('.gc'));
+gRecPush();
 ['#g-from','#g-to','#g-val','#g-from-um','#g-to-um'].forEach(s=>$(s).addEventListener('input',calcGrind));
 
 /* ---------- Water ---------- */
