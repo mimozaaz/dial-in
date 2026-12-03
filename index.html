@@ -480,6 +480,16 @@ body.gs-on{overflow:hidden}
 .gc-out{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0 2px}
 .gc-out .big{font-size:clamp(56px,17vw,76px);text-align:center}
 .gc-near{font-size:14px;font-weight:600;color:var(--fg);text-align:center}
+
+/* ---- brew <-> water links v101 ---- */
+.rc-w{display:flex;flex-direction:column;gap:6px;background:color-mix(in srgb,var(--accent-soft) 60%,transparent);border-radius:12px;padding:10px}
+.rc-wh{font-size:12.5px;font-weight:700;color:var(--accent)}
+.rc-wb{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:52px;cursor:pointer}
+.rc-wb span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rc-wb b{font-size:14px}.rc-wb small{font-size:12.5px;color:var(--muted);line-height:1.35}
+.rc-wb i{font-style:normal;font-size:22px;color:var(--accent)}
+.lk-brew{width:100%;align-self:stretch;text-align:left;justify-content:flex-start}
+.gs-lk{font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:1px 7px;vertical-align:2px}
 </style>
 
 <div id="gate" hidden><form id="gate-f" autocomplete="on">
@@ -1924,6 +1934,7 @@ function chWaterText(w){const u=w.d?['หยด',w.d]:w.g?['g',w.g]:w.gL?['g/L',
   const parts=Object.entries(u[1]).map(([k,v])=>`${apName(k)} <b>${fx(v)}</b>`).join(' + ');
   return `${parts} ${u[0]} · น้ำ ${w.vol>=1000?fx(w.vol/1000)+' L':w.vol+' ml'}${w.bn?' '+w.bn:''}${w.ppm?' · <b>'+w.ppm+' ppm</b>':''}`;}
 let chF='all',chCur=null;
+let CHR={};/* CH index -> [R index] (filled after R loads) */
 function chHay(e){return [e.who,e.info2,e.at,e.yr,CAT[e.cat],e.pl,e.x,e.info,...(e.cf||[]).flatMap(c=>[c.c,c.farm,c.v,c.p]),...(e.w||[]).flatMap(w=>[w.lb,w.bn,...Object.keys(w.d||w.g||w.gL||w.ppmE||w.r||{}).flatMap(k=>[k,apName(k)])])].filter(v=>v!=null).join(' ')}
 function chKeys(e){return new Set((e.cf||[]).map(c=>c.k).filter(Boolean))}
 function renderCh(){const q=($('#ch-q').value||'').trim().toLowerCase();
@@ -1942,7 +1953,7 @@ function renderCh(){const q=($('#ch-q').value||'').trim().toLowerCase();
     const ws=(e.w||[]).map((w,j)=>`<div class="ch-w"><div>💧 ${w.lb?'<b>'+w.lb+':</b> ':''}${chWaterText(w)}</div><button class="btn" type="button" data-ch="${i}" data-w="${j}">ใช้${w.lb?' '+w.lb:'สูตรนี้'}</button></div>`).join('');
     return `<article class="rc ch" data-chi="${i}"><div class="meta"><span class="chip acc">${CAT[e.cat]}</span>${comp}</div>
     <h3>${e.who}${e.info2?' <span style="font-weight:400;color:var(--muted);font-size:14px">· '+e.info2+'</span>':''}</h3>${cf}${ws}
-    ${e.info?`<div class="note">🔒 ${e.info}</div>`:''}${e.x?`<div class="note">${e.x}</div>`:''}
+    ${(CHR[i]||[]).map(ri=>`<button class="btn lk-brew" type="button" data-gor="${ri}">☕ ดูสูตรชง · ${R[ri].t}</button>`).join('')}${e.info?`<div class="note">🔒 ${e.info}</div>`:''}${e.x?`<div class="note">${e.x}</div>`:''}
     ${e.src?`<a class="note ch-src" href="${/^https?:/.test(e.src)?e.src:HOF+e.src}" target="_blank" rel="noopener">${/^https?:/.test(e.src)?'อ่านต้นทาง ↗':'อ่านต้นทางที่ APAX ↗'}</a>`:''}</article>`}).join('')||'<div class="note">ไม่เจอสูตรที่ตรง ลองคำอื่น</div>';}
 function applyCh(i,j,quiet){const e=CH[i],w=e.w[j];chCur={i,j};
   if(!quiet)$('#ap-vol').value=w.vol;$('#ap-base').value=w.base;$('#ap-target').value=w.ppm||'';
@@ -1953,6 +1964,7 @@ function applyCh(i,j,quiet){const e=CH[i],w=e.w[j];chCur={i,j};
   $('#ap-pnote').hidden=false;calcAp();$('#ap-pnote').insertAdjacentHTML('beforeend','<div id="ap-pnote-live" style="margin-top:6px;padding-top:6px;border-top:1px solid var(--line)"></div>');apScaleNote();if(!quiet)$('#ap-pnote').scrollIntoView({behavior:'smooth',block:'start'});}
 $('#ch-list').addEventListener('click',ev=>{const b=ev.target.closest('[data-ch]');if(b)applyCh(+b.dataset.ch,+b.dataset.w)});
 $('#ch-q').addEventListener('input',renderCh);
+$('#ch-list').addEventListener('click',ev=>{const b=ev.target.closest('[data-gor]');if(b&&window.dibGoR)window.dibGoR(+b.dataset.gor)});
 $('#ch-filter').addEventListener('click',ev=>{const b=ev.target.closest('[data-f]');if(!b)return;chF=b.dataset.f;$('#ch-filter').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderCh()});
 renderCh();
 $('#ap-blend').addEventListener('input',()=>{chCur=null;$('#ap-pnote').hidden=true;$('#ap-pnote').innerHTML=''});
@@ -2799,7 +2811,7 @@ function rcCard({r,i}){return `<article class="rc" data-ri="${i}">
   <div class="specs">${r.spec.map(s=>{const f=facOf(i);s=[s[0],/^กาแฟ/.test(s[0])&&f!==1?scaleTxt(s[1],f).replace(/^\s*\d+(?:\.\d+)?(?=\s*g)/,String(+doseOf(i).toFixed(1))):/^(น้ำ|bypass|บายพาส|เสิร์ฟ|เจือ|บลูม|bloom|เติมน้ำ)/i.test(s[0])?scaleTxt(s[1],f):s[1]];const m=String(s[1]).match(/^([^(]+?)\s*\((.+)\)\s*$/);return `<div class="spec"><div class="l">${s[0]}</div><div class="v">${m?m[1]:s[1]}</div>${m?`<div class="sn">${m[2]}</div>`:''}</div>`}).join('')}</div>
   <dl class="rinfo">${r.bean?`<dt>☕ เมล็ด</dt><dd>${r.bean}</dd>`:''}<dt>⚙ บด</dt><dd>${r.grind}</dd></dl>
   <details class="steps-d"><summary>ขั้นตอน ${r.steps.length} สเต็ป</summary><ol class="steps">${r.steps.map(s=>`<li><span class="t">${s[0]}</span><span>${hlStep(scaleTxt(s[1],facOf(i)))}</span></li>`).join('')}</ol></details>
-  <div class="card-actions"><button class="btn act-main" type="button" data-timer="${i}">จับเวลาสูตรนี้</button>${doseOf(i)?`<button class="btn" type="button" data-cut="${i}">🎯 เป้า EY</button>`:''}${r.conv?`<button class="btn" type="button" data-conv="${i}">แปลงค่าบด</button>`:''}</div>${r.src?`<a class="note ch-src" href="${r.src}" target="_blank" rel="noopener">ที่มา ↗</a>`:''}${r.src2t?`<span class="note ch-src" style="display:block">✓ ${r.src2t}</span>`:''}
+  ${rwBox(i)}<div class="card-actions"><button class="btn act-main" type="button" data-timer="${i}">จับเวลาสูตรนี้</button>${doseOf(i)?`<button class="btn" type="button" data-cut="${i}">🎯 เป้า EY</button>`:''}${r.conv?`<button class="btn" type="button" data-conv="${i}">แปลงค่าบด</button>`:''}</div>${r.src?`<a class="note ch-src" href="${r.src}" target="_blank" rel="noopener">ที่มา ↗</a>`:''}${r.src2t?`<span class="note ch-src" style="display:block">✓ ${r.src2t}</span>`:''}
 </article>`}
 const RCAT={wac:'World AeroPress แชมป์โลก',wbrc:'World Brewers Cup แชมป์โลก',nat:'แชมป์ระดับประเทศ national',ori:'ORIGAMI CUP',classic:'สูตรคลาสสิก classic',byp:'ชงเข้มแล้วเจือ bypass',perme:'Perme'};
 const CT=[['Thailand','ไทย','🇹🇭','Thailand|Thai'],['Taiwan','ไต้หวัน','🇹🇼','Taiwanese|Taiwan'],['Japan','ญี่ปุ่น','🇯🇵','Japanese|Japan|Tokyo'],['China','จีน','🇨🇳','Chinese|China'],['South Korea','เกาหลีใต้','🇰🇷','South Korean|Korea'],['Hong Kong','ฮ่องกง','🇭🇰','Hong Kong'],['Malaysia','มาเลเซีย','🇲🇾','Malaysian|Malaysia'],['Singapore','สิงคโปร์','🇸🇬','Singapore'],['Indonesia','อินโดนีเซีย','🇮🇩','Indonesian'],['Philippines','ฟิลิปปินส์','🇵🇭','Philippine'],['Laos','ลาว','🇱🇦','Laotian'],['India','อินเดีย','🇮🇳','Indian'],['Nepal','เนปาล','🇳🇵','Nepali'],['Pakistan','ปากีสถาน','🇵🇰','Pakistan'],['Maldives','มัลดีฟส์','🇲🇻','Maldives'],['Australia','ออสเตรเลีย','🇦🇺','Australian|Australia'],['New Zealand','นิวซีแลนด์','🇳🇿','New Zealand'],['USA','สหรัฐฯ','🇺🇸','US|USA'],['Canada','แคนาดา','🇨🇦','Canada'],['Puerto Rico','เปอร์โตริโก','🇵🇷','Puerto Rican'],['Mexico','เม็กซิโก','🇲🇽','Mexican|Mexico'],['Honduras','ฮอนดูรัส','🇭🇳','Honduras'],['Costa Rica','คอสตาริกา','🇨🇷','Costa Rican'],['Panama','ปานามา','🇵🇦','Panama'],['Colombia','โคลอมเบีย','🇨🇴','Colombian'],['Venezuela','เวเนซุเอลา','🇻🇪','Venezuelan'],['Ecuador','เอกวาดอร์','🇪🇨','Ecuador'],['Peru','เปรู','🇵🇪','Peruvian'],['Bolivia','โบลิเวีย','🇧🇴','Bolivian'],['Brazil','บราซิล','🇧🇷','Brazilian'],['Chile','ชิลี','🇨🇱','Chilean'],['Argentina','อาร์เจนตินา','🇦🇷','Argentinian'],['Uruguay','อุรุกวัย','🇺🇾','Uruguay'],['UK','อังกฤษ','🇬🇧','UK'],['Netherlands','เนเธอร์แลนด์','🇳🇱','Dutch'],['Belgium','เบลเยียม','🇧🇪','Belgian|Belgium'],['Luxembourg','ลักเซมเบิร์ก','🇱🇺','Luxembourg'],['Germany','เยอรมนี','🇩🇪','German'],['Austria','ออสเตรีย','🇦🇹','Austrian'],['Switzerland','สวิตเซอร์แลนด์','🇨🇭','Swiss'],['Denmark','เดนมาร์ก','🇩🇰','Danish'],['Sweden','สวีเดน','🇸🇪','Swedish'],['Poland','โปแลนด์','🇵🇱','Polish'],['Hungary','ฮังการี','🇭🇺','Hungarian'],['Estonia','เอสโตเนีย','🇪🇪','Estonian'],['Bulgaria','บัลแกเรีย','🇧🇬','Bulgarian'],['Romania','โรมาเนีย','🇷🇴','Romanian'],['Greece','กรีซ','🇬🇷','Hellenic'],['Portugal','โปรตุเกส','🇵🇹','Portuguese'],['Spain','สเปน','🇪🇸','Spanish'],['Turkey','ตุรกี','🇹🇷','Turkish'],['Azerbaijan','อาเซอร์ไบจาน','🇦🇿','Azerbaijani'],['Saudi Arabia','ซาอุฯ','🇸🇦','Saudi Arabian'],['UAE','UAE','🇦🇪','UAE'],['Qatar','กาตาร์','🇶🇦','Qatar'],['Bahrain','บาห์เรน','🇧🇭','Bahraini'],['Oman','โอมาน','🇴🇲','Omani|Oman'],['Jordan','จอร์แดน','🇯🇴','Jordan'],['Iraq','อิรัก','🇮🇶','Iraqi'],['Egypt','อียิปต์','🇪🇬','Egyptian'],['Morocco','โมร็อกโก','🇲🇦','Moroccan'],['South Africa','แอฟริกาใต้','🇿🇦','South African'],['Finland','ฟินแลนด์','🇫🇮','Finnish'],['France','ฝรั่งเศส','🇫🇷','French'],['Belarus','เบลารุส','🇧🇾','Belarusian'],['Slovakia','สโลวาเกีย','🇸🇰','Slovak'],['Kuwait','คูเวต','🇰🇼','Kuwaiti']];
@@ -2817,6 +2829,16 @@ function rDerive(r){
   if(!cc.size&&r._lvl==='world'){/* nothing */}
   r._cc=[...cc];}
 R.forEach(rDerive);
+/* link brew recipes <-> champion water (same champion) */
+const lkName=w=>String(w||'').split(/[(—]/)[0].replace(/[^\p{L}\p{N} ]/gu,' ').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim().split(/\s+/).filter(x=>x.length>1);
+const RW={};
+R.forEach((r,i)=>{const a=lkName(r.who);if(a.length<2)return;
+  CH.forEach((e,j)=>{if(!(e.w||[]).length)return;const b=lkName(e.who);if(a.filter(x=>b.includes(x)).length>=2){(RW[i]=RW[i]||[]).push({ch:j});(CHR[j]=CHR[j]||[]).push(i)}});
+  document.querySelectorAll('[data-ionp]').forEach((btn,k)=>{const m=btn.textContent.match(/สูตร\s+(.+?)\s*\(/);if(!m)return;const b=lkName(m[1]);if(b.length&&b.every(x=>a.includes(x))&&(b.length>=2||a[0]===b[0]))(RW[i]=RW[i]||[]).push({ion:k,lb:btn.textContent.replace(/^สูตร\s*/,'')})})});
+renderCh();
+function rwBox(i){const L=RW[i];if(!L)return '';
+  return `<div class="rc-w"><div class="rc-wh">💧 สูตรน้ำของแชมป์คนนี้</div>${L.map(l=>{if(l.ion!=null)return `<button type="button" class="rc-wb" data-goion="${l.ion}"><span><b>ION+ · ${l.lb}</b><small>${document.querySelectorAll('[data-ionp]')[l.ion].dataset.ionp.split('|')[0].replace(/:/g,' ').replace(/,/g,' + ')}%</small></span><i>›</i></button>`;
+    const e=CH[l.ch],w=e.w[0];return `<button type="button" class="rc-wb" data-gow="${l.ch}"><span><b>${CAT[e.cat]} ${e.at==='World'?'ระดับโลก':e.at} ${e.yr||''}</b><small>${e.info&&!w?'🔒 ไม่เปิดปริมาณ':chWaterText(w).replace(/<[^>]+>/g,'')}</small></span><i>›</i></button>`}).join('')}</div>`}
 const RREG={cn:'China จีน',my:'Malaysia มาเลเซีย',hk:'Hong Kong ฮ่องกง',th:'Thailand ไทย',sg:'Singapore สิงคโปร์'};
 function rHay(r){return [r.who,r.t,r.dev,r.gr,r.grind,r.bean,RCAT[r.cat],RREG[r.reg],...(r._cc||[]).flatMap(k=>[k,CTK[k][1]]),...(r.spec||[]).flat()].filter(v=>v!=null).join(' ')}
 const RCOMP=[['ap','AeroPress'],['brew','Brewer'],['oth','สูตรอื่นๆ'],['all','ทั้งหมด']];
@@ -2850,6 +2872,7 @@ $('#r-clear').addEventListener('click',()=>{$('#r-q').value='';$('#r-grinder').v
 $('#r-filter').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;rLvl=b.dataset.f;renderRecipes()});
 $('#r-comp').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;rComp=b.dataset.c;rLvl='all';$('#r-cty').value='';store.set('rcomp',rComp);renderRecipes()});
 $('#r-cty').addEventListener('change',renderRecipes);
+document.querySelectorAll('#rc-list,#pm-list').forEach(L=>L.addEventListener('click',e=>{const w=e.target.closest('[data-gow]');if(w){window.dibGoW(+w.dataset.gow);return}const o=e.target.closest('[data-goion]');if(o)window.dibGoIon(+o.dataset.goion)}));
 document.querySelectorAll('#rc-list,#pm-list').forEach(L=>L.addEventListener('click',e=>{const dz=e.target.closest('[data-dose]');if(dz&&e.target.closest('button')){const i=+dz.dataset.dose,b=baseDose(R[i]);
     if(e.target.closest('[data-dr]'))delete rDose[i];else{const d=Math.max(1,Math.min(200,(doseOf(i)||b)+ +e.target.closest('button').dataset.dd));if(Math.abs(d-(R[i].def||b))<1e-9)delete rDose[i];else rDose[i]=d}
     saveDose();keepOpen(renderRecipes);return}
@@ -3277,11 +3300,11 @@ window.addEventListener('hashchange',route);window.__route=route;
   window.dibSearch=openS;
   function rank(arr,q,head){const t=qNorm(q).split(/\s+/)[0]||'';return arr.map((x,k)=>({x,k,s:qMatch(t,head(x))?0:1})).sort((a,b)=>a.s-b.s||a.k-b.k).map(o=>o.x)}
   function rRow({r,i}){const d=sv(r,/^กาแฟ/),w=sv(r,/^(น้ำรวม|น้ำชง|น้ำ$|เสิร์ฟ)/);
-    return `<button type="button" class="gs-it" data-gr="${i}"><span class="gs-ic">${/aeropress/i.test(r.dev)?'🫙':'☕'}</span><span class="gs-b"><b>${cut(r.who,60)}</b><small>${cut(r.t,70)}</small><small>${cut(r.dev,60)}</small></span>${d?`<span class="gs-n">${d}${w?`<span>${w}</span>`:''}</span>`:''}</button>`}
+    return `<button type="button" class="gs-it" data-gr="${i}"><span class="gs-ic">${/aeropress/i.test(r.dev)?'🫙':'☕'}</span><span class="gs-b"><b>${cut(r.who,60)}${RW[i]?' <span class="gs-lk">+💧น้ำ</span>':''}</b><small>${cut(r.t,70)}</small><small>${cut(r.dev,60)}</small></span>${d?`<span class="gs-n">${d}${w?`<span>${w}</span>`:''}</span>`:''}</button>`}
   function wRow({e,i}){const comp=e.cat==='guide'?CAT[e.cat]:`${FLAG[e.at]||''} ${CAT[e.cat]} ${e.at==='World'?'ระดับโลก':e.at} ${e.yr||''}`;
     const cf=(e.cf||[]).map(c=>[c.c,c.v,c.p].filter(Boolean).join(' ')).filter(Boolean).join(' + ');
     const w=(e.w||[])[0];
-    return `<button type="button" class="gs-it" data-gw="${i}"><span class="gs-ic">💧</span><span class="gs-b"><b>${cut(e.who,60)}</b><small>${cut(comp,70)}${cf?' · '+cut(cf,50):''}</small>${w?`<small>${cut(chWaterText(w),80)}</small>`:''}</span>${w&&w.ppm?`<span class="gs-n">${w.ppm}<span>ppm</span></span>`:''}</button>`}
+    return `<button type="button" class="gs-it" data-gw="${i}"><span class="gs-ic">💧</span><span class="gs-b"><b>${cut(e.who,60)}${CHR[i]?' <span class="gs-lk">+☕ชง</span>':''}</b><small>${cut(comp,70)}${cf?' · '+cut(cf,50):''}</small>${w?`<small>${cut(chWaterText(w),80)}</small>`:''}</span>${w&&w.ppm?`<span class="gs-n">${w.ppm}<span>ppm</span></span>`:''}</button>`}
   function draw(){const q=Q.value.trim();
     if(!q){OUT.innerHTML=`<p class="note" style="margin:6px 2px 0">ค้นได้ทั้งชื่อแชมป์ ประเทศ (ไทยหรืออังกฤษก็ได้) ปี เมล็ด โพรเซส อุปกรณ์ เครื่องบด และชื่อแร่ พิมพ์หลายคำได้ เช่น "AeroPress 2026 ไต้หวัน"</p><div class="gs-sug">${SUG.map(x=>`<button type="button" data-sug="${x}">${x}</button>`).join('')}</div>`;return}
     const rs=scope==='w'?[]:rank(R.map((r,i)=>({r,i})).filter(x=>qMatch(q,rHay(x.r))),q,x=>x.r.who+' '+x.r.t);
@@ -3296,6 +3319,9 @@ window.addEventListener('hashchange',route);window.__route=route;
   function resetR(q){$('#r-q').value=q||'';$('#r-grinder').value='';setRFilter();renderRecipes()}
   function resetW(q){chF='all';$('#ch-filter').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='all'));$('#ch-q').value=q||'';renderCh()}
   function toWater(fn){nav('#water',()=>{showSub('v-water','apax');const box=$('#ch-list').closest('details');if(box)box.open=true;fn()})}
+  window.dibGoW=j=>{resetW('');toWater(()=>hit($(`#ch-list [data-chi="${j}"]`)))};
+  window.dibGoR=i=>{resetR('');nav('#recipes',()=>{const el=$(`#rc-list [data-ri="${i}"]`);if(el){const d=el.querySelector('details');if(d)d.open=true}hit(el)})};
+  window.dibGoIon=k=>nav('#water',()=>{showSub('v-water','ionplus');const b=document.querySelectorAll('[data-ionp]')[k];if(b){b.click();hit(b.closest('.stack')||b)}});
   OUT.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
     if(b.dataset.sug){Q.value=b.dataset.sug;draw();return}
     if(b.dataset.gr!=null){const i=b.dataset.gr;closeS();resetR('');nav('#recipes',()=>{const el=$(`#rc-list [data-ri="${i}"]`);if(el){const d=el.querySelector('details');if(d)d.open=true}hit(el)});return}
