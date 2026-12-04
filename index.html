@@ -3315,17 +3315,17 @@ window.addEventListener('hashchange',route);window.__route=route;
     if(ws.length)h+=`<div class="gs-h"><span>💧 สูตรน้ำแชมป์</span><span>${ws.length} สูตร</span></div><div class="gs-list">${ws.slice(0,MAX).map(wRow).join('')}${ws.length>MAX?`<button type="button" class="gs-more" data-all="w">ดูสูตรน้ำทั้ง ${ws.length} สูตรในแท็บน้ำ →</button>`:''}</div>`;
     OUT.innerHTML=h;OUT.scrollTop=0}
   function nav(hash,fn){if(location.hash!==hash){location.hash=hash;setTimeout(fn,160)}else setTimeout(fn,40)}
-  function hit(el){if(!el)return;el.scrollIntoView({block:'start'});el.classList.remove('gs-hit');void el.offsetWidth;el.classList.add('gs-hit')}
+  function hit(el){if(!el)return;const sc=el.closest('.ch-list');if(sc){sc.scrollTop=Math.max(0,el.offsetTop-sc.offsetTop-6);const y=sc.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--subnav-h'))||0)-14;scrollTo(0,y)}else el.scrollIntoView({block:'start'});el.classList.remove('gs-hit');void el.offsetWidth;el.classList.add('gs-hit')}
   function resetR(q){$('#r-q').value=q||'';$('#r-grinder').value='';setRFilter();renderRecipes()}
   function resetW(q){chF='all';$('#ch-filter').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==='all'));$('#ch-q').value=q||'';renderCh()}
   function toWater(fn){nav('#water',()=>{showSub('v-water','apax');const box=$('#ch-list').closest('details');if(box)box.open=true;fn()})}
-  window.dibGoW=j=>{resetW('');toWater(()=>hit($(`#ch-list [data-chi="${j}"]`)))};
+  window.dibGoW=j=>{resetW(String(CH[j].who||'').split(/[(—]/)[0].trim());toWater(()=>hit($(`#ch-list [data-chi="${j}"]`)))};
   window.dibGoR=i=>{resetR('');nav('#recipes',()=>{const el=$(`#rc-list [data-ri="${i}"]`);if(el){const d=el.querySelector('details');if(d)d.open=true}hit(el)})};
   window.dibGoIon=k=>nav('#water',()=>{showSub('v-water','ionplus');const b=document.querySelectorAll('[data-ionp]')[k];if(b){b.click();hit(b.closest('.stack')||b)}});
   OUT.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
     if(b.dataset.sug){Q.value=b.dataset.sug;draw();return}
     if(b.dataset.gr!=null){const i=b.dataset.gr;closeS();resetR('');nav('#recipes',()=>{const el=$(`#rc-list [data-ri="${i}"]`);if(el){const d=el.querySelector('details');if(d)d.open=true}hit(el)});return}
-    if(b.dataset.gw!=null){const i=b.dataset.gw;closeS();resetW('');toWater(()=>{const el=$(`#ch-list [data-chi="${i}"]`);hit(el)});return}
+    if(b.dataset.gw!=null){const i=b.dataset.gw;closeS();resetW(String(CH[i].who||'').split(/[(—]/)[0].trim());toWater(()=>{const el=$(`#ch-list [data-chi="${i}"]`);hit(el)});return}
     if(b.dataset.all==='r'){const q=Q.value.trim();closeS();resetR(q);nav('#recipes',()=>hit($('#r-q').closest('.r-find')));return}
     if(b.dataset.all==='w'){const q=Q.value.trim();closeS();resetW(q);toWater(()=>hit($('#ch-q')));return}});
   Q.addEventListener('input',draw);
