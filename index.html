@@ -60,8 +60,12 @@ h3{font-family:var(--display);font-weight:600;font-size:17px;margin:0}
 .sub{color:var(--muted);margin:0 0 10px;max-width:65ch;font-size:14px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media (max-width:720px){.grid2{grid-template-columns:1fr}}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:720px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.grid2>*,.gc,.gc-row,.gc-val{min-width:0;max-width:100%}
+select{max-width:100%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+input[type=range]{font-size:16px}
+html,body{overflow-x:clip}
 .stack{display:flex;flex-direction:column;gap:14px}
 label.f{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted);min-width:0}
 label.f span.k{font-size:13px;font-weight:600;color:var(--muted)}
