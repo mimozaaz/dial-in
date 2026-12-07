@@ -9,7 +9,7 @@
 - `manifest.webmanifest` และไอคอนต่าง ๆ: ตั้งค่า PWA
 - `FEATURES.md`: รายการฟีเจอร์และบันทึกการอัปเดตแต่ละเวอร์ชัน
 - 5 แท็บล่าง: บด · น้ำ · สูตร · เครื่องมือ · สมุด
-- ข้อมูลผู้ใช้เก็บใน localStorage ใต้ key `dib-*` (`dib-log`, `dib-cup`, `dib-cupdraft`, `dib-cupset`, `dib-rdose`, `dib-role`)
+- ข้อมูลผู้ใช้เก็บใน localStorage ใต้ key `dib-*` (`dib-log`, `dib-cup`, `dib-cupdraft`, `dib-cupset`, `dib-rdose`, `dib-role`, `dib-c2sim`, `dib-c2stage`)
   ห้ามเปลี่ยนชื่อ key หรือรูปแบบข้อมูลถ้าไม่มี migration เพราะจะทำให้บันทึกเดิมของเจ้าของหาย
 
 ## ทุกครั้งที่ปล่อยเวอร์ชันใหม่ (ต้องทำ)

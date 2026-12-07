@@ -395,10 +395,70 @@ ol.steps b.hl{font-family:var(--mono);font-weight:700;color:var(--fg);white-spac
 #gate button{min-height:48px;border-radius:14px;border:0;background:var(--accent);color:#fff;font-family:inherit;font-weight:600;font-size:16px}
 html:not([data-role]) .wrap{visibility:hidden}
 html[data-role="tools"] .bnav a:not([data-tab="tools"]){display:none}
-html[data-role="tools"] #v-tools .subnav button:is([data-go="timer"],[data-go="fix"],[data-go="cut"]),html[data-role="tools"] #v-tools :is([data-sub="timer"],[data-sub="fix"],[data-sub="cut"]),html[data-role="tools"] #v-tools .howto li:is(:nth-child(3),:nth-child(4)){display:none!important}
+html[data-role="tools"] #v-tools .subnav button:is([data-go="timer"],[data-go="fix"],[data-go="cut"],[data-go="c2c"]),html[data-role="tools"] #v-tools :is([data-sub="timer"],[data-sub="fix"],[data-sub="cut"],[data-sub="c2c"]),html[data-role="tools"] #v-tools .howto li:is(:nth-child(3),:nth-child(4)){display:none!important}
 html[data-role="tools"] .bnav .in{grid-template-columns:1fr;max-width:200px}
 html[data-role="log"] .bnav a:not([data-tab="log"]){display:none}html[data-role="log"] .bnav .in{grid-template-columns:1fr;max-width:200px}
 .logout{display:none}html[data-role] .logout{display:flex}
+
+/* ---- เชอร์รี่ → แก้ว (v104) ---- */
+.c2{display:flex;flex-direction:column;gap:14px}
+.c2-hero{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 16%,var(--surface)),var(--surface) 70%);border:1px solid var(--line);border-radius:18px;padding:16px}
+.c2-hero h3{margin:0 0 4px;font-size:20px}.c2-hero p{margin:0;font-size:14px;color:var(--muted);line-height:1.55}
+.c2-map{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+.c2-map::before{content:"";position:absolute;left:12%;right:12%;top:27px;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 11px)}
+.c2-map button{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;font:inherit;border:0;background:transparent;color:var(--muted);cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+.c2-map .dot{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:var(--surface);border:1.5px solid var(--line);transition:transform .15s,border-color .15s,background .15s}
+.c2-map .lb{font-size:13px;font-weight:600;line-height:1.2;text-align:center}.c2-map .en{font-size:10.5px;font-family:var(--mono);opacity:.8}
+.c2-map button[aria-pressed="true"]{color:var(--fg)}
+.c2-map button[aria-pressed="true"] .dot{border:2px solid var(--accent);background:var(--accent-soft);transform:scale(1.06)}
+.c2-map button:active .dot{transform:scale(.94)}
+.c2-intro{font-size:14px;line-height:1.6;color:var(--muted);margin:0}
+.c2-intro b{color:var(--fg)}
+.c2-list{display:flex;flex-direction:column;gap:10px}
+.c2-v{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.c2-v>summary{list-style:none;display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:13px 14px;cursor:pointer;min-height:56px}
+.c2-v>summary::-webkit-details-marker{display:none}
+.c2-v>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);grid-column:2;grid-row:1;align-self:center;margin-right:4px;transition:transform .2s}
+.c2-v[open]>summary::after{transform:rotate(225deg)}
+.c2-v .nm{font-weight:600;font-size:16px;line-height:1.3}.c2-v .nm small{font-family:var(--mono);font-size:11.5px;color:var(--muted);font-weight:500;margin-left:6px}
+.c2-v .one{grid-column:1/-1;font-size:13.5px;color:var(--muted);line-height:1.5}
+.c2-v .fx{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.c2-fx{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--sunk);color:var(--fg)}
+.c2-fx.up{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.c2-fx.dn{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+.c2-fx.risk{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.c2-body{padding:0 14px 14px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.6}
+.c2-body h4{margin:0;font-size:12px;letter-spacing:.03em;color:var(--muted);font-weight:600}
+.c2-body p{margin:2px 0 0}
+.c2-tip{background:var(--accent-soft);border-radius:10px;padding:10px 12px}
+.c2-tip h4{color:var(--accent)}
+.c2-opts{display:grid;gap:6px}.c2-opts div{display:grid;grid-template-columns:minmax(92px,34%) 1fr;gap:8px;padding:7px 0;border-top:1px dashed var(--line)}
+.c2-opts div:first-child{border-top:0}.c2-opts b{font-weight:600}
+.c2-go{display:flex;flex-wrap:wrap;gap:8px}
+/* simulator */
+.c2-sim{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.c2-sim h3{margin:0;font-size:19px}
+.c2-field{display:flex;flex-direction:column;gap:7px}
+.c2-field>.k{font-size:12.5px;font-weight:600;color:var(--muted);display:flex;justify-content:space-between;align-items:baseline}
+.c2-field>.k b{font-family:var(--mono);font-size:17px;color:var(--fg)}
+.c2-chips{display:flex;flex-wrap:wrap;gap:6px}
+.c2-chips button{font:inherit;font-size:13.5px;min-height:40px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.c2-chips button[aria-pressed="true"]{border:2px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600;padding:6px 12px}
+.c2-range{width:100%;accent-color:var(--accent);height:32px}
+.c2-out{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:760px){.c2-out{grid-template-columns:minmax(0,380px) 1fr}}
+.c2-radar{width:100%;max-width:380px;height:auto;justify-self:center}
+.c2-read{font-size:15px;line-height:1.6;margin:0}
+.c2-read b{color:var(--accent)}
+.c2-big{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.c2-big .s{background:var(--sunk);border-radius:12px;padding:10px 12px;min-width:0}
+.c2-big .l{font-size:11.5px;font-weight:600;color:var(--muted)}
+.c2-big .v{font-family:var(--mono);font-weight:700;font-size:24px;line-height:1.15;font-variant-numeric:tabular-nums}
+.c2-big .v small{font-size:13px;font-weight:600;color:var(--muted)}
+.c2-big .s.hot .v{color:var(--accent)}.c2-big .s.wt .v{color:var(--ink2)}
+.c2-adv{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:14px;line-height:1.55}
+.c2-adv li{display:grid;grid-template-columns:24px 1fr;gap:6px}
+.c2-warn{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--fg);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.55}
 
 /* ---- global search (v99) ---- */
 .gs-fab{display:none;position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:21;width:54px;height:54px;border-radius:50%;border:0;background:var(--accent);color:#fff;place-items:center;box-shadow:0 6px 18px rgb(0 0 0/.22);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .18s,opacity .18s}
@@ -1151,6 +1211,41 @@ body.gs-on{overflow:hidden}
         <thead><tr><th>อาการ</th><th>น่าจะเป็น</th><th>ลองปรับ (ทีละอย่าง)</th></tr></thead>
         <tbody id="ts-body"></tbody>
       </table></div>
+    </div>
+    <div data-sub="c2c" data-sublabel="เชอร์รี่ → แก้ว" data-order="5" class="section c2">
+      <div class="c2-hero">
+        <h3>เชอร์รี่ → แก้ว</h3>
+        <p>แผนที่ตัวแปรตั้งแต่ไร่จนถึงแก้ว แตะแต่ละช่วงดูว่าอะไรเปลี่ยนรสได้บ้าง แล้วลองจำลองถ้วยจากข้อมูลบนถุงกาแฟข้างล่าง</p>
+        <div class="c2-map" id="c2-map" role="group" aria-label="ช่วงของกาแฟ"></div>
+      </div>
+      <p class="c2-intro" id="c2-intro"></p>
+      <div class="c2-list" id="c2-list"></div>
+
+      <div class="c2-sim" id="c2-sim">
+        <div>
+          <h3>จำลองถ้วยจากถุงกาแฟ</h3>
+          <p class="note" style="margin:4px 0 0">ใส่ค่าที่เขียนบนถุง ได้หน้าตารสที่น่าจะออก กับจุดเริ่มชงสำหรับวันแรกที่เปิดถุง</p>
+        </div>
+        <div class="c2-field"><span class="k">ความสูง <b id="c2-altv">1,800 m</b></span>
+          <input class="c2-range" id="c2-alt" type="range" min="600" max="2600" step="50" value="1800" aria-label="ความสูงของไร่ (เมตร)"></div>
+        <div class="c2-field"><span class="k">สายพันธุ์</span><div class="c2-chips" id="c2-var"></div></div>
+        <div class="c2-field"><span class="k">โพรเซส</span><div class="c2-chips" id="c2-proc"></div></div>
+        <div class="c2-field"><span class="k">ระดับคั่ว</span><div class="c2-chips" id="c2-roast"></div></div>
+        <div class="c2-field"><span class="k">จะชงด้วย</span><div class="c2-chips" id="c2-brew"></div></div>
+        <div class="c2-out">
+          <svg class="c2-radar" id="c2-radar" viewBox="0 0 340 318" role="img" aria-label="หน้าตารสที่น่าจะออก"></svg>
+          <div class="stack" style="gap:12px">
+            <p class="c2-read" id="c2-read"></p>
+            <div class="c2-big" id="c2-big"></div>
+            <ul class="c2-adv" id="c2-adv"></ul>
+            <div class="c2-go">
+              <button class="btn" type="button" id="c2-toconv">ส่งค่าบดไปแปลง →</button>
+              <button class="btn" type="button" data-c2go="water">ไปหน้าน้ำ →</button>
+            </div>
+          </div>
+        </div>
+        <p class="note" style="margin:0">เป็นโมเดลคร่าวๆ จากแนวโน้มทั่วไปของแต่ละตัวแปร ไม่ใช่ผลวัดจริง เมล็ดแต่ละล็อตต่างกันได้มาก ใช้เป็นจุดเริ่มแล้วชิมปรับทีละตัวแปร</p>
+      </div>
     </div>
     <p class="logout" style="justify-content:center;align-items:center;gap:6px;margin:24px 0 8px;font-size:13px;color:var(--muted)">เข้าใช้งานแล้ว · <button type="button" class="linkbtn" onclick="dibLogout()">ออกจากระบบ</button></p>
   </section>
@@ -3285,7 +3380,7 @@ document.querySelectorAll('section[data-view]').forEach(sec=>{const subs=[...sec
   const saved=store.get('sub-'+sec.id,'');showSub(sec,subs.some(s=>s.dataset.sub===saved)?saved:subs[0].dataset.sub);});
 
 /* ---------- Tabs (hash) ---------- */
-function route(){const h=(location.hash||'#grind').slice(1);let v=['grind','water','brewers','recipes','perme','tools','log'].includes(h)?h:'grind';if(document.documentElement.dataset.role==='log'&&v!=='log'){v='log';if(location.hash!=='#log')history.replaceState(null,'','#log')}if(document.documentElement.dataset.role==='tools'){if(v!=='tools'){v='tools';if(location.hash!=='#tools')history.replaceState(null,'','#tools')}const T=document.getElementById('v-tools'),cur=T.querySelector('[data-sub]:not([hidden])');if(!cur||/^(timer|fix|cut)$/.test(cur.dataset.sub))showSub(T,'ey')}
+function route(){const h=(location.hash||'#grind').slice(1);let v=['grind','water','brewers','recipes','perme','tools','log'].includes(h)?h:'grind';if(document.documentElement.dataset.role==='log'&&v!=='log'){v='log';if(location.hash!=='#log')history.replaceState(null,'','#log')}if(document.documentElement.dataset.role==='tools'){if(v!=='tools'){v='tools';if(location.hash!=='#tools')history.replaceState(null,'','#tools')}const T=document.getElementById('v-tools'),cur=T.querySelector('[data-sub]:not([hidden])');if(!cur||/^(timer|fix|cut|c2c)$/.test(cur.dataset.sub))showSub(T,'ey')}
   document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
   const nv=(v==='brewers'||v==='perme')?'recipes':v;{const ft=document.querySelector('footer');if(ft)ft.hidden=v!=='grind';}document.querySelectorAll('.bnav a').forEach(a=>{if(a.dataset.tab===nv)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo({top:0});}
 window.addEventListener('hashchange',route);window.__route=route;
@@ -3334,6 +3429,191 @@ window.addEventListener('hashchange',route);window.__route=route;
   $('#gs-open').addEventListener('click',openS);
   $('#gs-x').addEventListener('click',closeS);
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!S.hidden)closeS()});
+})();
+/* ---------- เชอร์รี่ → แก้ว (v104) ---------- */
+(()=>{const MAP=$('#c2-map');if(!MAP)return;
+const U=(t)=>[t,'up'],D=(t)=>[t,'dn'],R=(t)=>[t,'risk'];
+const STAGES=[
+ {k:'farm',ic:'🌱',lb:'ไร่',en:'Farm',intro:'<b>ไร่</b> กำหนด "ศักยภาพ" ของเมล็ด คนชงคุมไม่ได้ แต่ต้องรู้ เพราะมันบอกว่าเมล็ดนี้ทนน้ำร้อนแค่ไหน และควรดันรสไปทางไหน ใช้เล่าในพรีเซนต์ได้ด้วย',
+  v:[
+  {n:'ความสูง',en:'Altitude',one:'ยิ่งสูง อากาศยิ่งเย็น เชอร์รี่สุกช้า เมล็ดแน่นและซับซ้อนขึ้น',fx:[U('เปรี้ยวสด'),U('ซับซ้อน'),D('บอดี้')],
+   what:'ความสูงเหนือระดับน้ำทะเลของไร่ ที่สำคัญจริงคืออุณหภูมิ ไร่ที่ห่างเส้นศูนย์สูตรมากจะเย็นตั้งแต่ระดับที่ต่ำกว่า เช่นทางเหนือของไทยหรือยูนนานที่ 1,200–1,500 m อาจเย็นพอๆ กับไร่ 1,800 m+ ในโคลอมเบีย',
+   cup:'สูง: เปรี้ยวสดใส กลิ่นดอกไม้/ผลไม้ชัด · ต่ำ: บอดี้มากขึ้น โทนช็อกโกแลต ถั่ว เปรี้ยวนุ่ม',
+   tip:'เมล็ดจากที่สูงมักแน่น สกัดยากกว่า ใช้น้ำร้อนขึ้นหรือบดละเอียดขึ้นได้ ส่วนเมล็ดที่ต่ำลองลดอุณหภูมิเพื่อไม่ให้ขมฝาด',go:[['range','ช่วงบดตามวิธีชง']]},
+  {n:'สายพันธุ์',en:'Variety',one:'DNA ของรส ตัวกำหนดเพดานกลิ่นดอกไม้ ความฉ่ำ และความใส',fx:[U('กลิ่น'),U('เอกลักษณ์')],
+   what:'สายพันธุ์ของต้นกาแฟ Arabica แต่ละตัวมีโปรไฟล์ประจำตัว แต่ไร่ โพรเซส และการคั่วยังเปลี่ยนผลได้มาก',
+   opts:[['Geisha / Gesha','ดอกมะลิ ชา เบอร์กาม็อต บอดี้เบา ใสมาก'],['SL28 / SL34','แบล็กเคอร์แรนต์ มะเขือเทศ เปรี้ยวฉ่ำ'],['เอธิโอเปียพื้นเมือง (74110 ฯลฯ)','ดอกไม้ ส้ม ชาดำ'],['Bourbon / Caturra / Typica','หวานสมดุล คาราเมล ผลไม้แดง'],['Pink Bourbon / Sidra','ผลไม้ฉ่ำ ดอกไม้ หวานแบบลูกกวาด'],['Catimor / Castillo','บอดี้ดี ถั่ว ช็อกโกแลต ใสน้อยกว่า'],['Eugenioides','หวานมาก เปรี้ยวต่ำ เหมือนน้ำอ้อย/ซีเรียล']],
+   tip:'สายพันธุ์ดอกไม้ (Geisha, เอธิโอเปีย) ตั้งใจเก็บความใส: กระดาษกรวย ไหลเร็ว คนน้อย · สายพันธุ์บอดี้ ลองดริปเปอร์ก้นแบนหรือ AeroPress'},
+  {n:'ดินและภูมิอากาศ',en:'Terroir',one:'ดิน ฝน และอุณหภูมิกลางวัน–กลางคืน',fx:[U('เอกลักษณ์แหล่งปลูก')],
+   what:'ดินภูเขาไฟ ปริมาณฝน ช่วงแล้ง และความต่างอุณหภูมิกลางวันกับกลางคืน มีผลต่อการสะสมน้ำตาลและกรดในเชอร์รี่',
+   cup:'กลางวันอุ่น กลางคืนเย็น เชอร์รี่สุกช้า มักให้กรดหลากหลายและหวานซ้อน',
+   tip:'ใช้ตอนพรีเซนต์: เล่าว่าทำไมรสถึงเป็นแบบนี้ กรรมการชอบเรื่องที่โยงไร่กับรสในแก้วได้จริง'},
+  {n:'ร่มเงา',en:'Shade',one:'ร่มไม้ทำให้สุกช้า คล้ายปลูกสูงขึ้น',fx:[U('หวาน'),U('ซับซ้อน')],
+   what:'ปลูกใต้ร่มไม้ใหญ่ เชอร์รี่ได้แดดน้อยลง อุณหภูมิต่ำลง ใช้เวลาสุกนานขึ้น',
+   cup:'มักได้ความหวานและความซับซ้อนเพิ่ม แลกกับผลผลิตที่ลดลง',
+   tip:'ถ้าเมล็ดปลูกต่ำแต่ใต้ร่ม อย่ารีบตั้งน้ำเย็น ลองแบบกลางๆ ก่อน'},
+  {n:'ความสุกตอนเก็บ',en:'Ripeness · Brix',one:'เก็บเฉพาะลูกสุกจัด วัดความหวานด้วย Brix',fx:[U('หวาน'),R('ลูกดิบ = ฝาด/เขียว')],
+   what:'ไร่สเปเชียลตี้เก็บทีละลูก หลายที่วัด °Brix ของเชอร์รี่ก่อนเก็บ ลูกสุกจัดมักอยู่ราว 18–24 °Bx ขึ้นกับสายพันธุ์และพื้นที่',
+   cup:'สุกสม่ำเสมอ: หวาน ใส · มีลูกดิบปน: ฝาด กลิ่นหญ้า/ถั่วดิบ · สุกเกิน: กลิ่นหมัก แอลกอฮอล์',
+   tip:'ถ้าชิมแล้วเจอฝาดเขียวทุกค่าบด อาจไม่ใช่ปัญหาการชง ลองบันทึกเป็น defect ในหน้าประเมิน',go:[['cup','ประเมินกาแฟ']]},
+  {n:'การคัด',en:'Sorting',one:'คัดลูกลอยน้ำ เมล็ดตำหนิ และขนาดเมล็ด',fx:[U('ความสะอาด'),U('ความสม่ำเสมอ')],
+   what:'แช่เชอร์รี่ในน้ำ ลูกลอยคือไม่สมบูรณ์ ทิ้งไป หลังสีเปลือกคัดขนาด (screen size) และคัดเมล็ดตำหนิออก',
+   cup:'คัดดี: ถ้วยสะอาด รสนิ่ง · ขนาดเมล็ดปนกัน: คั่วสุกไม่เท่ากัน รสแตกแถว',
+   tip:'เมล็ดแข่งระดับ Lot เล็ก ลองคัดเมล็ดตำหนิออกเองก่อนคั่ว/ก่อนบดอีกรอบ'}]},
+ {k:'proc',ic:'🫘',lb:'โพรเซส',en:'Process',intro:'<b>โพรเซส</b> คือวิธีเอาเปลือกและเมือกออกแล้วตากให้แห้ง เป็นตัวแปรที่เปลี่ยนรสได้แรงที่สุดหลังสายพันธุ์ และบอกเราว่าควรชง "ดัน" หรือ "ถนอม"',
+  v:[
+  {n:'Washed',en:'ล้างน้ำ',one:'ลอกเปลือก หมักให้เมือกหลุด แล้วล้างออกก่อนตาก',fx:[U('ใส'),U('เปรี้ยวชัด'),D('บอดี้')],
+   what:'สีเปลือกออก หมักในถังน้ำหรือหมักแห้ง 12–72 ชม. ให้จุลินทรีย์ย่อยเมือก ล้างแล้วตาก',
+   cup:'ถ้วยสะอาด เห็นเอกลักษณ์ของสายพันธุ์และแหล่งปลูกชัดที่สุด',
+   tip:'ทนการสกัดสูง: น้ำร้อน 93–96°C คน/swirl ได้เต็มที่ น้ำ KH ต่ำช่วยให้เปรี้ยวสดเด้ง',go:[['water','หน้าน้ำ']]},
+  {n:'Honey',en:'Pulped natural',one:'ลอกเปลือกแต่เหลือเมือกตอนตาก Yellow → Red → Black ยิ่งเข้มยิ่งเหลือเมือกมาก',fx:[U('หวาน'),U('บอดี้'),U('ผลไม้')],
+   what:'สีเปลือกออกแล้วตากทั้งเมือก สี Yellow/Red/Black บอกปริมาณเมือกและความช้าของการตากคร่าวๆ',
+   cup:'หวานแบบน้ำผึ้ง/ผลไม้สุก บอดี้กลม อยู่ระหว่าง Washed กับ Natural',
+   tip:'เริ่มกลางๆ 92–94°C ถ้าเปรี้ยวแหลมไปลองน้ำ KH สูงขึ้นเล็กน้อย'},
+  {n:'Natural',en:'Dry process',one:'ตากทั้งลูกจนแห้ง เมล็ดดูดรสผลไม้จากเนื้อ',fx:[U('ผลไม้สุก'),U('บอดี้'),R('หมักเกิน')],
+   what:'ตากเชอร์รี่ทั้งลูกบนแคร่ยกสูง 2–4 สัปดาห์ พลิกบ่อยๆ แล้วค่อยสีเปลือกแห้งออก',
+   cup:'เบอร์รี่ สตรอว์เบอร์รี่ ไวน์ บอดี้หนา ถ้าคุมไม่ดีจะออกหมัก ยีสต์ ดิน',
+   tip:'ถนอมไว้: ลดอุณหภูมิ 88–92°C เทเบา คนน้อย บดหยาบขึ้นเล็กน้อย เพื่อให้ผลไม้ชัดแต่ไม่ขุ่น'},
+  {n:'Anaerobic',en:'หมักไร้ออกซิเจน',one:'หมักในถังปิดสนิท คุมเวลาและอุณหภูมิ',fx:[U('กลิ่นจัด'),U('ไวน์/เครื่องเทศ'),R('ใสน้อย')],
+   what:'ใส่เชอร์รี่หรือเมล็ดติดเมือกในถังปิด ไม่มีออกซิเจน มักปล่อยแก๊สทางวาล์ว หมัก 24 ชม. ถึงหลายวัน แล้วตากแบบ Natural หรือ Washed',
+   cup:'ไวน์ อบเชย เหล้ารัม ลิ้นจี่ ผลไม้ดอง หวานหนัก ยิ่งหมักนานยิ่งจัด',
+   tip:'สกัดง่ายและกลิ่นมาเร็ว: 86–91°C บดหยาบขึ้น เวลาสั้นลง น้ำ KH ปานกลางช่วยเกลี่ยความหมัก'},
+  {n:'Carbonic Maceration',en:'CM',one:'อัด CO₂ เข้าถังทั้งลูก ยืมเทคนิคมาจากไวน์',fx:[U('ผลไม้ฉ่ำ'),U('หวาน'),R('หมัก')],
+   what:'หมักเชอร์รี่ทั้งลูกในถังที่ไล่อากาศด้วย CO₂ การหมักเกิดในเซลล์ผลไม้เอง ได้ผลไม้ที่สดกว่า Anaerobic ทั่วไป',
+   cup:'องุ่น ผลไม้ป่า หมากฝรั่ง ฉ่ำแบบผลไม้สด',
+   tip:'คล้าย Anaerobic: ลดอุณหภูมิ คนน้อย ชิมดูว่าความหวานยังอยู่ตอนอุ่นลง'},
+  {n:'Thermal Shock',en:'แช่ร้อน–เย็น',one:'แช่เมล็ดหลังหมักในน้ำร้อนสลับเย็นเพื่อล็อกกลิ่น',fx:[U('กลิ่นหอมจัด'),U('ผลไม้'),R('กลิ่นอาจกลบไร่')],
+   what:'หลังหมัก (มักมีการเติมจุลินทรีย์) นำเมล็ดไปแช่น้ำร้อนแล้วน้ำเย็นทันที ให้กลิ่นจากน้ำหมักถูกดูดเข้าเมล็ด แล้วตาก เจอบ่อยในเมล็ดรอบแข่ง',
+   cup:'ผลไม้เมืองร้อน ดอกไม้ ลูกกวาด หอมตั้งแต่ตอนบด',
+   tip:'กลิ่นออกมาง่ายตั้งแต่ต้น ไม่ต้องดันการสกัด ลองอุณหภูมิต่ำและบายพาสเพื่อคุมความหวานเลี่ยน',go:[['cut','เป้า EY + บายพาส']]},
+  {n:'Co-ferment / Infused',en:'หมักร่วม',one:'หมักร่วมกับผลไม้ ยีสต์ ฮอปส์ หรือส่วนผสมอื่น',fx:[U('กลิ่นเฉพาะตัว'),R('ไม่ใช่กลิ่นของกาแฟล้วน')],
+   what:'ใส่วัตถุดิบอื่นลงไปในถังหมัก กลิ่นที่ได้จึงมีส่วนมาจากของที่ใส่ร่วม ไม่ใช่จากเมล็ดอย่างเดียว',
+   cup:'กลิ่นตรงตัวแบบผลไม้ที่ใส่ เช่น สตรอว์เบอร์รี่ เสาวรส อบเชย',
+   tip:'ก่อนเลือกเมล็ดแข่ง เช็กกติกาของรายการปีนั้นว่าอนุญาตไหม และบอกในพรีเซนต์ให้ชัดว่าใช้อะไรหมัก'},
+  {n:'การตากและพักเมล็ด',en:'Drying · Reposo',one:'ตากช้าและสม่ำเสมอจนความชื้นราว 10–12% แล้วพักเมล็ดก่อนสี',fx:[U('รสนิ่ง'),U('เก็บได้นาน')],
+   what:'ตากบนแคร่ ลาน หรือในโรงเรือน คุมไม่ให้แห้งเร็วเกินไป หลังตากพักเมล็ดในกระสอบหลายสัปดาห์ (reposo) ให้ความชื้นเท่ากันทั้งล็อต',
+   cup:'ตากดี: หวาน ใส อยู่ได้นาน · ตากเร็ว/ไม่ทั่ว: รสจางลงเร็ว กลิ่นกระดาษ ไม้',
+   tip:'เมล็ดสารเก่าหรือเก็บไม่ดีให้ถ้วยแบน ถ้าค่าบดและน้ำเหมือนเดิมแต่รสหายไป ลองเช็กอายุเมล็ด'}]},
+ {k:'roast',ic:'🔥',lb:'คั่ว',en:'Roast',intro:'<b>การคั่ว</b> เปลี่ยนน้ำตาลและกรดในเมล็ดให้กลายเป็นกลิ่นรส ระดับคั่วบอกเราตรงๆ ว่าควรใช้น้ำร้อนแค่ไหน บดเท่าไหร่ และต้องพักเมล็ดกี่วัน',
+  v:[
+  {n:'ระดับคั่ว',en:'Roast degree · Agtron',one:'อ่อน = เปรี้ยวสด ดอกไม้ · เข้มขึ้น = คาราเมล บอดี้ ขม',fx:[U('อ่อน: เปรี้ยว/ดอกไม้'),D('เข้ม: บอดี้/ขม')],
+   what:'วัดด้วยสีของเมล็ด (เลข Agtron ยิ่งสูงยิ่งอ่อน) คั่วแข่งดริปส่วนใหญ่เป็นอ่อนถึงอ่อนกลาง',
+   cup:'คั่วอ่อนเก็บกรดและกลิ่นดอกไม้ แต่ถ้าอ่อนไปจะเปรี้ยวแหลม กลิ่นหญ้า · คั่วเข้มขึ้นได้ความหวานคาราเมลและบอดี้ แลกกับความใส',
+   tip:'อ่อน: 94–96°C บดละเอียดขึ้น · กลาง: 88–91°C บดหยาบขึ้น ลดการคน เพื่อไม่ให้ขม',go:[['range','ช่วงบดตามวิธีชง']]},
+  {n:'Development',en:'DTR',one:'ช่วงเวลาหลังแตกครั้งแรกจนจบการคั่ว',fx:[U('หวาน'),R('สั้นไป: เขียว'),R('ยาวไป: แบน')],
+   what:'นับจาก first crack ถึงเทออก มักคิดเป็นสัดส่วนของเวลาทั้งหมด (Development Time Ratio) คั่วฟิลเตอร์หลายคนใช้ราว 15–25%',
+   cup:'สั้นไป (underdeveloped): เปรี้ยวแหลม ถั่วดิบ ฟาง สกัดยาก · ยาวไป: หวานแต่แบน กลิ่นผลไม้หาย',
+   tip:'ถ้าบดละเอียดแค่ไหน EY ก็ไม่ขึ้นและยังเปรี้ยวเขียว อาจเป็นที่การคั่ว ไม่ใช่ที่การชง',go:[['ey','วัด EY']]},
+  {n:'อัตราขึ้นของอุณหภูมิ',en:'RoR',one:'ความเร็วที่อุณหภูมิเมล็ดเพิ่มขึ้น ควรค่อยๆ ลดลงอย่างเรียบ',fx:[U('รสกลม'),R('crash/flick: แบน/ขม')],
+   what:'Rate of Rise คือองศาที่เพิ่มต่อนาที โปรไฟล์ที่ดีมักลดลงต่อเนื่อง ถ้าดิ่งลงฮวบ (crash) หรือเด้งขึ้นตอนท้าย (flick) จะเสียรส',
+   cup:'เรียบ: หวานและใส · crash: แบน กระดาษ · flick: ขมคั่ว ควัน',
+   tip:'ถามโรงคั่วหรือดูกราฟ ถ้ามีโปรไฟล์หลายแบบให้ลองชงเทียบแบบชิมปิดตา',go:[['blind','ชิมปิดตา']]},
+  {n:'การพักเมล็ด',en:'Rest · Degassing',one:'เมล็ดคั่วใหม่ปล่อยแก๊สมาก ต้องพักก่อนรสจะนิ่ง',fx:[U('รสเปิด'),R('ใหม่ไป: บลูมฟู สกัดไม่ทั่ว')],
+   what:'หลังคั่ว CO₂ ค่อยๆ ออกจากเมล็ด คั่วอ่อนแก๊สออกช้ากว่า หลายคนพักกาแฟดริปคั่วอ่อน 10–21 วัน และบางแชมป์พักนานกว่านั้น',
+   cup:'ใหม่ไป: บลูมฟูมาก น้ำไหลไม่ทั่ว รสแหลม แก๊สซ่า · พักพอ: หวานขึ้น กลิ่นเปิด · นานไป: กลิ่นจางลง',
+   tip:'จดวันคั่วในสมุดทุกครั้ง แล้วดูว่าวันไหนคะแนนดีที่สุดของเมล็ดนั้น',go:[['add','บันทึก']]},
+  {n:'การแช่แข็ง',en:'Freezing',one:'แช่แข็งเมล็ดเพื่อหยุดเวลา ใช้แบ่งโดสเก็บเมล็ดแข่ง',fx:[U('คงกลิ่น'),U('บดสม่ำเสมอขึ้น')],
+   what:'แบ่งโดสใส่ถุง/หลอดปิดสนิท ไล่อากาศ แล้วแช่แข็ง ตอนจะใช้บดตรงจากช่องฟรีซได้ ไม่ต้องรอละลาย (เลี่ยงไอน้ำเกาะ)',
+   cup:'รสใกล้วันที่เอาเข้าช่องฟรีซ มีงานวิจัยว่าเมล็ดเย็นบดได้ผงละเอียดและแคบกว่าเมล็ดอุณหภูมิห้อง',
+   tip:'เมล็ดเย็นบดออกมาละเอียดกว่าเดิม ถ้าเปลี่ยนมาบดจากช่องฟรีซ ลองหยาบขึ้น 1–2 คลิกแล้วชิมเทียบ'}]},
+ {k:'brew',ic:'☕',lb:'ชง',en:'Brew',intro:'<b>การชง</b> คือช่วงที่เราคุมได้ทั้งหมด ทุกตัวแปรข้างล่างมีเครื่องมือในแอปรองรับ กดไปใช้ได้เลย หลักเดียวที่สำคัญที่สุด: <b>เปลี่ยนทีละอย่าง</b>',
+  v:[
+  {n:'ขนาดบด',en:'Grind size',one:'ตัวปรับการสกัดหลัก ละเอียดขึ้น = สกัดมากขึ้นและไหลช้าลง',fx:[U('ละเอียด: สกัดมาก'),D('หยาบ: ใส/เปรี้ยว')],
+   what:'ขนาดผงกาแฟ กำหนดพื้นที่ผิวและความเร็วน้ำไหล เครื่องบดต่างกันใช้คลิกต่างกัน เทียบกันด้วยไมครอน',
+   cup:'ละเอียดไป: ขม ฝาด แห้งปลายลิ้น · หยาบไป: เปรี้ยวแหลม บาง จบสั้น',
+   tip:'ปรับทีละ 1–2 คลิกแล้วชิม ใช้ตัวแปลงค่าบดเมื่อเอาสูตรแชมป์ที่ใช้เครื่องบดอื่นมาลอง',go:[['grind','แปลงค่าบด'],['range','ช่วงบดตามวิธีชง']]},
+  {n:'อัตราส่วน',en:'Brew ratio',one:'กาแฟต่อน้ำ กำหนดความเข้ม (TDS) มากกว่ารส',fx:[U('น้ำน้อย: เข้ม/บอดี้'),D('น้ำมาก: บาง/ใส')],
+   what:'ดริปทั่วไปราว 1:15–1:17 สูตรแข่งหลายสูตรชงเข้มแล้วบายพาสน้ำ เพื่อคุมทั้ง EY และ TDS แยกกัน',
+   cup:'เข้มไป: หนัก รสทับกัน · จางไป: น้ำๆ แต่รสอาจยังถูก',
+   tip:'ถ้ารสดีแต่เข้ม/จางไป อย่าแก้ที่บด ปรับอัตราส่วนหรือบายพาสแทน',go:[['cut','เป้า EY'],['dilute','เจือจาง']]},
+  {n:'อุณหภูมิน้ำ',en:'Water temp',one:'น้ำร้อนสกัดเร็วและลึก น้ำเย็นลงถนอมความหวานและกลิ่นหมัก',fx:[U('ร้อน: สกัดมาก'),D('เย็น: นุ่ม/หวาน')],
+   what:'ช่วงที่นิยมราว 85–96°C แชมป์ AeroPress หลายคนใช้ต่ำกว่า 90°C บางสูตรเปลี่ยนอุณหภูมิกลางการเท',
+   cup:'ร้อนไป (กับคั่วกลาง/หมัก): ขม ฝาด เลี่ยน · เย็นไป (กับคั่วอ่อน): เปรี้ยวแบน สกัดไม่ถึง',
+   tip:'คั่วอ่อน + Washed = ร้อน · หมัก/Natural/คั่วกลาง = เย็นลง ลองจำลองถ้วยข้างล่าง'},
+  {n:'แร่ในน้ำ',en:'Water chemistry',one:'GH ช่วยดึงรส KH คุมความเปรี้ยว',fx:[U('GH: รสชัด/บอดี้'),D('KH: เปรี้ยวลดลง')],
+   what:'Mg และ Ca (GH) จับสารรสออกจากผงกาแฟ ส่วนไบคาร์บอเนต (KH) เป็นบัฟเฟอร์ที่กินความเปรี้ยว',
+   cup:'KH ต่ำ: เปรี้ยวสดเด้ง · KH สูงไป: แบน ทื่อ · GH สูงไป: หนัก ขม รสขุ่น',
+   tip:'ใช้หน้าน้ำคิดสูตร APAX / Lotus / ION+ หรือดูสูตรน้ำแชมป์ที่ใช้เมล็ดโพรเซสเดียวกับเรา',go:[['water','หน้าน้ำ'],['mguide','คู่มือน้ำ']]},
+  {n:'การคนและการเท',en:'Agitation',one:'swirl คน เทแรงหรือเบา เพิ่มหรือลดการสกัด',fx:[U('คนมาก: สกัดมาก/บอดี้'),R('มากไป: ขุ่น/ไหลช้า')],
+   what:'ความแรงสาย จำนวนรอบเท การ swirl หรือคน ทำให้ผงเคลื่อน สกัดเร็วขึ้น แต่ผงละเอียดอาจไปอุดกระดาษ',
+   cup:'คนพอดี: สกัดทั่ว รสกลม · มากไป: ไหลช้า ฝาด ขุ่น · น้อยไป: เปรี้ยวบาง ไม่ทั่ว',
+   tip:'ถ้าเวลาไหลแกว่งทุกแก้ว ล็อกการเทให้เหมือนเดิมก่อน แล้วค่อยปรับบด',go:[['timer','จับเวลา']]},
+  {n:'เวลาสัมผัส',en:'Contact time',one:'น้ำอยู่กับผงนานแค่ไหน เป็นผลรวมของบด การเท และกระดาษ',fx:[U('นาน: สกัดมาก'),D('สั้น: ใส')],
+   what:'ในดริปเวลาเป็นผลลัพธ์ ไม่ใช่ตัวตั้ง ส่วน AeroPress/Hario Switch ตั้งเวลาแช่ได้ตรงๆ',
+   cup:'นานไป: ขม ฝาด · สั้นไป: เปรี้ยว บาง',
+   tip:'ใช้เวลาเป็นสัญญาณเช็ก ถ้าเวลาเปลี่ยนโดยไม่ได้ตั้งใจ ดูว่าการเทหรือกระดาษเปลี่ยนไหม'},
+  {n:'ดริปเปอร์และกระดาษ',en:'Brewer · Filter',one:'ทรงกรวยไหลเร็วใส ก้นแบนสม่ำเสมอ แช่ได้บอดี้',fx:[U('กรวย: ใส'),U('ก้นแบน: สมดุล'),U('แช่: บอดี้')],
+   what:'รูปทรง ความเร็วไหลของกระดาษ และวัสดุ (กระดาษ, Perme non-woven) เปลี่ยนการไหลและความใส',
+   cup:'เลือกให้เข้ากับเมล็ด: ดอกไม้/Washed → กรวยไหลเร็ว · หมัก/Natural → ก้นแบนหรือแช่ เพื่อคุมความหมัก',
+   tip:'ดูอุปกรณ์ชง 13 ตัวพร้อมช่วงบดที่เหมาะ',go:[['brewers','อุปกรณ์ชง'],['perme','กระดาษ Perme']]},
+  {n:'วัดผลและชิม',en:'TDS · EY · Taste',one:'วัด TDS คิด EY แล้วชิมให้ตรงกับตัวเลข',fx:[U('ซ้อมแบบมีข้อมูล')],
+   what:'รีแฟรกโตมิเตอร์วัด TDS เอามาคิด Extraction Yield เพื่อรู้ว่าเราสกัดน้อยหรือเกิน',
+   cup:'ตัวเลขช่วยชี้ทาง แต่แก้วที่ดีที่สุดตัดสินด้วยลิ้น',
+   tip:'จดทุกแก้วในสมุด แล้วกลับมาดูว่าค่าไหนชนะ',go:[['ey','EY'],['fix','แก้รส'],['add','บันทึก']]}]}
+];
+const GO={grind:['grind','v-grind','conv'],range:['grind','v-grind','range'],water:['water',null,null],mguide:['water','v-water','mguide'],
+ ey:['tools','v-tools','ey'],cut:['tools','v-tools','cut'],dilute:['tools','v-tools','dilute'],fix:['tools','v-tools','fix'],timer:['tools','v-tools','timer'],
+ brewers:['brewers',null,null],perme:['perme',null,null],add:['log','v-log','add'],cup:['log','v-log','cup'],blind:['log','v-log','blind']};
+function go(k){const g=GO[k];if(!g)return;if(g[1])showSub(g[1],g[2]);if(location.hash!=='#'+g[0])location.hash=g[0];window.scrollTo({top:0});}
+document.getElementById('v-tools').addEventListener('click',e=>{const b=e.target.closest('[data-c2go]');if(b)go(b.dataset.c2go)});
+let stage=store.get('c2stage','farm');if(!STAGES.some(s=>s.k===stage))stage='farm';
+function renderStage(){const S=STAGES.find(s=>s.k===stage);
+  MAP.innerHTML=STAGES.map(s=>`<button type="button" data-st="${s.k}" aria-pressed="${s.k===stage}"><span class="dot" aria-hidden="true">${s.ic}</span><span class="lb">${s.lb}</span><span class="en">${s.en}</span></button>`).join('');
+  $('#c2-intro').innerHTML=S.intro;
+  $('#c2-list').innerHTML=S.v.map(v=>`<details class="c2-v"><summary><span class="nm">${v.n}<small>${v.en}</small></span><span class="one">${v.one}</span><span class="fx">${v.fx.map(f=>`<span class="c2-fx ${f[1]}">${f[1]==='up'?'↑ ':f[1]==='dn'?'↓ ':'⚠ '}${f[0]}</span>`).join('')}</span></summary>
+    <div class="c2-body">${v.what?`<div><h4>คืออะไร</h4><p>${v.what}</p></div>`:''}
+    ${v.opts?`<div><h4>แต่ละแบบให้อะไร</h4><div class="c2-opts">${v.opts.map(o=>`<div><b>${o[0]}</b><span>${o[1]}</span></div>`).join('')}</div></div>`:''}
+    ${v.cup?`<div><h4>ผลในแก้ว</h4><p>${v.cup}</p></div>`:''}
+    <div class="c2-tip"><h4>ใช้ตอนซ้อม</h4><p>${v.tip}</p></div>
+    ${v.go?`<div class="c2-go">${v.go.map(g=>`<button class="btn" type="button" data-c2go="${g[0]}">${g[1]} →</button>`).join('')}</div>`:''}</div></details>`).join('');}
+MAP.addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;stage=b.dataset.st;store.set('c2stage',stage);renderStage();});
+renderStage();
+
+/* simulator */
+const AX=['เปรี้ยวสด','หวาน','บอดี้','ดอกไม้','ผลไม้','หมัก/ไวน์','ความใส'];
+const VAR={geisha:['Geisha',[3.5,3,1.8,4.5,3,.5,4.5]],sl:['SL28 / SL34',[4.3,3,2.8,2,4,.5,3.5]],eth:['เอธิโอเปียพื้นเมือง',[3.8,3,2.2,4,3.5,.5,3.8]],
+ bourbon:['Bourbon / Caturra / Typica',[3,3.5,3,2,2.8,.5,3.2]],pink:['Pink Bourbon / Sidra',[3.8,3.5,2.6,3.5,3.8,.5,3.6]],cati:['Catimor / Castillo',[2.6,2.8,3.4,1.2,2.2,.5,2.6]],eug:['Eugenioides',[1.5,4.5,2.5,2.5,2.5,.5,3.2]]};
+const PROC={washed:['Washed',[.4,0,-.2,.3,0,0,.6],1,-20],honey:['Honey',[0,.6,.4,0,.3,.3,-.1],0,0],natural:['Natural',[-.3,.6,.7,-.3,1.1,1,-.7],-2,30],
+ anaerobic:['Anaerobic',[-.1,.4,.5,-.2,.9,2,-.9],-3,50],carbonic:['Carbonic',[.1,.6,.3,.1,1.4,1.2,-.3],-2,30],thermal:['Thermal shock / Co-ferment',[.2,.7,.2,.5,1.5,1,-.2],-2,30]};
+const ROAST={vl:['อ่อนมาก',[.4,-.4,-.4,.3,0,0,.3],2,-40,'14–28'],l:['อ่อน',[0,0,0,0,0,0,0],1,-20,'10–21'],ml:['อ่อนกลาง',[-.5,.2,.4,-.5,-.3,0,-.3],-1,20,'7–14'],m:['กลาง',[-1.1,0,.9,-1.2,-.9,-.2,-.8],-3,60,'5–10']};
+const BREW={cone:['ดริปกรวย',93,660,16,[540,840]],flat:['ดริปก้นแบน',93,740,16,[660,900]],ap:['AeroPress',87,540,13,[360,720]]};
+let st={alt:1800,v:'geisha',p:'washed',r:'l',b:'cone'};try{st=Object.assign(st,JSON.parse(store.get('c2sim','{}')))}catch(e){}
+const chips=(id,obj,key)=>{$(id).innerHTML=Object.entries(obj).map(([k,o])=>`<button type="button" data-k="${k}" aria-pressed="${st[key]===k}">${o[0]}</button>`).join('');
+  $(id).onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;st[key]=b.dataset.k;chips(id,obj,key);sim();}};
+function radar(sc){const cx=170,cy=150,Rr=96,n=AX.length,pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[cx+Rr*v/5*Math.cos(a),cy+Rr*v/5*Math.sin(a)]};let s='';
+  for(let r=1;r<=5;r++)s+=`<polygon points="${AX.map((_,i)=>pt(i,r).join(',')).join(' ')}" fill="none" stroke="var(--line)" stroke-width="${r===5?1.2:.6}"/>`;
+  AX.forEach((t,i)=>{const[x,y]=pt(i,5);s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)" stroke-width=".6"/>`;const[lx,ly]=pt(i,6.15);const anc=Math.abs(lx-cx)<8?'middle':lx>cx?'start':'end';
+    s+=`<text x="${lx}" y="${ly+2}" font-size="12.5" text-anchor="${anc}" fill="var(--fg)" font-family="IBM Plex Sans Thai,system-ui">${t}</text><text x="${lx}" y="${ly+16}" font-size="11" text-anchor="${anc}" fill="var(--accent)" font-family="IBM Plex Mono,monospace">${sc[i].toFixed(1)}</text>`;});
+  s+=`<polygon points="${sc.map((v,i)=>pt(i,v).join(',')).join(' ')}" fill="color-mix(in srgb,var(--accent) 26%,transparent)" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>`;
+  sc.forEach((v,i)=>{const[x,y]=pt(i,v);s+=`<circle cx="${x}" cy="${y}" r="3" fill="var(--accent)"/>`});
+  s+=`<text x="170" y="312" font-size="10.5" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Sans Thai,system-ui">คะแนน 0–5 ประมาณจากแนวโน้ม ไม่ใช่ผลวัดจริง</text>`;$('#c2-radar').innerHTML=s;}
+let lastUm=660;
+function sim(){store.set('c2sim',JSON.stringify(st));const V=VAR[st.v],P=PROC[st.p],Ro=ROAST[st.r],B=BREW[st.b],k=(st.alt-1500)/500;
+  $('#c2-altv').textContent=st.alt.toLocaleString('en-US')+' m';
+  const altD=[.5*k,.1*k,-.3*k,.25*k,.1*k,0,.2*k];
+  const sc=V[1].map((b,i)=>clamp5(b+altD[i]+P[1][i]+Ro[1][i]));radar(sc);
+  const top=sc.map((v,i)=>[v,i]).filter(x=>x[1]!==5).sort((a,b)=>b[0]-a[0]).slice(0,2).map(x=>AX[x[1]]);
+  const style=sc[6]>=3.6?'ถ้วยใส':sc[2]>=3.6?'ถ้วยหนักแน่น':sc[5]>=3?'ถ้วยกลิ่นจัด':'ถ้วยสมดุล';
+  $('#c2-read').innerHTML=`<b>${style}</b> เด่นที่<b>${top.join('</b> กับ<b>')}</b> · ${V[0]} ${P[0]} คั่ว${Ro[0]} จาก ${st.alt.toLocaleString('en-US')} m`;
+  const hiT=st.b==='ap'?94:97,loT=st.b==='ap'?78:84;
+  const t=Math.round(Math.max(loT,Math.min(hiT,B[1]+Ro[2]+P[2]+.6*k)));
+  const um=Math.round(Math.max(B[4][0],Math.min(B[4][1],B[2]+Ro[3]+P[3]-20*k))/10)*10;lastUm=um;
+  let ratio=B[3]+(P[2]<=-2?.5:0)+(st.r==='m'?-.5:0)+(st.r==='vl'?.3:0);
+  $('#c2-big').innerHTML=`<div class="s hot"><div class="l">อุณหภูมิน้ำ</div><div class="v">${t}–${t+1}<small>°C</small></div></div>
+    <div class="s"><div class="l">ขนาดบด (สเกล C40)</div><div class="v">${um-30}–${um+30}<small>µm</small></div></div>
+    <div class="s wt"><div class="l">อัตราส่วน${st.b==='ap'?' (รวมบายพาส)':''}</div><div class="v">1:${ratio.toFixed(1)}</div></div>
+    <div class="s"><div class="l">พักเมล็ดหลังคั่ว</div><div class="v">${Ro[4]}<small>วัน</small></div></div>`;
+  const ferm=P[2]<=-2,adv=[];
+  adv.push(['🌀',ferm?'<b>ถนอม:</b> เทเบา คนน้อย ไม่ต้องดันการสกัด กลิ่นจากโพรเซสออกมาง่ายอยู่แล้ว':st.r==='m'?'<b>คุมความขม:</b> คนน้อย เวลาสั้นลงนิด':'<b>ดันได้:</b> swirl/คนเต็มที่ เมล็ดแบบนี้ทนการสกัดสูง']);
+  adv.push(['💧',(st.p==='washed'&&st.r!=='m')?'น้ำ KH ต่ำ GH กลางๆ ให้เปรี้ยวสดเด้ง':ferm?'น้ำ KH ปานกลางช่วยเกลี่ยความหมักให้กลม':st.r==='m'?'น้ำ KH ปานกลาง ให้ถ้วยกลมหวาน':'น้ำกลางๆ แล้วค่อยปรับ KH ตามความเปรี้ยว']);
+  if(k>=.6&&st.r!=='m')adv.push(['⛰️','เมล็ดที่สูงมักแน่น ถ้ายังเปรี้ยวแบนให้บดละเอียดขึ้นก่อนเพิ่มอุณหภูมิ']);
+  if(st.v==='geisha'||st.v==='eth')adv.push(['🌸','สายพันธุ์ดอกไม้: ชิมตอนอุ่นลงด้วย กลิ่นดอกไม้มักชัดที่ 50–60°C']);
+  if(st.b==='ap')adv.push(['🎯','AeroPress: ชงเข้มแล้วบายพาส ใช้เป้า EY คิดว่าจะตัดหัวเชื้อที่กี่กรัม']);
+  $('#c2-adv').innerHTML=adv.map(a=>`<li><span aria-hidden="true">${a[0]}</span><span>${a[1]}</span></li>`).join('')+(sc[5]>=3.5?`<li class="c2-warn" style="display:block">⚠ กลิ่นหมักน่าจะแรง ถ้าเลี่ยนหรือมีกลิ่นแอลกอฮอล์ ลดอุณหภูมิอีก 2°C หรือบดหยาบขึ้น</li>`:'');}
+$('#c2-alt').value=st.alt;$('#c2-alt').addEventListener('input',e=>{st.alt=+e.target.value;sim();});
+chips('#c2-var',VAR,'v');chips('#c2-proc',PROC,'p');chips('#c2-roast',ROAST,'r');chips('#c2-brew',BREW,'b');
+$('#c2-toconv').addEventListener('click',()=>{if(mode!=='um')setMode('um');gVal.value=lastUm;showSub('v-grind','conv');location.hash='grind';calcGrind();});
+sim();
 })();
 route();calcGrind();calcWater();calcDiy();calcRatio();calcEY();renderTimer();
 })();
