@@ -1,4 +1,4 @@
-# Dial-In Bench — มีอะไรบ้าง (dib-v107 · 7 ธ.ค. 2026)
+# Dial-In Bench — มีอะไรบ้าง (dib-v108 · 7 ธ.ค. 2026)
 
 แอปช่วยซ้อมชงกาแฟแข่ง ใช้บน iPhone เป็น PWA ผ่าน GitHub Pages
 มี 5 แท็บล่าง: **บด · น้ำ · สูตร · เครื่องมือ · สมุด**
@@ -77,6 +77,7 @@
 ---
 
 ## อัปเดต
+- **v108** เทียบตารางปรับบดทางการของ 1Zpresso (1zpresso.coffee/grind-setting) แล้ว: คลิก/รอบ คลิก/เลข และ µm/คลิกของทุกรุ่นในแอปตรงกันหมด · เพิ่มชื่อ JE-Plus (กลุ่ม JX-Pro) และ X-Ultra (กลุ่ม X-Pro) ให้เลือกได้
 - **v107** เก็บครบทุกอุปกรณ์ชงจาก Pourist: เพิ่ม 16 สูตร (Hario V60/Switch/Neo/Mugen, Kalita Wave, CAFEC Flower, April Brewer, Timemore B75, ORIGAMI resin, OREA O1, AeroPress ×2 รวม Kasuya God Recipe, Neo Brew, Lance Hedrick ×4, Flash Brew) · เติมข้อมูลที่ขาดในสูตรเดิม: เมล็ดของ Nemo Pop, Stanica, Jibbi Little, Merikanto, Wölfl · เครื่องบดของ Shaun Liew · เวลากดของ Talha · ค่าบด Hoffmann 1 Cup · กระดาษ/ที่มา Emi Fukahori
 - **v106** เพิ่มสูตรแข่งที่ยังไม่มีจาก Pourist (หน้า competitions) 16 สูตร ไม่ซ้ำของเดิม: AeroPress ประเทศ 2026 ×5 (ออสเตรเลีย Julijan · ฟินแลนด์ · อิตาลี · ไอร์แลนด์เหนือ · ไทย Ponlasit) · Brewers Cup ประเทศ ×7 (กัวเตมาลา · ญี่ปุ่น 2026 · ปานามา · เกาหลี 2027 · ตุรกี 2027 · ยูเครน 2027 · เวียดนาม) · WBrC 2026 อันดับ 2/4/5 (Simon Gautherin สูตร Pulsar 15 g · Jackie Tran · Ethan Park) · WBrC 2016 อันดับ 3 Chad Wang · เพิ่มประเทศ อิตาลี ไอร์แลนด์เหนือ กัวเตมาลา ยูเครน เวียดนาม เช็กเกีย ในตัวกรอง · ทุกสูตรติดป้ายแหล่งข้อมูลและจุดที่ไม่ชัวร์
 - **v105** แก้หน้าล้นจอบน iPhone (การ์ดแปลงค่าบดกว้างเกินจอ ตัวหนังสือโดนตัดขวา): grid ไม่ขยายตามชื่อเครื่องบดที่ยาวที่สุดในช่องเลือกแล้ว · ช่องเลือกตัดชื่อยาวเป็น … · กันหน้าเลื่อนซ้ายขวา · slider ใช้ตัวอักษร 16px กัน iOS ซูมเอง
