@@ -267,6 +267,7 @@ input[type=range]{accent-color:var(--accent);width:100%;height:30px;margin:0}
 .score-row output{font:600 16px var(--mono);text-align:right;color:var(--accent)}
 .savebar{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;flex-direction:column;gap:6px;padding:10px 0 4px;background:linear-gradient(180deg,transparent,var(--bg) 30%)}
 .savebar .note:empty{display:none}
+html[data-role="full"] .savebar{padding-right:66px}
 
 /* ---- unified components ---- */
 .panel{border-radius:18px;gap:12px}
@@ -308,7 +309,8 @@ input[type=range]{accent-color:var(--accent);width:100%;height:30px;margin:0}
 #r-filter button,#b-filter button,#ts-cats button{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;color:var(--fg);font-weight:500;white-space:nowrap}
 #r-filter button[aria-pressed="true"],#b-filter button[aria-pressed="true"],#ts-cats button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:600}
 /* ---- phone polish ---- */
-.subnav{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:24px}
+.subnav{flex-wrap:wrap;overflow:visible;gap:6px;padding:6px 0 10px}
+.subnav button,.subnav a{font-size:13.5px;padding:8px 13px;min-height:38px}
 details.howto{background:none;border:0;padding:0;margin:0 0 10px}
 details.howto summary{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);list-style:none}
 details.howto summary::-webkit-details-marker{display:none}
@@ -464,6 +466,27 @@ html[data-role="log"] .bnav a:not([data-tab="log"]){display:none}html[data-role=
 .c2-adv li{display:grid;grid-template-columns:24px 1fr;gap:6px}
 .c2-warn{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--fg);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.55}
 
+/* ---- v109 UX ---- */
+.lg-one>summary{font-size:13.5px;font-weight:600;color:var(--accent);cursor:pointer;list-style:none;padding:2px 0}
+.lg-one>summary::-webkit-details-marker{display:none}.lg-one>summary::after{content:" ▾"}.lg-one[open]>summary::after{content:" ▴"}
+.lg-meas>summary{list-style:none;cursor:pointer;margin:0}.lg-meas>summary::-webkit-details-marker{display:none}
+.r-more{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin:0 0 14px}
+.r-more>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:12px 14px;cursor:pointer;font-weight:600;font-size:14.5px;min-height:48px}
+.r-more>summary::-webkit-details-marker{display:none}
+.r-more>summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s}
+.r-more[open]>summary::after{transform:rotate(225deg)}
+.r-more>summary b{font-weight:600;font-size:12.5px;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r-more>summary b:empty{display:none}
+.r-more .r-find{padding:0 14px;margin-bottom:12px}.r-more .rt-calc{margin:0 14px 14px}
+.w-sum{grid-column:1/-1;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.w-sum .t{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.w-sum .s{background:var(--sunk);border-radius:12px;padding:10px 12px;min-width:0}
+.w-sum .l{font-size:11.5px;font-weight:600;color:var(--muted)}
+.w-sum .v{font:700 26px/1.15 var(--mono);font-variant-numeric:tabular-nums;color:var(--fg)}
+.w-sum .v small{font-size:12px;font-weight:600;color:var(--muted);margin-left:2px}
+.w-sum .s.gh .v{color:var(--accent)}
+.w-sum .vd{font-size:14.5px;line-height:1.5;margin:0}
+.w-sum .vd b{color:var(--accent)}
 /* ---- global search (v99) ---- */
 .gs-fab{display:none;position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:21;width:54px;height:54px;border-radius:50%;border:0;background:var(--accent);color:#fff;place-items:center;box-shadow:0 6px 18px rgb(0 0 0/.22);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .18s,opacity .18s}
 .gs-fab svg{width:24px;height:24px}
@@ -670,6 +693,11 @@ body.gs-on{overflow:hidden}
       <li>ไปแข่ง: ถามผู้จัดล่วงหน้าว่าใช้น้ำอะไร แล้วผสมน้ำที่บ้านให้ใกล้เคียงไว้ซ้อม</li>
     </ol></details>
     <div data-sub="check" data-sublabel="Lotus / น้ำขวด" data-order="1" class="grid2">
+      <div class="w-sum" aria-live="polite"><div class="t">
+        <div class="s gh"><div class="l">GH · ดึงรส</div><div class="v" id="ws-gh">—</div></div>
+        <div class="s"><div class="l">KH · คุมเปรี้ยว</div><div class="v" id="ws-kh">—</div></div>
+        <div class="s"><div class="l">GH : KH</div><div class="v" id="ws-r">—</div></div></div>
+        <p class="vd" id="ws-vd"></p></div>
       <div class="panel stack">
         <h3>ตรวจน้ำ</h3>
         <div class="seg" role="group" aria-label="แหล่งน้ำ">
@@ -1067,7 +1095,7 @@ body.gs-on{overflow:hidden}
 
   <!-- ============ TOOLS ============ -->
   <section id="v-tools" data-view="tools" hidden>
-    <h2>เครื่องมือซ้อมแข่ง</h2>
+    <h2>ชง · เครื่องมือซ้อม</h2>
     <p class="sub">วัดค่าการสกัด จับเวลาตามสูตร และแก้รสชาติ</p>
     <details class="howto"><summary>วิธีใช้</summary><ol>
       <li><b>Extraction Yield:</b> ชั่งกาแฟก่อนบด ชั่งน้ำกาแฟที่ได้ในแก้ว (ไม่ใช่น้ำที่เท) วัด TDS ด้วยรีแฟรกโตมิเตอร์ แล้วกรอก จุดสีแดงบนกราฟคือถ้วยนี้ กรอบเขียวคือโซนสมดุลตามชาร์ต SCA</li>
@@ -1282,8 +1310,9 @@ body.gs-on{overflow:hidden}
 
       <div class="fcard">
         <div class="fhead"><span class="fnum">2</span><b>วิธีชง</b></div>
-        <button class="btn-primary ghost" type="button" id="lg-pull-all">ดึงค่าจากแท็บอื่นทั้งหมด</button>
-        <div class="pull-row"><button class="chipbtn" type="button" id="lg-pull-grind">ค่าบด</button><button class="chipbtn" type="button" id="lg-pull-ey">EY</button><button class="chipbtn" type="button" id="lg-pull-water">น้ำ Lotus/ขวด</button><button class="chipbtn" type="button" id="lg-pull-apax">น้ำ APAX</button></div>
+        <button class="btn-primary" type="button" id="lg-pull-all">⚡ ดึงค่าจากแท็บอื่นทั้งหมด</button>
+        <p class="note" style="margin:-4px 0 0;font-size:12.5px">ดึงค่าบด EY และน้ำที่ตั้งไว้ในแอปมาใส่ให้ แล้วค่อยแก้ช่องที่ไม่ตรง</p>
+        <details class="lg-one"><summary>ดึงทีละอย่าง</summary><div class="pull-row" style="margin-top:8px"><button class="chipbtn" type="button" id="lg-pull-grind">ค่าบด</button><button class="chipbtn" type="button" id="lg-pull-ey">EY</button><button class="chipbtn" type="button" id="lg-pull-water">น้ำ Lotus/ขวด</button><button class="chipbtn" type="button" id="lg-pull-apax">น้ำ APAX</button></div></details>
         <label class="f"><span class="k">สูตร</span><select id="lg-recipe"></select></label>
         <div class="f2">
           <label class="f"><span class="k">อุปกรณ์ชง</span><input id="lg-brewer" type="text" list="lg-brewers" placeholder="AeroPress" autocomplete="off"></label>
@@ -1297,15 +1326,15 @@ body.gs-on{overflow:hidden}
       </div>
       <datalist id="lg-brewers"></datalist>
 
-      <div class="fcard">
-        <div class="fhead"><span class="fnum">3</span><b>ผลวัด</b><span class="fopt">ไม่บังคับ</span></div>
+      <div class="fcard"><details class="lg-meas" id="lg-meas">
+        <summary class="fhead"><span class="fnum">3</span><b>ผลวัด TDS / EY</b><span class="fopt">ไม่บังคับ · แตะเพื่อกรอก</span></summary><div class="stack" style="gap:12px;margin-top:12px">
         <div class="f3">
           <label class="f"><span class="k">กาแฟ g</span><input id="lg-dose" type="number" min="0" step="0.1" placeholder="18"></label>
           <label class="f"><span class="k">ในแก้ว g</span><input id="lg-bev" type="number" min="0" step="1" placeholder="200"></label>
           <label class="f"><span class="k">TDS %</span><input id="lg-tds" type="number" min="0" step="0.01" placeholder="1.30"></label>
         </div>
         <div class="ey-strip"><span>Extraction Yield</span><b id="lg-ey">—</b></div>
-      </div>
+      </div></details></div>
 
       <div class="fcard">
         <div class="fhead"><span class="fnum">4</span><b>ชิม</b></div>
@@ -1372,6 +1401,7 @@ body.gs-on{overflow:hidden}
     </div>
     <div class="r-comp" role="group" aria-label="ประเภทการแข่ง" id="r-comp"></div>
     <div class="seg" role="group" aria-label="ระดับ" id="r-filter"></div>
+    <details class="r-more" id="r-more"><summary>ตัวกรองเพิ่ม · ประเทศ เครื่องบด คิดน้ำ<b id="r-more-b"></b></summary>
     <div class="r-find"><div class="row">
       <label class="f"><span class="k">ประเทศ</span><select id="r-cty"></select></label>
       <label class="f"><span class="k">เครื่องบดที่แชมป์ใช้</span><select id="r-grinder"></select></label>
@@ -1381,6 +1411,7 @@ body.gs-on{overflow:hidden}
       <label class="f"><span class="k">อัตราส่วน 1 :</span><input id="rt-ratio" type="number" min="1" step="0.1" value="15"></label>
       <div style="flex:1 1 160px"><div class="note">น้ำที่ต้องใช้</div><div class="grams" id="rt-water">—</div></div>
     </div></details>
+    </details>
     <div class="cards" id="rc-list"></div>
   </section>
 
@@ -1702,6 +1733,9 @@ function calcWater(){
   const ratio=kh>0?gh/kh:Infinity;
   h+=`<div class="note">GH:KH = ${Number.isFinite(ratio)?fmt(ratio,1)+' : 1':'—'} · ${kh<20?'บัฟเฟอร์ต่ำ รสเปรี้ยวจะเด่นและแหลม':kh>60?'บัฟเฟอร์สูง กลบความเปรี้ยว รสจะแบนลง':'บัฟเฟอร์กลางๆ'}${na>30?' · โซเดียมสูง อาจออกเค็ม/ทื่อ':''}</div>`;
   $('#w-check').innerHTML=h;
+  $('#ws-gh').innerHTML=fmt(gh,0)+'<small>ppm</small>';$('#ws-kh').innerHTML=fmt(kh,0)+'<small>ppm</small>';$('#ws-r').textContent=Number.isFinite(ratio)?fmt(ratio,1):'—';
+  const ghT=gh<35?'แร่เบา รสใส บอดี้บาง':gh>110?'แร่หนัก รสหนักแน่น อาจขุ่น':'แร่พอดี ดึงรสได้ครบ',khT=kh<20?'เปรี้ยวสดเด่น':kh>60?'เปรี้ยวถูกกลบ ถ้วยแบน':'เปรี้ยวกลมกล่อม';
+  $('#ws-vd').innerHTML=`<b>${ghT}</b> · ${khT}`;
 }
 ['#w-ca','#w-mg','#w-hco3','#w-na','#w-tds','#lo-vol','#lo-bca','#lo-bmg','#lo-bhco3','#lo-bna'].forEach(s=>$(s).addEventListener('input',calcWater));
 $('#lo-base').addEventListener('change',e=>{$('#lo-bcustom').hidden=e.target.value!=='custom';calcWater();});
@@ -3138,6 +3172,7 @@ function renderRecipes(){const gsel=$('#r-grinder').value,q=($('#r-q').value||''
   const list=inL.filter(x=>!cv||x.r._cc.includes(cv));
   $('#r-count').textContent=list.length+' สูตร';
   $('#r-clear').hidden=!(q||gsel||cv||rLvl!=='all');
+  {const cn=$('#r-cty').value,lb=[cn&&(CTK[cn]?CTK[cn][1]:cn),gsel].filter(Boolean).join(' · ');$('#r-more-b').textContent=lb;}
   const plain=!(q||gsel||cv);
   $('#rc-list').innerHTML=(list.map(rcCard).join('')||'<div class="note" style="padding:18px 4px">ไม่เจอสูตรที่ตรง ลองคำอื่น หรือกด "ล้างการค้นและตัวกรองทั้งหมด"</div>')+(plain&&rLvl==='nat'?ASIA_DIR:plain&&rLvl==='ori'?ORI_DIR:'');{const pm=document.getElementById('pm-list');if(pm)pm.innerHTML=R.map((r,i)=>({r,i})).filter(x=>x.r.pm||x.r.cat==='perme').map(rcCard).join('');}}
 function keepOpen(fn){const open=[...document.querySelectorAll('#rc-list details[open],#pm-list details[open]')].map(d=>[...document.querySelectorAll('#rc-list details,#pm-list details')].indexOf(d));const y=scrollY;fn();const ds=document.querySelectorAll('#rc-list details,#pm-list details');open.forEach(k=>ds[k]&&(ds[k].open=true));scrollTo(0,y)}
@@ -3418,7 +3453,7 @@ $('#lg-brewers').innerHTML=B.map(b=>`<option value="${esc(b.n)}">`).join('');
 function nowLocal(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
 function restDays(roast,when){if(!roast)return null;const a=new Date(roast+'T00:00'),b=when?new Date(when):new Date();const n=Math.floor((b-a)/86400000);return Number.isFinite(n)?n:null}
 function lgCalc(){const r=restDays($('#lg-roast').value,$('#lg-date').value);$('#lg-rest').textContent=r==null?'—':r+' วัน';
-  const d=+$('#lg-dose').value,b=+$('#lg-bev').value,t=+$('#lg-tds').value;$('#lg-ey').textContent=d>0&&b>0&&t>0?fmt(b*t/d,1)+' %':'—';}
+  const d=+$('#lg-dose').value,b=+$('#lg-bev').value,t=+$('#lg-tds').value;if(d||b||t)$('#lg-meas').open=true;$('#lg-ey').textContent=d>0&&b>0&&t>0?fmt(b*t/d,1)+' %':'—';}
 ['#lg-roast','#lg-date','#lg-dose','#lg-bev','#lg-tds'].forEach(s=>$(s).addEventListener('input',lgCalc));
 $('#lg-recipe').addEventListener('change',e=>{const r=R.find(x=>x.who===e.target.value);if(!r)return;if(!$('#lg-brewer').value)$('#lg-brewer').value=r.dev.split('·')[0].trim();});
 const flash=(id,t)=>{$(id).textContent=t;clearTimeout(flash[id]);flash[id]=setTimeout(()=>$(id).textContent='',3500)};
