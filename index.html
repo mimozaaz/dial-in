@@ -2143,15 +2143,20 @@ $('#min-body').innerHTML=MIN.map(m=>`<tr><td><b>${m[0]}</b></td><td>${m[1]}</td>
 
 /* ---------- Recipes ---------- */
 const R=[
- {cat:'wac',gr:'Comandante C40',t:'WAC 2026 · อันดับ 1',who:'Abdulrahman Alzamel (@kaffa_kw)',dev:'AeroPress · กลับหัว · กระดาษ 1 แผ่น ล้างน้ำ',
+ {cat:'nat',gr:'Comandante C40',t:'AeroPress 2026 · ⚠️ ไม่ใช่แชมป์ WAC 2026 (ยังไม่รู้ว่ารายการไหน)',who:'Abdulrahman Alzamel (@kaffa_kw)',dev:'AeroPress · กลับหัว · กระดาษ 1 แผ่น ล้างน้ำ',
   spec:[['กาแฟ','15 g'],['น้ำรวม','196 g'],['อุณหภูมิ','90°C'],['น้ำ','Arwa low-sodium']],
   grind:'Comandante C40 21 คลิก',conv:{g:'c40',c:21},src:'https://www.instagram.com/aero.press/',
-  bean:'🇪🇹 Ethiopia Yirgacheffe · Halo Bariti · Heirloom · Washed',
+  bean:'🇪🇹 Ethiopia Yirgacheffe · Halo Bariti · Heirloom · Washed · ⚠️ เดิมลงไว้เป็นแชมป์ WAC 2026 แต่แชมป์จริงคือ Derlin Roa (โคลอมเบีย) จึงย้ายมาไว้ตรงนี้ก่อน',
   steps:[['เตรียม','ล้างกระดาษ บดช้าๆ เป่าเปลือกเยื่อ (chaff) ออก ใส่ผงลง AeroPress กลับหัว'],['0:00','บลูม: เท 30 g วนวงเล็ก ยก AeroPress หมุนวนปานกลาง 3 รอบ (ให้เสร็จใน 10 วิ)'],['0:10','รอบลูมจนถึง 0:25'],['0:25','เทสายเล็กตรงกลาง ไม่ขยับกา จนรวม 196 g ภายใน 45 วิ (ให้ผงปั่นป่วนน้อยที่สุด)'],['1:10','คนด้วยไม้คนของ AeroPress วนปานกลาง 15 วิ แล้วปิดฝากรอง'],['1:35','พลิกแล้วกด 30–35 วิ'],['2:10','คนน้ำกาแฟแรงๆ · ทิ้งไว้ราว 1 นาทีก่อนชิม รสจะชัดขึ้น']]},
+ {cat:'wac',nw:1,gr:'Comandante C40',t:'WAC 2026 · อันดับ 1 · Mexico City',who:'Derlin Roa (โคลอมเบีย)',dev:'AeroPress · ตั้งปกติ · Flow Control Cap + Sibarist FAST 1 แผ่น · Hario Drip Assist',
+  spec:[['กาแฟ','19 g'],['น้ำชง','120 g · 90°C (เท 60 g × 2 ผ่าน Drip Assist)'],['อุณหภูมิ','90°C'],['บายพาส','60 g · 70°C']],
+  grind:'Comandante C40 MK4 35 คลิก · บดแล้วเอาเปลือกเยื่อ (chaff) ออก',conv:{g:'c40',c:35},src:'https://pourist.app/',src2t:'ลงจาก Pourist (Certified recipes · 2026 World AeroPress Championship · Champion) · ผลแข่งตรวจกับข่าวแล้ว (แข่ง 6 ธ.ค. 2026 ที่ Mexico City)',
+  bean:'☕ ต้นทางไม่บอกกาแฟกลางของรอบชิงโลก · น้ำเติมแร่ให้ได้ 56 ppm (ไม่บอกสูตรแร่)',
+  steps:[['เตรียม','บดแล้วเอาเปลือกเยื่อออก ตั้ง AeroPress ปกติ ใส่ผง วาง Hario Drip Assist ไว้ด้านบน'],['0:00','เทน้ำ 90°C 60 g ผ่าน Drip Assist จากกลางออกด้านนอก (15 วิ)'],['0:15','รอ 15 วิ'],['0:30','เทน้ำ 90°C อีก 60 g แบบเดิม (รวม 120 g ใน 15 วิ)'],['0:45','รอ 45 วิ'],['1:30','หมุนวน AeroPress เบาๆ (5 วิ)'],['1:35','รอ 5 วิ'],['1:40','ใส่ลูกสูบ'],['1:45','กดเบาๆ 10 วิ'],['1:55','เติมน้ำ 70°C 60 g ลงในกาแฟที่ชงได้โดยตรง']]},
  {cat:'wac',nw:1,gr:'Comandante C40 + Red Clix',t:'WAC 2026 · อันดับ 2',who:'Phillippe Akira Kato (สหรัฐฯ)',dev:'AeroPress · ตั้งปกติ · Flow Control Cap + กระดาษ 2 แผ่น ไม่ล้าง',
   spec:[['กาแฟ','18 g'],['น้ำชง','150 g (50 g 70°C + 100 g 90°C)'],['อุณหภูมิ','70 / 90°C'],['บายพาส','25 g · 70°C (เติมให้ถ้วยได้ 150 g)']],
   grind:'Comandante C40 MK4 + Red Clix 67 คลิก · บดช้าๆ ราว 1 นาที',conv:{g:'c40rc',c:67},src:'https://pourist.app/',src2t:'ลงจาก Pourist (Certified recipes · 2026 World AeroPress Championship · 2nd)',
-  bean:'🇪🇹 Ethiopia Yirgacheffe · Halo Bariti · Heirloom · Washed (กาแฟกลางของรอบโลก อ้างอิงจากการ์ดอันดับ 1) · น้ำ ppm ต่ำเติมแร่ให้ได้ราว 24 ppm (ไม่บอกสูตรแร่) · เสิร์ฟที่ 45–48°C',
+  bean:'☕ ต้นทางไม่บอกกาแฟกลางของรอบชิงโลก · น้ำ ppm ต่ำเติมแร่ให้ได้ราว 24 ppm (ไม่บอกสูตรแร่) · เสิร์ฟที่ 45–48°C',
   steps:[['เตรียม','เทน้ำ 70°C 100 ml ไว้ในเหยือกแยก แล้วตั้งกาที่ 90°C · บดช้าๆ ราว 1 นาที ใส่ผงลง AeroPress ตั้งปกติ ทำ WDT ให้เปลือกเยื่อ (chaff) ลอยอยู่ด้านบน'],['0:00','เทน้ำ 70°C 50 g (ใน 10 วิ)'],['0:10','หมุนวน AeroPress 10 ครั้ง (10 วิ)'],['0:20','บลูม รอ 10 วิ'],['0:30','เทน้ำ 90°C 100 g (รวม 150 g ใน 10 วิ)'],['0:40','รอ 5 วิ'],['0:45','คนแรงๆ แบบ NSNS-WEWE (5 วิ)'],['0:50','รอ 30 วิ'],['1:20','กดช้ามากๆ 40 วิ จบที่ 2:00'],['2:00','หมุนเหยือก 20 วิ เทลงภาชนะเสิร์ฟ แล้วเติมน้ำ 70°C ที่เหลือ (ราว 25 g) จนถ้วยได้ 150 g']]},
  {cat:'nat',gr:'Comandante C40',t:'New Zealand AeroPress 2026 · อันดับ 1',pm:1,who:'Han Lee (นิวซีแลนด์)',dev:'AeroPress · ตั้งปกติ · Flow Control Cap + กระดาษ Perme 2 แผ่น',
   spec:[['กาแฟ','19.6 g'],['น้ำชง','107 ml'],['อุณหภูมิ','87°C'],['บายพาส','69 ml · 47°C']],
