@@ -1,4 +1,4 @@
-# Dial-In Bench — มีอะไรบ้าง (dib-v115 · 16 ธ.ค. 2026)
+# Dial-In Bench — มีอะไรบ้าง (dib-v116 · 16 ธ.ค. 2026)
 
 แอปช่วยซ้อมชงกาแฟแข่ง ใช้บน iPhone เป็น PWA ผ่าน GitHub Pages
 มี 5 แท็บล่าง: **บด · น้ำ · สูตร · เครื่องมือ · สมุด**
@@ -77,6 +77,7 @@
 ---
 
 ## อัปเดต
+- **v116** เพิ่มสูตร Fariq Yosman (Malaysian AeroPress 2025 แชมป์ · K-Ultra 82 · 86°C · เติมผง 2 g ที่ 0:40 · บายพาส 2 ขั้น) · Arnout Smit ใส่เมล็ด Kenya Gakuyu Washed · Tetsu Switch เพิ่มชื่อ Devil's Recipe และขั้นปิดวาล์วที่ 3:00
 - **v115** สูตร Philip Cheang (Belgian AeroPress 2026 อันดับ 2) ใส่อุณหภูมิน้ำ 88°C
 - **v114** เพิ่มสูตร AeroPress ระดับประเทศ 4 สูตร: Philip Cheang (Belgian 2026 อันดับ 2 · Red Clix 38 · น้ำ 8 ppm + Lylac 6 หยด · ⚠️ ไม่บอกอุณหภูมิ) · Maru Mallee (Dutch 2022 · 87°C · Peru Washed) · Vivian Kee (Malaysian 2022 · TWW Espresso) · Ricardo Reznor (Portuguese 2024 · Timemore S3 5.2 · Tanzania Geisha) · เติมเมล็ด/น้ำ/ขั้นตอนเต็มให้ Manuel Tiago (Portuguese 2023) และ Sophan Nugraha (WAC 2024 อันดับ 2 · ตรงกับโพสต์ Fugol) · เพิ่มสูตรน้ำแชมป์ Philip Cheang
 - **v113** เพิ่มสูตร WAC 2026 อันดับ 3 Douglas Carranza Hernández (เอลซัลวาดอร์) · ตั้งปกติ 18 g · น้ำ 100 ml 88°C · บายพาส 75 ml · Tigershark + Red Clix 43 คลิก · น้ำ Bio Leve 87 ppm · ใส่กาแฟกลางของรอบชิงโลก (Mexico Finca Pocitos Gesha Washed) ให้การ์ดอันดับ 1–3
