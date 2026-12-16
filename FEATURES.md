@@ -1,4 +1,4 @@
-# Dial-In Bench — มีอะไรบ้าง (dib-v113 · 12 ธ.ค. 2026)
+# Dial-In Bench — มีอะไรบ้าง (dib-v114 · 16 ธ.ค. 2026)
 
 แอปช่วยซ้อมชงกาแฟแข่ง ใช้บน iPhone เป็น PWA ผ่าน GitHub Pages
 มี 5 แท็บล่าง: **บด · น้ำ · สูตร · เครื่องมือ · สมุด**
@@ -77,6 +77,7 @@
 ---
 
 ## อัปเดต
+- **v114** เพิ่มสูตร AeroPress ระดับประเทศ 4 สูตร: Philip Cheang (Belgian 2026 อันดับ 2 · Red Clix 38 · น้ำ 8 ppm + Lylac 6 หยด · ⚠️ ไม่บอกอุณหภูมิ) · Maru Mallee (Dutch 2022 · 87°C · Peru Washed) · Vivian Kee (Malaysian 2022 · TWW Espresso) · Ricardo Reznor (Portuguese 2024 · Timemore S3 5.2 · Tanzania Geisha) · เติมเมล็ด/น้ำ/ขั้นตอนเต็มให้ Manuel Tiago (Portuguese 2023) และ Sophan Nugraha (WAC 2024 อันดับ 2 · ตรงกับโพสต์ Fugol) · เพิ่มสูตรน้ำแชมป์ Philip Cheang
 - **v113** เพิ่มสูตร WAC 2026 อันดับ 3 Douglas Carranza Hernández (เอลซัลวาดอร์) · ตั้งปกติ 18 g · น้ำ 100 ml 88°C · บายพาส 75 ml · Tigershark + Red Clix 43 คลิก · น้ำ Bio Leve 87 ppm · ใส่กาแฟกลางของรอบชิงโลก (Mexico Finca Pocitos Gesha Washed) ให้การ์ดอันดับ 1–3
 - **v112** เพิ่มสูตรแชมป์โลก WAC 2026 Derlin Roa (โคลอมเบีย) · ตั้งปกติ 19 g · Drip Assist เท 60 g × 2 ที่ 90°C · C40 35 คลิก · บายพาส 70°C 60 g · น้ำ 56 ppm · แก้การ์ด Abdulrahman Alzamel ที่เคยลงผิดว่าเป็นแชมป์ WAC 2026 ย้ายไปหมวดระดับประเทศพร้อมป้ายเตือน · การ์ดอันดับ 2 (Kato) เลิกอ้างกาแฟจากการ์ดนั้น
 - **v111** เพิ่มสูตร WAC 2026 อันดับ 2 ของ Phillippe Akira Kato (สหรัฐฯ) · ตั้งปกติ 18 g · น้ำ 50 g 70°C + 100 g 90°C · C40 Red Clix 67 คลิก · บายพาส 70°C ให้ได้ 150 g · น้ำ ~24 ppm
