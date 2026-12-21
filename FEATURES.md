@@ -1,4 +1,4 @@
-# Dial-In Bench — มีอะไรบ้าง (dib-v118 · 16 ธ.ค. 2026)
+# Dial-In Bench — มีอะไรบ้าง (dib-v119 · 21 ธ.ค. 2026)
 
 แอปช่วยซ้อมชงกาแฟแข่ง ใช้บน iPhone เป็น PWA ผ่าน GitHub Pages
 มี 5 แท็บล่าง: **บด · น้ำ · สูตร · เครื่องมือ · สมุด**
@@ -77,6 +77,7 @@
 ---
 
 ## อัปเดต
+- **v119** ฐานข้อมูลน้ำขวด 176 ยี่ห้อ ใน 3 จุด (ตรวจน้ำ · ใช้เป็นน้ำตั้งต้นก่อนหยด Lotus · เทียบน้ำต่างที่) จัดกลุ่มตามทวีป มีช่องค้นหายี่ห้อ/ประเทศ (ไทย/อังกฤษ) · ใส่เฉพาะยี่ห้อที่แหล่งให้ Ca, Mg, HCO₃ ครบ ไม่เดาค่าที่ขาด · เลือกแล้วโชว์แร่ทุกตัว GH/KH และแหล่งที่มา พร้อมป้ายเตือนเมื่อฉลากให้เป็นช่วง ค่า ND/"<" ไอออนบนฉลากไม่สมดุล หรือยี่ห้อเลิกผลิต
 - **v118** เพิ่ม Chang-Ting Kuo (Taiwan 2022) · @weekndbrew (US 2024) · รอบชิง Dutch 2026 (Keen Gakuyu) · @aguynamedmas (MAC2026) · Simon Gautherin AeroPress Nemopop · สูตร 12 g Flow Control · Origami Lotus wine process · แก้ Carlo Graf Bülow (WAC 2023 #2) เป็นแบบกลับหัวตามโพสต์ของเขา · Lotus เพิ่มพรีเซ็ต Lume Easy และ Wine process
 - **v117** สูตร Philip Cheang แก้อุณหภูมิน้ำเป็น 86°C (เดิมลงไว้ 88°C)
 - **v116** เพิ่มสูตร Fariq Yosman (Malaysian AeroPress 2025 แชมป์ · K-Ultra 82 · 86°C · เติมผง 2 g ที่ 0:40 · บายพาส 2 ขั้น) · Arnout Smit ใส่เมล็ด Kenya Gakuyu Washed · Tetsu Switch เพิ่มชื่อ Devil's Recipe และขั้นปิดวาล์วที่ 3:00
