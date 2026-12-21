@@ -359,10 +359,10 @@ footer a{color:var(--ink2)}
 .ap-scale{display:flex;flex-direction:column;gap:10px;background:var(--sunk);border-radius:12px;padding:12px}
 .ap-lock{display:flex;gap:10px;align-items:flex-start;font-size:14px;cursor:pointer}
 .ap-lock input{width:22px;height:22px;min-height:0;flex:0 0 auto;accent-color:var(--accent);margin:1px 0 0}
-#ap-vols{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-#ap-vols::-webkit-scrollbar{display:none}
-#ap-vols button{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;color:var(--fg);font:500 14px var(--body);white-space:nowrap;cursor:pointer}
-#ap-vols button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:600}
+#ap-vols,#lo-vols{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+#ap-vols::-webkit-scrollbar,#lo-vols::-webkit-scrollbar{display:none}
+#ap-vols button,#lo-vols button{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;color:var(--fg);font:500 14px var(--body);white-space:nowrap;cursor:pointer}
+#ap-vols button[aria-pressed="true"],#lo-vols button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);border-color:transparent;font-weight:600}
 .spec .sn{font-size:12px;color:var(--muted);line-height:1.35;margin-top:2px}
 .spec .v{font-size:17px;line-height:1.25}
 dl.rinfo{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;margin:0;font-size:14px;line-height:1.5}
@@ -762,6 +762,11 @@ body.gs-on{overflow:hidden}
             <label class="f"><span class="k">Mg · หยด (MgCl₂)</span><input id="lo-mg" type="number" min="0" step="1" value="0"></label>
             <label class="f"><span class="k">Na · หยด (NaHCO₃)</span><input id="lo-na" type="number" min="0" step="1" value="0"></label>
             <label class="f"><span class="k">K · หยด (KHCO₃)</span><input id="lo-k" type="number" min="0" step="1" value="11"></label>
+          </div>
+          <div class="ap-scale">
+            <label class="ap-lock"><input type="checkbox" id="lo-lock" checked><span><b>ล็อกสัดส่วน</b> · เปลี่ยนปริมาณน้ำแล้วหยดปรับตาม ความเข้มเท่าเดิม</span></label>
+            <div id="lo-vols" class="ap-vols" role="group" aria-label="ปริมาณน้ำด่วน Lotus"><button type="button" data-v="300">300 ml</button><button type="button" data-v="450">450 ml</button><button type="button" data-v="500">500 ml</button><button type="button" data-v="900">900 ml</button><button type="button" data-v="1000">1 L</button><button type="button" data-v="2000">2 L</button><button type="button" data-v="3785">1 แกลลอน</button><button type="button" data-v="5000">5 L</button></div>
+            <div id="lo-scale-note" class="note" style="font-size:13px;line-height:1.5"></div>
           </div>
           <div class="row">
             <label class="f"><span class="k">น้ำตั้งต้น (ก่อนหยด)</span><select id="lo-base">
@@ -1776,18 +1781,30 @@ $('#lo-base').addEventListener('change',e=>{$('#lo-bcustom').hidden=e.target.val
 function loNote(){const o=$('#lo-preset').selectedOptions[0];$('#lo-note').textContent=o&&o.dataset.note?o.dataset.note:'';$('#lo-note').hidden=!(o&&o.dataset.note);}
 function loTip(){let t='r';try{t=localStorage.getItem('dib-lotustip')||'r'}catch(e){}const k=t==='s'?1:1/0.56;return{t,gh:10*k,kh:5*k};}
 function loPpmPerDropL(tip){const k=tip==='s'?1:1/0.56;return{gh:4.5*k,kh:2.25*k};}
-function loApplyPreset(){const o=$('#lo-preset').selectedOptions[0];loNote();if(!o||o.value==='custom')return;const me=loTip().t,P=loPpmPerDropL(me);let ppm,vol=1000,warn='';
-  if(o.dataset.ppm){ppm=o.dataset.ppm.split(',').map(Number);}
+let loPerL=null; // หยดต่อ 1 L ไม่ปัดเศษ (Ca,Mg,Na,K) ใช้คงสัดส่วนตอนเปลี่ยนปริมาณน้ำ
+const LO_IDS=['#lo-ca','#lo-mg','#lo-na','#lo-k'],loVolV=()=>Math.max(10,+$('#lo-vol').value||0);
+function loSnap(){const v=loVolV();loPerL=LO_IDS.map(x=>Math.max(0,+$(x).value||0)*1000/v);}
+function loScale(){if(!$('#lo-lock').checked||!loPerL)return;const v=loVolV();LO_IDS.forEach((x,i)=>$(x).value=Math.round(loPerL[i]*v/1000));}
+function loApplyPreset(){const o=$('#lo-preset').selectedOptions[0];loNote();if(!o||o.value==='custom'){loScaleNote();return;}const me=loTip().t,P=loPpmPerDropL(me);
+  if(o.dataset.ppm){const ppm=o.dataset.ppm.split(',').map(Number);loPerL=[ppm[0]/P.gh,ppm[1]/P.gh,ppm[2]/P.kh,ppm[3]/P.kh];}
   else{const d=o.dataset.drops.split(',').map(Number),dv=+o.dataset.dvol,tp=o.dataset.tip;
-    if(tp==='?'){$('#lo-ca').value=d[0];$('#lo-mg').value=d[1];$('#lo-na').value=d[2];$('#lo-k').value=d[3];$('#lo-vol').value=Math.round(dv);calcWater();return;}
-    const S=loPpmPerDropL(tp);ppm=[d[0]*S.gh,d[1]*S.gh,d[2]*S.kh,d[3]*S.kh].map(x=>x*1000/dv);}
-  vol=o.dataset.dvol&&o.dataset.tip===me?Math.round(+o.dataset.dvol):1000;
-  if(o.dataset.tip===me&&o.dataset.drops){const d=o.dataset.drops.split(',');$('#lo-ca').value=d[0];$('#lo-mg').value=d[1];$('#lo-na').value=d[2];$('#lo-k').value=d[3];$('#lo-vol').value=vol;calcWater();return;}
-  const r=[ppm[0]/P.gh,ppm[1]/P.gh,ppm[2]/P.kh,ppm[3]/P.kh].map(x=>Math.round(x));
-  $('#lo-ca').value=r[0];$('#lo-mg').value=r[1];$('#lo-na').value=r[2];$('#lo-k').value=r[3];$('#lo-vol').value=1000;
-  const gh=ppm[0]+ppm[1],kh=ppm[2]+ppm[3],ghR=(r[0]+r[1])*P.gh,khR=(r[2]+r[3])*P.kh;
-  if(Math.abs(ghR-gh)>gh*0.12+2||Math.abs(khR-kh)>kh*0.15+2)$('#lo-note').textContent+=` · ⚠️ ใน 1 L ปัดเป็นหยดเต็มแล้วได้ GH ${Math.round(ghR)} / KH ${Math.round(khR)} (เป้า ${Math.round(gh)} / ${Math.round(kh)}) ผสมทีละ 2 L แล้วคูณหยด ×2 จะแม่นกว่า`;
-  calcWater();}
+    if(tp==='?'||tp===me)loPerL=d.map(x=>x*1000/dv);
+    else{const S=loPpmPerDropL(tp);loPerL=[d[0]*S.gh/P.gh,d[1]*S.gh/P.gh,d[2]*S.kh/P.kh,d[3]*S.kh/P.kh].map(x=>x*1000/dv);}}
+  const lk=$('#lo-lock').checked;$('#lo-lock').checked=true;loScale();$('#lo-lock').checked=lk;calcWater();loScaleNote();}
+function loScaleNote(){const el=$('#lo-scale-note');if(!el)return;const v=loVolV();
+  $('#lo-vols').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===v));
+  if(!loPerL||!loPerL.some(x=>x>0)){el.innerHTML='';return}
+  const N=['Ca','Mg','Na','K'],nz=loPerL.map((L,i)=>({n:N[i],L,ex:L*v/1000,r:Math.round(L*v/1000)})).filter(x=>x.L>0);
+  const mn=Math.min(...nz.map(x=>x.L));
+  let h=`<b>สัดส่วน</b> ${nz.map(x=>x.n).join(' : ')} = ${nz.map(x=>fmt(x.L/mn,1).replace(/\.0$/,'')).join(' : ')}<br>ต่อน้ำ 1 L: ${nz.map(x=>`${x.n} ${fmt(x.L,1)}`).join(' + ')} หยด (${loTip().t==='s'?'หัวตรง':'หัวกลม'})`;
+  const bad=nz.filter(x=>Math.abs(x.r-x.ex)/x.ex>0.12);
+  if($('#lo-lock').checked&&bad.length){const need=Math.ceil(5000/mn/50)*50;
+    h+=`<div style="color:var(--warn);margin-top:4px">น้ำ ${fmt(v,0)} ml หยดเป็นเศษ: `+bad.map(x=>`${x.n} ควรได้ ${fmt(x.ex,1)} ปัดเป็น ${x.r}`).join(' · ')+` → สัดส่วนเพี้ยน ทำน้ำอย่างน้อย <b>${need>=1000?fmt(need/1000,2).replace(/0+$/,'').replace(/\.$/,'')+' L':need+' ml'}</b> แล้วแบ่งใช้ จะเพี้ยนน้อยลง</div>`;}
+  el.innerHTML=h;}
+$('#lo-vol').addEventListener('input',()=>{if($('#lo-lock').checked&&loPerL)loScale();else loSnap();calcWater();loScaleNote();});
+$('#lo-vols').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;$('#lo-vol').value=b.dataset.v;$('#lo-vol').dispatchEvent(new Event('input'))});
+$('#lo-lock').addEventListener('change',()=>{if($('#lo-lock').checked)loSnap();loScaleNote();});
+LO_IDS.forEach(x=>$(x).addEventListener('input',()=>{loSnap();loScaleNote();}));
 function loTipRender(){const t=loTip();document.querySelectorAll('.lo-tipseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tip===t.t));
   document.querySelectorAll('.lo-tipnote').forEach(n=>n.textContent=`Lotus ${t.t==='s'?'หัวตรง (Precision Dropper)':'หัวกลม (ชุดมาตรฐาน)'}: 1 หยดในน้ำ 450 ml → แคลเซียม/แมกนีเซียม +${fmt(t.gh,1)} ppm GH · โซเดียม/โพแทสเซียม +${fmt(t.kh,1)} ppm KH (ppm as CaCO₃ ตามเครื่องคำนวณของ Lotus) · ดูปลายหลอด: มน = หัวกลม, ตัดตรง = หัวตรง `);}
 document.querySelectorAll('.lo-tipseg button').forEach(b=>b.addEventListener('click',()=>{try{localStorage.setItem('dib-lotustip',b.dataset.tip)}catch(e){}loTipRender();loApplyPreset();calcWater();calcTv();}));
