@@ -705,25 +705,53 @@ body.gs-on{overflow:hidden}
           <button type="button" id="wm-lotus" aria-pressed="true">Lotus drops</button>
         </div>
         <div class="stack" id="w-lotus" style="gap:10px">
-          <p class="note" style="margin:0">Lotus: 1 หยดในน้ำ 450 ml → แคลเซียม/แมกนีเซียม +10 ppm GH · โซเดียม/โพแทสเซียม +5 ppm KH (หน่วย ppm as CaCO₃)</p>
+          <div class="seg lo-tipseg" role="group" aria-label="หัวหลอดหยด Lotus">
+            <button type="button" data-tip="r" aria-pressed="true">หัวกลม · มาในชุด</button>
+            <button type="button" data-tip="s" aria-pressed="false">หัวตรง · Precision</button>
+          </div>
+          <p class="note lo-tipnote" style="margin:0"></p>
           <div class="row">
-            <label class="f"><span class="k">สูตรตั้งต้น</span><select id="lo-preset">
-              <optgroup label="สูตรทางการ Lotus (ต่อ 1 L)">
-              <option value="13,0,0,11" data-note="สูตรทางการ · GH 60 / KH 25 · แคลเซียมล้วน บัฟเฟอร์ต่ำ ทำมาให้คั่วอ่อนเปรี้ยวสดใส หวานชัด">Light & Bright · ดริป (Lance Hedrick)</option>
-              <option value="0,4,0,20" data-note="สูตรทางการ · GH ~20 / KH 45 · สำหรับเอสเพรสโซคั่วอ่อน แร่เบา บัฟเฟอร์สูงกว่าดริป">Light & Bright · เอสเพรสโซ</option>
-              <option value="13,7,11,7" data-note="สูตรทางการ · GH 90 / KH 40 · ใช้ได้กับกาแฟทั่วไป ทั้งสองแร่และบัฟเฟอร์สองตัว ถ้วยกลม หวาน">Simple & Sweet · ดริป</option>
-              <option value="0,4,24,0" data-note="สูตรทางการ · GH ~20 / KH 54 · เอสเพรสโซทั่วไป บัฟเฟอร์สูง กลมนุ่ม">Simple & Sweet · เอสเพรสโซ</option>
-              <option value="7,13,8,11" data-note="สูตรจาก Scott Rao กับ Matt Perger · GH 90 / KH 42 · แมกนีเซียมเด่นกว่าแคลเซียม หวานและบอดี้ดี">Rao/Perger</option>
+              <label class="f"><span class="k">สูตรตั้งต้น</span><select id="lo-preset">
+              <optgroup label="สูตรทางการ Lotus (จากเครื่องคำนวณบนเว็บ Lotus)">
+              <option value="1171446" data-note="สูตรทางการ · GH 60 / KH 25 · แคลเซียมล้วน บัฟเฟอร์ต่ำ ทำมาให้คั่วอ่อนเปรี้ยวสดใส ชัด" data-ppm="60,0,0,25">Light &amp; Bright · ดริป (Lance Hedrick)</option>
+              <option value="47755285" data-note="สูตรทางการ · GH 90 / KH 40 · ใช้แร่ทั้ง 4 ตัว ถ้วยกลม หวาน เป็นสูตรแรกที่ Lotus แนะนำ" data-ppm="60,30,25,15">Simple &amp; Sweet · ดริป (Lance Hedrick)</option>
+              <option value="90894258" data-note="สูตรทางการ · GH 72 / KH 18 · Ca:Mg 1:1 บัฟเฟอร์ต่ำ สว่าง ฉ่ำ เด่นกับ washed คั่วอ่อนถึงกลางอ่อน" data-ppm="36,36,9,9">Bright &amp; Juicy · ดริป (Mike Bawden)</option>
+              <option value="7937663" data-note="สูตรทางการ · GH 72 / KH 20 · ใช้แร่ 4 ตัว TDS ต่ำ ใช้ได้แทบทุกเมล็ด" data-ppm="40.2,32.1,12.1,8">Rao&#x27;s Recipe · ดริป (เวอร์ชันอัปเดต)</option>
+              <option value="59144673" data-note="สูตรทางการ · GH 35 / KH 10 · น้ำเบามาก แร่รวม ~56 mg/L ถ้วยแนวชา เหมาะคั่วอ่อน · หัวกลมใน 450 ml = แร่ละ 1 หยด ยกเว้น Na" data-ppm="20,15,0,10">Ultra Light · ดริป (Nick Chapman)</option>
+              <option value="60726196" data-note="สูตรทางการ · GH 54 / KH 22.5 · Mg:Ca 2:1 บอดี้กลม จบนุ่ม · ต้นทางออกแบบให้ผสมใน 900 ml" data-ppm="18,36,9,13.5">The God Shot · ดริป</option>
+              <option value="6732085" data-note="สูตรทางการ · GH 20 / KH 45" data-ppm="0,20,0,45">Light &amp; Bright · เอสเพรสโซ</option>
+              <option value="15075848" data-note="สูตรทางการ · GH 20 / KH 55" data-ppm="0,20,55,0">Simple &amp; Sweet · เอสเพรสโซ</option>
+              <option value="99994025" data-note="บล็อก Scott Rao (ยุคหลอดหัวตรง) · GH 90 / KH 42 · ต่อ 1 L หัวตรง Ca 7 / Mg 13 / Na 8 / K 11 · Mg เด่น หวาน บอดี้ดี" data-drops="7,13,8,11" data-dvol="1000" data-tip="s">Rao/Perger (บล็อกเก่าของ Scott Rao)</option>
               </optgroup>
-              <optgroup label="สูตรจากโพสต์ (ต่อ 1 L)">
-              <option value="1,3,0,1" data-note="Lume Roasters · Lotus Drops The Easy Version · น้ำใสสำหรับคั่วอ่อน · Mg 3 + Ca 1 + K 1 หยด ต่อน้ำกลั่น 1 L (ต่อ 1 แกลลอน: Mg 12 / Ca 4 / K 3 / Na 1) · วัดด้วยหลอดหยดปลายมน">Lume Roasters · Easy (คั่วอ่อน)</option>
-              <option value="5,4,3,2" data-note="@hitme_with_your_best_shot · Water profile Lotus สำหรับกาแฟ wine process · ต่อ 1 L: Ca 5 / Mg 4 / Na 3 / K 2 หยด">hitme · Wine process</option>
+              <optgroup label="โรงคั่ว (ต้นทางบอกหัวหลอดหรือเป้า ppm)">
+              <option value="94913337" data-note="SEY (นิวยอร์ก) · ต้นทาง: 1 แกลลอน หัวกลม Mg 7 / Ca 9 / K 9 · เป้า CaCl₂ 20 / MgCl 15 / KHCO₃ 10 ppm · GH ~35 / KH ~10 · ⚠️ ถ้าเป้า KH เป็นน้ำหนักเกลือ KH จริงจะเหลือ ~5" data-drops="9,7,0,9" data-dvol="3785" data-tip="r">SEY House 2025 (Lance H)</option>
+              <option value="82307446" data-note="Golden Fleece (สหรัฐฯ) · Mg นำ ไม่มี Na · เป้า Mg 50 / Ca 10 / K 15 → GH 60 / KH 15 · ทดสอบ blind กับคั่วอ่อน 3 ตัว · ต้นทาง 1 L หัวกลม Mg 6 / Ca 1 / K 4" data-ppm="10,50,0,15">Golden Fleece · True North</option>
+              <option value="62782680" data-note="Delicate (สหรัฐฯ) · MgCl₂ 20 / CaCl₂ 20 / KHCO₃ 10 ppm → GH 40 / KH 10 · ต้นทาง 1 แกลลอน แร่ละ 9 หยด (ตรงกับหัวกลม)" data-ppm="20,20,0,10">Delicate Coffee</option>
+              <option value="62683804" data-note="Five Petal (สหรัฐฯ) · ต้นทาง: 1 แกลลอน หัวกลม แร่ละ 10 หยด ≈ GH 40 / KH 20" data-drops="10,10,10,10" data-dvol="3785" data-tip="r">Five Petal</option>
+              <option value="45599583" data-note="Subtext (แคนาดา) · ต้นทาง: น้ำ 2 L Ca 11 / Mg 9 / Na 4 / K 4 · สเปกน้ำร้าน GH 80 Ca=Mg KH 25 · ⚠️ ไม่บอกหัว แอปอนุมานว่าหัวกลมเพราะตรงกับสเปก GH 80" data-drops="11,9,4,4" data-dvol="2000" data-tip="r">Subtext</option>
+              <option value="56182464" data-note="Square Mile (UK) · ต้นทาง: 300 ml Ca 2 / K 2 · แนว L&amp;B · ⚠️ ไม่บอกหัว อนุมานว่าหัวกลม (ได้ ~54/27 ใกล้ L&amp;B)" data-drops="2,0,0,2" data-dvol="300" data-tip="r">Square Mile · Fruit Basket</option>
+              <option value="86780444" data-note="Square Mile (UK) · ต้นทาง: 300 ml Mg 1 / Ca 2 / Na 2 / K 1 · แนว S&amp;S · ⚠️ ไม่บอกหัว อนุมานว่าหัวกลม (ได้ ~80/40 ใกล้ S&amp;S)" data-drops="2,1,2,1" data-dvol="300" data-tip="r">Square Mile · Chocolate Basket</option>
+              <option value="85542894" data-note="Fiftybeans · ต้นทาง: 1 L Ca 5 / Mg 4 / Na 3 / K 2 · ฉ่ำ ผลไม้ · ⚠️ ไม่บอกหัว อนุมานว่าหัวกลม (ตรงกับ Rao&#x27;s หัวกลมพอดี)" data-drops="5,4,3,2" data-dvol="1000" data-tip="r">Fiftybeans (เช็ก)</option>
+              <option value="46433216" data-note="Nomad · ต้นทาง (ผ่าน kaffee-netz 2022): 450 ml K 1 / Na 9 / Ca 6 / Mg 2 · ⚠️ ยุคหลอดหัวตรง (อนุมาน) → GH 80 / KH 50" data-drops="6,2,9,1" data-dvol="450" data-tip="s">Nomad (บาร์เซโลนา)</option>
+              <option value="18991756" data-note="Vibrant (สหรัฐฯ) · ต้นทาง: 1 แกลลอน แร่ละ 40 หยด (คิด 5 หยด/แกลลอน = 6 ppm คือหัวตรง) → GH 96 / KH 48" data-drops="40,40,40,40" data-dvol="3785" data-tip="s">Vibrant Coffee · starter</option>
+              </optgroup>
+              <optgroup label="ไม่รู้หัวหลอด (ใส่จำนวนหยดตามต้นทาง)">
+              <option value="87699192" data-note="น้ำ 450 g: Mg 5 / Ca 4 / Na 5 / K 3 · Kenya AB Karindundu washed · ⚠️ ต้นทางไม่บอกหัว: ถ้าหัวตรง GH 90 / KH 40 · ถ้าหัวกลม GH 161 / KH 72 · แอปใส่หยดตามต้นทาง" data-drops="4,5,5,3" data-dvol="450" data-tip="?">Carlo Graf Bülow · WAC 2023 อันดับ 2</option>
+              <option value="55895217" data-note="น้ำกลั่น 450 ml: Mg 2 / Ca 3 / K 2 · ⚠️ ต้นทางไม่บอกหัว: ถ้าหัวตรง GH 50 / KH 10 · ถ้าหัวกลม GH 89 / KH 18" data-drops="3,2,0,2" data-dvol="450" data-tip="?">Shinya Furue · ORIGAMI CUP Canada 2026 อันดับ 3</option>
+              <option value="80308765" data-note="The Strait (สหรัฐฯ) · 1 L: Mg 5 / Ca 1 / K 4 · ⚠️ ไม่บอกหัว: ถ้าหัวกลม GH 48 / KH 16 · ถ้าหัวตรง GH 27 / KH 9" data-drops="1,5,0,4" data-dvol="1000" data-tip="?">The Strait Coffee</option>
+              <option value="14515042" data-note="@hitme_with_your_best_shot · ต่อ 1 L: Ca 5 / Mg 4 / Na 3 / K 2 · ⚠️ ไม่บอกหัว (ตัวเลขตรงกับ Rao&#x27;s หัวกลมพอดี)" data-drops="5,4,3,2" data-dvol="1000" data-tip="?">hitme · Wine process</option>
+              <option value="13333996" data-note="Lume Roasters · Lotus Drops The Easy Version · ต่อ 1 L: Mg 3 / Ca 1 / K 1 (ต่อ 1 แกลลอน: Mg 12 / Ca 4 / K 3 / Na 1) · ต้นทางบอกว่าวัดด้วยหลอดปลายมน" data-drops="1,3,0,1" data-dvol="1000" data-tip="r">Lume Roasters · Easy (คั่วอ่อน)</option>
+              </optgroup>
+              <optgroup label="คอมมูนิตี้">
+              <option value="90546707" data-note="ลูกค้ารีวิวหน้า Lotus Water (ชุดส่งหัวกลม) · 1 L: Mg 4 / Ca 5 / Na 2 / K 3 → GH ~72 / KH ~20" data-drops="5,4,2,3" data-dvol="1000" data-tip="r">รีวิวบนเว็บ Lotus · คั่วอ่อน</option>
+              <option value="26089588" data-note="home-barista (2022 หัวตรง) · 1 แกลลอน: Ca 33 / Mg 17 / K 33 / Na 9 → GH ~59 / KH ~25" data-drops="33,17,9,33" data-dvol="3785" data-tip="s">home-barista · L&amp;B + Mg/Na</option>
+              <option value="2454140" data-note="home-barista · ต้นทางบอกว่าหลอดหัวตรง · 1 แกลลอน: Ca 21 / Mg 26 / K 22 / Na 39 → GH ~56 / KH ~36 · V60 คั่วอ่อน" data-drops="21,26,39,22" data-dvol="3785" data-tip="s">home-barista · ผสม 2 สูตร (หัวตรงเดิม)</option>
               </optgroup>
               <optgroup label="แอปคำนวณเทียบ (ไม่ใช่สูตรทางการ)">
-              <option value="15,0,0,18" data-note="แอปคำนวณให้ใกล้เป้า SCA · GH ~68 (แคลเซียมล้วน) / KH ~40">เทียบเป้า SCA</option>
-              <option value="0,0,0,22" data-note="แอปคำนวณให้เทียบกับน้ำ Rpavlis · ไม่มีแร่ความกระด้าง มีแต่บัฟเฟอร์ KH ~50">เทียบ Rpavlis (บัฟเฟอร์ล้วน)</option>
-              <option value="4,5,0,7" data-note="แอปคำนวณ · GH ~40 / KH ~16 · น้ำเบาแบบที่สายแข่งดริปคั่วอ่อนนิยม">เบา สายแข่งดริป</option>
-              <option value="2,9,0,9" data-note="แอปคำนวณ · GH ~50 (แมกนีเซียมเด่น) / KH ~20 · ตามแนวโน้มที่แมกนีเซียมดันหวานและกลิ่นดอกไม้">แมกนีเซียมเด่น สายดอกไม้</option>
+              <option value="24139822" data-note="แอปคำนวณให้ใกล้เป้า SCA · GH ~68 (แคลเซียมล้วน) / KH ~40" data-ppm="67.5,0.0,0.0,40.5">เทียบเป้า SCA</option>
+              <option value="59059399" data-note="แอปคำนวณให้เทียบกับน้ำ Rpavlis · ไม่มีแร่ความกระด้าง มีแต่บัฟเฟอร์ KH ~50" data-ppm="0.0,0.0,0.0,49.5">เทียบ Rpavlis (บัฟเฟอร์ล้วน)</option>
+              <option value="40828595" data-note="แอปคำนวณ · GH ~40 / KH ~16 · น้ำเบาแบบที่สายแข่งดริปคั่วอ่อนนิยม" data-ppm="18.0,22.5,0.0,15.8">เบา สายแข่งดริป</option>
+              <option value="40211563" data-note="แอปคำนวณ · GH ~50 (แมกนีเซียมเด่น) / KH ~20 · ตามแนวโน้มที่แมกนีเซียมดันหวานและกลิ่นดอกไม้" data-ppm="9.0,40.5,0.0,20.2">แมกนีเซียมเด่น สายดอกไม้</option>
               </optgroup>
               <option value="custom" data-note="">กำหนดเอง</option>
             </select></label>
@@ -1027,7 +1055,8 @@ body.gs-on{overflow:hidden}
         <div class="stack" style="gap:6px;background:var(--sunk);border-radius:8px;padding:12px" id="tv-mix"></div>
         <div class="stack" style="gap:6px;background:var(--sunk);border-radius:8px;padding:12px" id="tv-nodist"></div>
       </div>
-      <p class="note" style="margin:0">ค่าหยดอิง Lotus (1 หยดใน 450 ml: Ca/Mg +10 GH, Na/K +5 KH) ถ้าใช้น้ำขวดล้วนโดยไม่มีน้ำกลั่น จะลดแร่ที่มีอยู่แล้วไม่ได้ เติมได้อย่างเดียว ส่วนโซเดียม คลอไรด์ ซัลเฟตในน้ำขวดยังติดมาด้วย รสอาจต่างจากที่บ้านเล็กน้อย</p>
+      <div class="seg lo-tipseg" role="group" aria-label="หัวหลอดหยด Lotus"><button type="button" data-tip="r" aria-pressed="true">หัวกลม · มาในชุด</button><button type="button" data-tip="s" aria-pressed="false">หัวตรง · Precision</button></div>
+      <p class="note" style="margin:0"><span class="lo-tipnote"></span> ถ้าใช้น้ำขวดล้วนโดยไม่มีน้ำกลั่น จะลดแร่ที่มีอยู่แล้วไม่ได้ เติมได้อย่างเดียว ส่วนโซเดียม คลอไรด์ ซัลเฟตในน้ำขวดยังติดมาด้วย รสอาจต่างจากที่บ้านเล็กน้อย</p>
     </div>
 
     <div data-sub="diy" data-sublabel="ผสมเกลือเอง" data-order="4" class="section panel stack">
@@ -1710,7 +1739,7 @@ function ionScores(caH,mgH,kh){const gh=caH+mgH;
 let wMode='lotus';
 function lotusIons(){
   const vol=Math.max(10,+$('#lo-vol').value||0),f=450/vol;
-  const caH=(+$('#lo-ca').value||0)*10*f,mgH=(+$('#lo-mg').value||0)*10*f,khNa=(+$('#lo-na').value||0)*5*f,khK=(+$('#lo-k').value||0)*5*f;
+  const LT=loTip(),caH=(+$('#lo-ca').value||0)*LT.gh*f,mgH=(+$('#lo-mg').value||0)*LT.gh*f,khNa=(+$('#lo-na').value||0)*LT.kh*f,khK=(+$('#lo-k').value||0)*LT.kh*f;
   const bv=$('#lo-base').value,bb=bv==='custom'?['#lo-bca','#lo-bmg','#lo-bhco3','#lo-bna'].map(x=>Math.max(0,+$(x).value||0)):bv.split(',').map(Number);
   const [bCa,bMg,bHc,bNa]=bb;
   const ion={Ca:caH/2.497+bCa,Mg:mgH/4.118+bMg,Na:khNa*0.4594+bNa,K:khK*0.7813,Cl:(caH+mgH)*0.7085,HCO3:(khNa+khK)/0.820+bHc};
@@ -1745,9 +1774,26 @@ function calcWater(){
 $('#lo-base').addEventListener('change',e=>{$('#lo-bcustom').hidden=e.target.value!=='custom';calcWater();});
 ['#lo-ca','#lo-mg','#lo-na','#lo-k'].forEach(s=>$(s).addEventListener('input',()=>{$('#lo-preset').value='custom';calcWater()}));
 function loNote(){const o=$('#lo-preset').selectedOptions[0];$('#lo-note').textContent=o&&o.dataset.note?o.dataset.note:'';$('#lo-note').hidden=!(o&&o.dataset.note);}
-$('#lo-preset').addEventListener('change',e=>{loNote();if(e.target.value==='custom')return;const[a,b,c,d]=e.target.value.split(',');$('#lo-ca').value=a;$('#lo-mg').value=b;$('#lo-na').value=c;$('#lo-k').value=d;$('#lo-vol').value=1000;calcWater()});
+function loTip(){let t='r';try{t=localStorage.getItem('dib-lotustip')||'r'}catch(e){}const k=t==='s'?1:1/0.56;return{t,gh:10*k,kh:5*k};}
+function loPpmPerDropL(tip){const k=tip==='s'?1:1/0.56;return{gh:4.5*k,kh:2.25*k};}
+function loApplyPreset(){const o=$('#lo-preset').selectedOptions[0];loNote();if(!o||o.value==='custom')return;const me=loTip().t,P=loPpmPerDropL(me);let ppm,vol=1000,warn='';
+  if(o.dataset.ppm){ppm=o.dataset.ppm.split(',').map(Number);}
+  else{const d=o.dataset.drops.split(',').map(Number),dv=+o.dataset.dvol,tp=o.dataset.tip;
+    if(tp==='?'){$('#lo-ca').value=d[0];$('#lo-mg').value=d[1];$('#lo-na').value=d[2];$('#lo-k').value=d[3];$('#lo-vol').value=Math.round(dv);calcWater();return;}
+    const S=loPpmPerDropL(tp);ppm=[d[0]*S.gh,d[1]*S.gh,d[2]*S.kh,d[3]*S.kh].map(x=>x*1000/dv);}
+  vol=o.dataset.dvol&&o.dataset.tip===me?Math.round(+o.dataset.dvol):1000;
+  if(o.dataset.tip===me&&o.dataset.drops){const d=o.dataset.drops.split(',');$('#lo-ca').value=d[0];$('#lo-mg').value=d[1];$('#lo-na').value=d[2];$('#lo-k').value=d[3];$('#lo-vol').value=vol;calcWater();return;}
+  const r=[ppm[0]/P.gh,ppm[1]/P.gh,ppm[2]/P.kh,ppm[3]/P.kh].map(x=>Math.round(x));
+  $('#lo-ca').value=r[0];$('#lo-mg').value=r[1];$('#lo-na').value=r[2];$('#lo-k').value=r[3];$('#lo-vol').value=1000;
+  const gh=ppm[0]+ppm[1],kh=ppm[2]+ppm[3],ghR=(r[0]+r[1])*P.gh,khR=(r[2]+r[3])*P.kh;
+  if(Math.abs(ghR-gh)>gh*0.12+2||Math.abs(khR-kh)>kh*0.15+2)$('#lo-note').textContent+=` · ⚠️ ใน 1 L ปัดเป็นหยดเต็มแล้วได้ GH ${Math.round(ghR)} / KH ${Math.round(khR)} (เป้า ${Math.round(gh)} / ${Math.round(kh)}) ผสมทีละ 2 L แล้วคูณหยด ×2 จะแม่นกว่า`;
+  calcWater();}
+function loTipRender(){const t=loTip();document.querySelectorAll('.lo-tipseg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tip===t.t));
+  document.querySelectorAll('.lo-tipnote').forEach(n=>n.textContent=`Lotus ${t.t==='s'?'หัวตรง (Precision Dropper)':'หัวกลม (ชุดมาตรฐาน)'}: 1 หยดในน้ำ 450 ml → แคลเซียม/แมกนีเซียม +${fmt(t.gh,1)} ppm GH · โซเดียม/โพแทสเซียม +${fmt(t.kh,1)} ppm KH (ppm as CaCO₃ ตามเครื่องคำนวณของ Lotus) · ดูปลายหลอด: มน = หัวกลม, ตัดตรง = หัวตรง `);}
+document.querySelectorAll('.lo-tipseg button').forEach(b=>b.addEventListener('click',()=>{try{localStorage.setItem('dib-lotustip',b.dataset.tip)}catch(e){}loTipRender();loApplyPreset();calcWater();calcTv();}));
+$('#lo-preset').addEventListener('change',loApplyPreset);
 ['#lo-ca','#lo-mg','#lo-na','#lo-k'].forEach(s=>$(s).addEventListener('input',loNote));
-loNote();
+loTipRender();loApplyPreset();
 function setWMode(m){wMode=m;$('#wm-label').setAttribute('aria-pressed',m==='label');$('#wm-lotus').setAttribute('aria-pressed',m==='lotus');$('#w-label').hidden=m!=='label';$('#w-lotus').hidden=m!=='lotus';calcWater();}
 $('#wm-label').onclick=()=>setWMode('label');$('#wm-lotus').onclick=()=>setWMode('lotus');
 
@@ -3643,22 +3689,22 @@ function exStep3(){const s=[...EX.cups].sort((a,b)=>b.score-a.score),top=s[0],ti
 
 /* ---------- Travel water matcher ---------- */
 function calcTv(){
-  const caT=Math.max(0,+$('#tv-ca').value||0),mgT=Math.max(0,+$('#tv-mg').value||0),khT=Math.max(0,+$('#tv-kh').value||0),V=Math.max(50,+$('#tv-vol').value||1000),f=450/V;
+  const caT=Math.max(0,+$('#tv-ca').value||0),mgT=Math.max(0,+$('#tv-mg').value||0),khT=Math.max(0,+$('#tv-kh').value||0),V=Math.max(50,+$('#tv-vol').value||1000),f=450/V,LT=loTip(),GD=LT.gh,KD=LT.kh;
   const caL=(+$('#tl-ca').value||0)*2.497,mgL=(+$('#tl-mg').value||0)*4.118,khL=(+$('#tl-hco3').value||0)*0.820,naL=+$('#tl-na').value||0;
   const buf=$('#tv-buf').value==='k'?'K':'Na';
   const tol=Math.max(0,+$('#tv-tol').value||0);
   const lim=[[caT,caL],[mgT,mgL],[khT,khL]].map(([t,l])=>l>0?(t+tol)/l:Infinity);let s=Math.max(0,Math.min(1,...lim));
   const loc=s*V,dist=V-loc;
-  const dCa=Math.max(0,Math.round((caT-s*caL)/(10*f))),dMg=Math.max(0,Math.round((mgT-s*mgL)/(10*f))),dK=Math.max(0,Math.round((khT-s*khL)/(5*f)));
-  const rCa=s*caL+dCa*10*f,rMg=s*mgL+dMg*10*f,rK=s*khL+dK*5*f;
+  const dCa=Math.max(0,Math.round((caT-s*caL)/(GD*f))),dMg=Math.max(0,Math.round((mgT-s*mgL)/(GD*f))),dK=Math.max(0,Math.round((khT-s*khL)/(KD*f)));
+  const rCa=s*caL+dCa*GD*f,rMg=s*mgL+dMg*GD*f,rK=s*khL+dK*KD*f;
   const lim1=lim.indexOf(Math.min(...lim)),limName=['แคลเซียม','แมกนีเซียม','บัฟเฟอร์'][lim1];
   $('#tv-mix').innerHTML=`<b>ผสมน้ำกลั่น (ใกล้เป้าที่สุด)</b>
    <div style="font-size:14px">น้ำขวดท้องถิ่น <b class="readout">${fmt(loc,0)} ml</b> + น้ำกลั่น <b class="readout">${fmt(dist,0)} ml</b></div>
    <div style="font-size:14px">หยด Lotus: Ca <b class="readout">${dCa}</b> · Mg <b class="readout">${dMg}</b> · ${buf} <b class="readout">${dK}</b></div>
    <div class="note">ได้ GH ${fmt(rCa+rMg,0)} (Ca ${fmt(rCa,0)} + Mg ${fmt(rMg,0)}) · KH ${fmt(rK,0)} เทียบเป้า GH ${fmt(caT+mgT,0)} · KH ${fmt(khT,0)}</div>
    <div class="note">${s>=1?'ใช้น้ำขวดได้ทั้งหมด ไม่ต้องใช้น้ำกลั่น':'ใช้น้ำขวดได้ '+fmt(s*100,0)+'% ถ้าใช้มากกว่านี้ '+limName+'จะเกินเป้าเกิน '+fmt(tol,0)+' ppm'}${naL*s>10?' · โซเดียมจากน้ำขวด ~'+fmt(naL*s,0)+' mg/L':''}</div>`;
-  const nCa=Math.max(0,Math.round((caT-caL)/(10*f))),nMg=Math.max(0,Math.round((mgT-mgL)/(10*f))),nK=Math.max(0,Math.round((khT-khL)/(5*f)));
-  const oCa=caL+nCa*10*f,oMg=mgL+nMg*10*f,oK=khL+nK*5*f;
+  const nCa=Math.max(0,Math.round((caT-caL)/(GD*f))),nMg=Math.max(0,Math.round((mgT-mgL)/(GD*f))),nK=Math.max(0,Math.round((khT-khL)/(KD*f)));
+  const oCa=caL+nCa*GD*f,oMg=mgL+nMg*GD*f,oK=khL+nK*KD*f;
   const over=[caL>caT+tol?'แคลเซียม':'',mgL>mgT+tol?'แมกนีเซียม':'',khL>khT+tol?'บัฟเฟอร์':''].filter(Boolean);
   $('#tv-nodist').innerHTML=`<b>ถ้าไม่มีน้ำกลั่นเลย (น้ำขวดล้วน)</b>
    <div style="font-size:14px">หยด Lotus: Ca <b class="readout">${nCa}</b> · Mg <b class="readout">${nMg}</b> · ${buf} <b class="readout">${nK}</b></div>
