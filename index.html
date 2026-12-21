@@ -726,6 +726,10 @@ body.gs-on{overflow:hidden}
               <optgroup label="โรงคั่ว (ต้นทางบอกหัวหลอดหรือเป้า ppm)">
               <option value="94913337" data-note="SEY (นิวยอร์ก) · ต้นทาง: 1 แกลลอน หัวกลม Mg 7 / Ca 9 / K 9 · เป้า CaCl₂ 20 / MgCl 15 / KHCO₃ 10 ppm · GH ~35 / KH ~10 · ⚠️ ถ้าเป้า KH เป็นน้ำหนักเกลือ KH จริงจะเหลือ ~5" data-drops="9,7,0,9" data-dvol="3785" data-tip="r">SEY House 2025 (Lance H)</option>
               <option value="82307446" data-note="Golden Fleece (สหรัฐฯ) · Mg นำ ไม่มี Na · เป้า Mg 50 / Ca 10 / K 15 → GH 60 / KH 15 · ทดสอบ blind กับคั่วอ่อน 3 ตัว · ต้นทาง 1 L หัวกลม Mg 6 / Ca 1 / K 4" data-ppm="10,50,0,15">Golden Fleece · True North</option>
+              <option value="51770231" data-note="Golden Fleece (สหรัฐฯ) · ตัวปรับจาก True North สำหรับแก้รส · เป้า Mg 40 / Ca 10 / K 20 ppm (as CaCO₃) → GH 50 / KH 20 · ต้นทางให้เป็น ppm ไม่ได้ให้จำนวนหยด" data-ppm="10,40,0,20">Golden Fleece · GH 50 / KH 20</option>
+              <option value="51770232" data-note="Golden Fleece (สหรัฐฯ) · ตัวปรับจาก True North สำหรับแก้รส · เป้า Mg 50 / Ca 10 / K 10 ppm (as CaCO₃) → GH 60 / KH 10 · ต้นทางให้เป็น ppm ไม่ได้ให้จำนวนหยด" data-ppm="10,50,0,10">Golden Fleece · GH 60 / KH 10</option>
+              <option value="51770233" data-note="Golden Fleece (สหรัฐฯ) · ตัวปรับจาก True North สำหรับแก้รส · เป้า Mg 60 / Ca 10 / K 15 ppm (as CaCO₃) → GH 70 / KH 15 · ต้นทางให้เป็น ppm ไม่ได้ให้จำนวนหยด" data-ppm="10,60,0,15">Golden Fleece · GH 70 / KH 15</option>
+              <option value="51770234" data-note="Golden Fleece (สหรัฐฯ) · ตัวปรับจาก True North สำหรับแก้รส · เป้า Mg 40 / Ca 10 / K 15 ppm (as CaCO₃) → GH 50 / KH 15 · ต้นทางให้เป็น ppm ไม่ได้ให้จำนวนหยด" data-ppm="10,40,0,15">Golden Fleece · GH 50 / KH 15</option>
               <option value="62782680" data-note="Delicate (สหรัฐฯ) · MgCl₂ 20 / CaCl₂ 20 / KHCO₃ 10 ppm → GH 40 / KH 10 · ต้นทาง 1 แกลลอน แร่ละ 9 หยด (ตรงกับหัวกลม)" data-ppm="20,20,0,10">Delicate Coffee</option>
               <option value="62683804" data-note="Five Petal (สหรัฐฯ) · ต้นทาง: 1 แกลลอน หัวกลม แร่ละ 10 หยด ≈ GH 40 / KH 20" data-drops="10,10,10,10" data-dvol="3785" data-tip="r">Five Petal</option>
               <option value="45599583" data-note="Subtext (แคนาดา) · ต้นทาง: น้ำ 2 L Ca 11 / Mg 9 / Na 4 / K 4 · สเปกน้ำร้าน GH 80 Ca=Mg KH 25 · ⚠️ ไม่บอกหัว แอปอนุมานว่าหัวกลมเพราะตรงกับสเปก GH 80" data-drops="11,9,4,4" data-dvol="2000" data-tip="r">Subtext</option>
@@ -1929,7 +1933,7 @@ function apScaleNote(){const el=$('#ap-scale-note');const v=apVol();
   el.innerHTML=h;
   const live=$('#ap-pnote-live');if(live)live.innerHTML=`ขวดเรา (น้ำ ${fmt(v,0)} ml): <b class="readout">${$('#ap-tds').textContent}</b> · ${$('#ap-total').textContent}${$('#ap-need').textContent?'<br>'+$('#ap-need').innerHTML:''}`;}
 const HOF='https://apaxlab.com/blogs/hall-of-fames/';
-const FLAG={Thailand:'🇹🇭',Panama:'🇵🇦',Colombia:'🇨🇴',Ethiopia:'🇪🇹',Mexico:'🇲🇽',Bolivia:'🇧🇴','Costa Rica':'🇨🇷',Indonesia:'🇮🇩',Nicaragua:'🇳🇮',Guatemala:'🇬🇹',Ecuador:'🇪🇨',Honduras:'🇭🇳',Yemen:'🇾🇪',France:'🇫🇷',Belgium:'🇧🇪',Singapore:'🇸🇬',USA:'🇺🇸','Hong Kong':'🇭🇰','New Zealand':'🇳🇿',Turkey:'🇹🇷',Egypt:'🇪🇬',Japan:'🇯🇵',Norway:'🇳🇴',Austria:'🇦🇹',Spain:'🇪🇸',Australia:'🇦🇺',Germany:'🇩🇪',Denmark:'🇩🇰',Poland:'🇵🇱',Greece:'🇬🇷',Netherlands:'🇳🇱',Canada:'🇨🇦',UAE:'🇦🇪',Romania:'🇷🇴',Taiwan:'🇹🇼',Chile:'🇨🇱',World:'🌍',India:'🇮🇳','Saudi Arabia':'🇸🇦',Iran:'🇮🇷','El Salvador':'🇸🇻',Kenya:'🇰🇪',Switzerland:'🇨🇭',Oman:'🇴🇲',Ukraine:'🇺🇦',Uganda:'🇺🇬',Kuwait:'🇰🇼',Sweden:'🇸🇪'};
+const FLAG={Thailand:'🇹🇭',Panama:'🇵🇦',Colombia:'🇨🇴',Ethiopia:'🇪🇹',Mexico:'🇲🇽',Bolivia:'🇧🇴','Costa Rica':'🇨🇷',Indonesia:'🇮🇩',Nicaragua:'🇳🇮',Guatemala:'🇬🇹',Ecuador:'🇪🇨',Honduras:'🇭🇳',Yemen:'🇾🇪',France:'🇫🇷',Belgium:'🇧🇪',Singapore:'🇸🇬',USA:'🇺🇸','Hong Kong':'🇭🇰','New Zealand':'🇳🇿',Turkey:'🇹🇷',Egypt:'🇪🇬',Japan:'🇯🇵',Norway:'🇳🇴',Austria:'🇦🇹',Spain:'🇪🇸',Australia:'🇦🇺',Germany:'🇩🇪',Denmark:'🇩🇰',Poland:'🇵🇱',Greece:'🇬🇷',Netherlands:'🇳🇱',Canada:'🇨🇦',UAE:'🇦🇪',Romania:'🇷🇴',Taiwan:'🇹🇼',Chile:'🇨🇱',World:'🌍',India:'🇮🇳','Saudi Arabia':'🇸🇦',Iran:'🇮🇷','El Salvador':'🇸🇻',Kenya:'🇰🇪',Switzerland:'🇨🇭',Oman:'🇴🇲',Ukraine:'🇺🇦',Uganda:'🇺🇬',Kuwait:'🇰🇼',Sweden:'🇸🇪',Vietnam:'🇻🇳',Italy:'🇮🇹'};
 /* k: n natural · w washed · h honey · f หมัก/โพรเซสพิเศษ */
 const CH=[
  {who:'Sabin Whang',cat:'ori',at:'Canada',yr:2026,pl:'ORIGAMI CUP Canada · อันดับ 2',src:'https://roguewavecoffee.ca/blogs/news-updates/origami-cup-canada-2026-recap',
@@ -1991,9 +1995,33 @@ const CH=[
  {who:'Abdulmalik Al Habsi',cat:'ap',at:'Oman',yr:2026,src:'abdulmalik-al-habsi-2026-oman-aeropress-champion',
   cf:[{c:'Uganda',farm:'Uganda / Nicaragua (ต้นทางไม่บอกฟาร์ม)',v:'',p:'Natural',k:'n'}],
   w:[{vol:250,base:0,bn:'น้ำ demin',d:{Jamm:3,Tonik:3,Lylac:2},ppm:88,as:'ต้นทางบอก 83–93 ppm แอปใช้ค่ากลาง'}],x:'เน้นหวานผลไม้ เปรี้ยวสด เนื้อดี จบดอกไม้ · ใช้น้ำอุณหภูมิต่ำและบดหยาบสุดที่ทำได้เพื่อลดฝาด (ไม่บอกเบอร์/องศา)'},
- {who:'Julijian',cat:'ap',at:'Australia',yr:2026,src:'https://www.instagram.com/apaxlab/',
-  cf:[{c:'Colombia',farm:'',v:'Castillo',p:'Natural',k:'n'}],
-  w:[{vol:1000,base:0,d:{Jamm:8,Lylac:4},as:'⚠️ ต้นทางไม่บอกปริมาณน้ำและ ppm แอปตั้งไว้ 1 L'}],x:'เน้นหวาน บอดี้ ดอกไม้ แต่ยังสกัดเบาและสดใส'},
+ {who:'Julijan Markovic',cat:'ap',at:'Australia',yr:2026,src:'julijan-markovic-2026-australian-aeropress-champion',
+  cf:[{c:'Colombia',farm:'กาแฟเดียวกันทุกคน',v:'Castillo',p:'Natural',k:'n'}],
+  w:[{vol:1000,base:0,bn:'น้ำกรอง ZeroWater',d:{Jamm:8,Lylac:4},as:'⚠️ ต้นทางไม่บอกปริมาณน้ำและ ppm แอปตั้งไว้ 1 L'}],x:'เน้นหวาน บอดี้ ดอกไม้ แต่ยังสกัดเบาและสดใส · ชงแบบสกัดต่ำ แล้วใช้น้ำเติมบอดี้'},
+ {who:'Javiera',cat:'ap',at:'New Zealand',yr:2025,src:'https://themagicroast.substack.com/p/introducing-your-new-aeropress-champ',
+  cf:[{c:'Colombia',cs:2,farm:'Finca Villa Betulia (Luis Anibal) · คั่วโดย Frank\'s Coffee',v:'Maragesha',p:'Natural',k:'n'}],
+  w:[{vol:1000,base:0,bn:'น้ำ Pure Dew',d:{Lylac:18,Jamm:18,Tonik:12},as:'⚠️ ต้นทางไม่บอก ppm ของน้ำ Pure Dew · รวมราว 3.3 g/L'}],x:'ข้อมูลจากบทความ The Magic Roast ไม่ใช่หน้า APAX · ขั้นชงในบทความเป็นรูป อ่านตัวเลขไม่ได้'},
+ {who:'Sara Solanas',cat:'ap',at:'Spain',yr:2024,src:'champions-choice-sara-solanas-2024-spain-aeropress-champion',
+  cf:[{c:'Colombia',farm:'Luis Aníbal Calderón · Villa Betulia · คั่วโดย Slowmov',v:'Pink Bourbon',p:'Washed หมักเบา',k:'w'}],
+  w:[{vol:500,base:0,bn:'น้ำแร่ Bronchales',g:{Tonik:0.5,Lylac:0.5},as:'⚠️ น้ำตั้งต้นเป็นน้ำแร่ที่มีแร่อยู่แล้ว ต้นทางไม่บอก ppm · ppm จริงจะสูงกว่าที่แอปคิดจาก APAX อย่างเดียว'}]},
+ {who:'Tom Tran',cat:'bc',at:'Vietnam',yr:2026,src:'champions-choice-tom-tran-2026-vietnam-brewers-cup-champion',
+  cf:[{c:'Panama',farm:'Berlina Estate · Lost Origin',v:'Geisha',p:'Depulped',k:'f'}],
+  w:[{vol:350,base:0,bn:'น้ำ purified',d:{Jamm:3,Lylac:3}}],x:'เน้นหวาน ดอกไม้ ความใส'},
+ {who:'Mikołaj Pociecha',cat:'bc',at:'Netherlands',yr:2026,src:'champions-choice-mikolaj-pociecha-2026-dutch-brewers-cup-champion',
+  cf:[{c:'',farm:'Geisha เบลนด์ Diego Bermúdez + Wilder Lazo',v:'Geisha',p:'',k:''}],
+  w:[{vol:1000,base:33,bn:'น้ำแร่ ppm ต่ำ 33 ppm (Spa Blå)',d:{Lylac:18},as:'⚠️ ต้นทางเติม Ca อีก 20 ppm แต่ไม่บอกว่าใช้อะไร แอปไม่ได้รวมส่วนนี้'}],x:'แนะนำว่าอย่าเริ่มจาก 0 ppm ให้ใช้น้ำแร่ ppm ต่ำแล้วเติมขึ้น'},
+ {who:'Lisa Zancanella',cat:'bc',at:'Italy',yr:2026,src:'champions-choice-lisa-zancanella-2026-brewers-cup-champion',
+  cf:[{c:'',farm:'Abu Gesha 60%',v:'Gesha',p:'Natural',k:'n'},{c:'',farm:'Mikava Gesha 40%',v:'Gesha',p:'Natural',k:'n'}],
+  w:[{vol:1200,base:0,g:{Tonik:2.5,Jamm:1,Lylac:0.5},as:'⚠️ ต้นทางไม่บอกน้ำตั้งต้น'}],x:'เน้นกลิ่นดอกไม้และหวานแบบผลไม้เขตร้อน'},
+ {who:'Suki Ma',cat:'bc',at:'Switzerland',yr:2024,src:'champions-choice-suki-ma-2025-swiss-brewers-cup-champion',
+  cf:[{c:'',farm:'Finca La Negrita',v:'Red Geisha',p:'Anaerobic Natural',k:'f'}],
+  w:[{vol:1000,base:0,bn:'น้ำ demin',g:{Tonik:0.5,Jamm:1,Lylac:1.5}}],x:'เพิ่ม Jamm กับ Lylac เพื่อความหวานแบบเบอร์รี่และเนื้อนุ่ม'},
+ {who:'Raul Rodas',cat:'bc',at:'Guatemala',yr:2024,src:'champions-choice-raul-rodas-brewers-cup-champion-in-guatemala',
+  cf:[{c:'Guatemala',farm:'Finca El Líbano · Acatenango',v:'Geisha Heirloom (ตามต้นทาง)',p:'Washed',k:'w'}],
+  w:[{vol:1000,base:0,bn:'น้ำกลั่น',g:{Tonik:1,Jamm:2,Lylac:4},as:'รวม 7 g/L เข้มกว่าที่ APAX แนะนำ (3–4 g/L) แต่ต้นทางเขียนแบบนี้'}]},
+ {who:'Emiliano Hellmund',cat:'bc',at:'Costa Rica',yr:2024,src:'champions-choice-emiliano-hellmund-2025-costa-rica-brewers-cup-champion',
+  cf:[{c:'Costa Rica',farm:'Volcán Azul (Alejo Castro) · West Valley',v:'Geisha',p:'Anaerobic Natural',k:'f'}],
+  w:[{vol:1000,base:0,g:{Tonik:0.46,Jamm:2.29,Lylac:0.92},ppm:110}],x:'สูตรปี 2024 (คนละสูตรกับปี 2026) · URL เขียน 2025 แต่หัวข้อเขียน 2024'},
  {who:'Fateme Norouzi',cat:'ap',at:'Iran',yr:2026,src:'hall-of-fame-fateme-norouzi-2026-iranian-aeropress-champion',
   cf:[{c:'Kenya',farm:'',v:'',p:'Washed',k:'w'}],
   w:[{vol:450,base:0,bn:'น้ำกลั่น',d:{Tonik:7,Jamm:3,Lylac:2}}],x:'บดด้วย Kinu ละเอียดกว่าเดิม (ไม่บอกเบอร์)'},
@@ -2121,6 +2149,22 @@ const CH=[
  {who:'Nemopop ขวดขาย · ~125 ppm',cat:'guide',w:[{vol:400,base:0,d:{Nemopop:20},ppm:125,as:'เทียบความเข้มให้ใกล้น้ำแชมป์โลก AeroPress 2025'}]},
  {who:'April · 2 หยดต่อแก้ว',cat:'guide',w:[{vol:200,base:35,bn:'RO ~35 ppm',d:{April:2},as:'April หยดหลังชง'}]},
  {who:'TANAT Lucid · 2 หยด/200 ml',cat:'guide',w:[{vol:200,base:0,d:{TANAT:2}}]},
+ {who:'คู่มือ APAX · Cupping มาตรฐาน',cat:'guide',info2:'ตารางทางการ g/L',src:'https://apaxlab.com/blogs/news/apax-lab-recipes',w:[{vol:1000,base:0,bn:'น้ำ demin',g:{Tonik:2.7,Jamm:1,Lylac:0.3}}]},
+ {who:'คู่มือ APAX · Washed',cat:'guide',info2:'ตารางทางการ g/L',src:'https://apaxlab.com/blogs/news/apax-lab-recipes',w:[{vol:1000,base:0,bn:'น้ำ demin',g:{Tonik:2.7,Jamm:0.3,Lylac:1}}]},
+ {who:'คู่มือ APAX · Natural',cat:'guide',info2:'ตารางทางการ g/L',src:'https://apaxlab.com/blogs/news/apax-lab-recipes',w:[{vol:1000,base:0,bn:'น้ำ demin',g:{Tonik:1,Jamm:2.7,Lylac:0.3}}]},
+ {who:'คู่มือ APAX · Honey',cat:'guide',info2:'ตารางทางการ g/L',src:'https://apaxlab.com/blogs/news/apax-lab-recipes',w:[{vol:1000,base:0,bn:'น้ำ demin',g:{Tonik:1,Jamm:0.3,Lylac:2.7}}]},
+ {who:'คู่มือ APAX · หมักหนัก',cat:'guide',info2:'ตารางทางการ g/L',src:'https://apaxlab.com/blogs/news/apax-lab-recipes',w:[{vol:1000,base:0,bn:'น้ำ demin',g:{Tonik:1,Jamm:2,Lylac:1}}]},
+ {who:'คู่มือ APAX · คั่วอ่อน',cat:'guide',info2:'ตารางทางการ g/L',src:'https://apaxlab.com/blogs/news/apax-lab-recipes',w:[{vol:1000,base:0,bn:'น้ำ demin',g:{Tonik:1,Jamm:3}}]},
+ {who:'คู่มือ APAX · คั่วเข้ม',cat:'guide',info2:'ตารางทางการ g/L',src:'https://apaxlab.com/blogs/news/apax-lab-recipes',w:[{vol:1000,base:0,bn:'น้ำ demin',g:{Tonik:3,Lylac:1}}]},
+ {who:'Assembly Coffee (ลอนดอน)',cat:'guide',info2:'สูตรประจำร้าน',src:'https://apaxlab.com/blogs/apax-in-action/apax-in-action-spotlight-on-assembly-coffee-london',w:[{vol:1000,base:0,bn:'น้ำกลั่น',g:{Tonik:0.6,Jamm:2,Lylac:1.4}}]},
+ {who:'Never Home Coffee (อินเดียแนโพลิส)',cat:'guide',info2:'สูตรประจำร้าน',src:'https://apaxlab.com/blogs/apax-in-action/apax-in-action-spotlight-on-never-home-coffee-indianapolis',w:[{vol:1000,base:0,g:{Tonik:1,Jamm:0.5},as:'⚠️ ต้นทางไม่บอกน้ำตั้งต้น'}]},
+ {who:'Fidelity Coffee (ซิดนีย์)',cat:'guide',info2:'ชงมือ/batch brew',src:'https://apaxlab.com/blogs/apax-in-action/apax-in-action-spotlight-on-fidelity-coffee-in-sydney',w:[{vol:250,base:50,bn:'น้ำประปาซิดนีย์ ~50 ppm',d:{Tonik:1,Lylac:2},as:'⚠️ ร้านหยดหลังชงลงกาแฟ ไม่ได้ผสมน้ำก่อนชง · ผูกกับน้ำประปาที่มีแร่อยู่แล้ว'}]},
+ {who:'Black Honey (บัลแกเรีย) · natural',cat:'guide',info2:'กาแฟ natural',src:'https://apaxlab.com/blogs/apax-in-action/black-honey-bansko-coffee-water-mineralisation',w:[{vol:200,base:0,bn:'น้ำ demin',d:{Tonik:3,Jamm:8,Lylac:1}}]},
+ {who:'Black Honey (บัลแกเรีย) · ตั้งต้น',cat:'guide',info2:'สูตรเริ่มต้นประจำร้าน',src:'https://apaxlab.com/blogs/apax-in-action/black-honey-bansko-coffee-water-mineralisation',w:[{vol:200,base:0,bn:'น้ำ demin',d:{Tonik:3,Jamm:1,Lylac:8}}]},
+ {who:'BETA Coffee',cat:'guide',info2:'สูตรใช้บ่อย',src:'https://apaxlab.com/blogs/apax-in-action/apax-in-action-how-beta-coffee-uses-apax-lab-to-fine-tune-every-cup',w:[{vol:200,base:0,d:{Jamm:2,Tonik:1},as:'⚠️ ต้นทางไม่บอกปริมาณน้ำ แอปตั้งไว้ 1 แก้ว 200 ml'}]},
+ {who:'Coffee Embassy (NZ) · Coffee Geek',cat:'guide',info2:'เป้า 85–95 ppm',src:'https://www.coffeeembassy.co.nz/products/apax-lab-mineral-concentrates-box-set',w:[{vol:1000,base:0,bn:'น้ำกลั่น <1 ppm',g:{Tonik:1.1,Jamm:1.1,Lylac:1.1},as:'ต้นทางเขียนน้ำเป็น “1000g” แอปถือเป็น 1 L'}]},
+ {who:'Coffee Embassy (NZ) · Low-Key',cat:'guide',info2:'ใช้น้ำประปา',src:'https://www.coffeeembassy.co.nz/products/apax-lab-mineral-concentrates-box-set',w:[{vol:1000,base:0,bn:'น้ำประปา Christchurch (GH 45 / KH 52)',d:{Tonik:10,Jamm:5},as:'⚠️ ผูกกับน้ำประปาเมืองนี้ ต้นทางไม่บอก TDS ของน้ำตั้งต้น'}]},
+ {who:'Coffee Coaching Club (สวิส)',cat:'guide',info2:'ผสมก่อนชง',src:'https://coffeecoachingclub.ch/en/pages/kaffeewasser-selbst-komponieren',w:[{vol:1000,base:0,g:{Tonik:2,Lylac:1},as:'⚠️ ต้นทางไม่บอกน้ำตั้งต้น (บทความพูดถึงใช้คู่กับไส้กรอง Brita)'}]},
  {who:'La Cabra · 3 หยด/100 ml',cat:'guide',w:[{vol:100,base:0,bn:'น้ำกลั่น',d:{'La Cabra':3},as:'ผู้ผลิตบอก 2–3 หยดได้ราว 30–50 ppm'}]}
 ];
 const CAT={ori:'ORIGAMI CUP',bc:'Brewers Cup',ap:'AeroPress',wbc:'World Brewers Cup',wac:'World AeroPress',cic:'Cezve/Ibrik',other:'ทีมแข่ง',guide:'คู่มือ/ผู้ผลิต'};
@@ -2496,11 +2540,11 @@ const R=[
   grind:'Mahlkönig X64 SD เบอร์ 10.5 (~600–800 µm · ไม่มีเครื่องนี้ในแอป)',src:'https://www.instagram.com/aero.press/',
   bean:'🇪🇹 Ethiopia · Sidamo/Arbegona · Kurupe · Heirloom · Natural Anaerobic · 2,250–2,280 masl · น้ำ 70 ppm',
   steps:[['0:00','เท 100 g (85°C) ให้ครบใน 15 วิ คน 3 ครั้ง บลูมถึง 0:45'],['0:45','เทอีก 20 g คน 3 ครั้ง'],['1:30','ยกออกจากตาชั่ง เริ่มกดช้าๆ'],['1:50','จบ ได้ ~90 g'],['หลังกด','เติมน้ำ 85°C จนรวม 155 g คนด้วยช้อน 15–20 วิให้เย็นแล้วเสิร์ฟ']]},
- {cat:'nat',pm:1,gr:'1Zpresso K-Ultra',t:'Australian AeroPress 2026 · อันดับ 1',who:'Julijan (ออสเตรเลีย, Brew Methods)',dev:'AeroPress · ตั้งปกติ · Flow Control Cap + กระดาษ Perme',
+ {cat:'nat',pm:1,gr:'1Zpresso K-Ultra',t:'Australian AeroPress 2026 · อันดับ 1',who:'Julijan Markovic (ออสเตรเลีย, Brew Methods)',dev:'AeroPress · ตั้งปกติ · Flow Control Cap + กระดาษ Perme',
   bean:'🇨🇴 Colombia · Chaporelas · Castillo · Natural · เลือกเมล็ดที่คั่วเข้มสุดในชุดที่ได้แข่ง',
   spec:[['กาแฟ','20 g'],['น้ำชง','130 g'],['อุณหภูมิ','88°C'],['บายพาส','95 g · 45°C']],
   grind:'1Zpresso K-Ultra 10.5 (หยาบมาก · ต้นทางไม่บอกหน่วย จึงไม่แปลงค่า)',src:'https://brewmethods.com.au/blogs/news/brew-methods-wins-2026-australian-aeropress-championship',
-  src2t:'น้ำกลั่น + Lotus Jamm 8 หยด + Lylac 4 หยด (ต้นทางไม่บอกปริมาตรน้ำ) · ต้นทางให้แค่ชื่อ Julijan · เวลาย่อยของขั้นเทมาจาก Pourist',
+  src2t:'น้ำกรอง ZeroWater + APAX Jamm 8 หยด + Lylac 4 หยด (ต้นทางไม่บอกปริมาตรน้ำ · ยืนยันจากหน้า Hall of Fame ของ APAX) · เวลาย่อยของขั้นเทมาจาก Pourist',
   steps:[['เตรียม','ใส่กระดาษ Perme ใน Flow Control Cap แล้วใส่กาแฟ 20 g'],['0:00','เทน้ำ 88°C 130 g ให้ครบใน 25 วิ'],['0:25','คนเบาๆ ด้วยมีดทาเนย 5 ครั้ง'],['1:20','คนเบาๆ อีก 5 ครั้ง'],['1:30','ใส่ลูกสูบ กดช้ามากราว 30 วิ หยุดเมื่อได้ยินเสียงฟู่'],['2:05','เติมน้ำ 45°C 95 g']]},
  {cat:'nat',gr:'Comandante C40 MK3',t:'Finnish AeroPress 2026 · อันดับ 1',who:'Joonas Markkanen (ฟินแลนด์)',dev:'AeroPress · กลับหัว · กระดาษ 1 แผ่น ล้างน้ำ',
   spec:[['กาแฟ','19 g'],['น้ำชง','115 g'],['อุณหภูมิ','85°C'],['น้ำเจือในโถ','70 g · 60°C']],
