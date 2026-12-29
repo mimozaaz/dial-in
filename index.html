@@ -1566,7 +1566,7 @@ const G=[
  {id:'phantox',b:'MAVO',n:'Phantox Pro',um:5.4,o:233,cpr:120,cpn:10,numDial:1,flag:'ผู้ผลิตบอก 16.7 µm/คลิก แต่นั่นคือระยะเฟืองขยับ · ยังไม่มีชาร์ตเทียบ C40 ค่านี้ (~233 + 5.4 µm/คลิก) ฟิตจากเบอร์ที่รีวิวใช้จริง: เอสเพรสโซคั่วอ่อน 1.0–1.5, ดริป 7–11.5 (เริ่ม 8.5), cold brew ถึง 18.5 (Coffee Chronicler, BrewCoffeeHome) ใช้ได้ดีช่วงดริป ช่วงอื่นเผื่อคลาดไว้ · หน้าปัด 0–11 ต่อรอบ (120 คลิก) รอบสองนับต่อเป็น 12–18.5 · อ่านเบอร์แบบ 8.5 = 85 คลิก'},
  {id:'exa',b:'Wacaco',n:'Exagrind',um:14.7,o:170,flag:'ร้านค้าบอก 33 µm/คลิก แต่ผงจริงเปลี่ยนน้อยกว่า · ค่านี้ปรับเทียบกับ C40 จากชาร์ตช่วงบดตามวิธีชงของ Honest Coffee Guide (ฟิตทุกวิธีชง) · คลิก 0 ยังไม่ละเอียดสุดจึงมีค่าตั้งต้น ~170 µm'},
  {id:'lag01',b:'Option-O',n:'Lagom 01 (เลขหน้าปัด)',um:75,o:180,flag:'Stepless ตัวเลขที่ได้คือเลขบนหน้าปัด เช่น 6.5 ไม่ใช่คลิก · ผู้ผลิตระบุทุกขีด 0.1 = 7.5 µm (1 เลข = 75 µm) โดย 0 = เฟืองชนกันพอดี · จุดเริ่ม +180 µm ปรับเทียบกับที่คนใช้จริง: เฟือง 98 mm ชง V60 อยู่ราว 6.2–7.5 (home-barista) แชมป์ไทย 2026 ใช้ 6.5 · WBrC 2026 ใช้ 7 · เฟืองแบนคนละทรงกับกรวยของ C40 ต้องชิมจูนต่อ'},
- {id:'lagp64',b:'Option-O',n:'Lagom P64 (เลขหน้าปัด 0–10)',um:100,o:245,flag:'Stepless ตัวเลขที่ได้คือเลขบนหน้าปัด ไม่ใช่คลิก · ประมาณจากช่วง 245–1245 µm บนหน้าปัด 0–10 (Honest Coffee Guide) ผู้ผลิตไม่ได้ประกาศ ต้องเทียบจุดศูนย์ของเครื่องตัวเองก่อน'},
+ {id:'lagp64',b:'Option-O',n:'Lagom P64 (เลขหน้าปัด 0–10)',um:101.4,o:290,flag:'Stepless ตัวเลขที่ได้คือเลขบนหน้าปัด ไม่ใช่คลิก · ปรับเทียบกับ C40 จากชาร์ต Honest Coffee Guide (V60 = 1.6–4.5) ผู้ผลิตไม่ได้ประกาศ ต้องเทียบจุดศูนย์ของเครื่องตัวเองก่อน'},
  {id:'lagmini-ob',b:'Option-O',n:'Lagom Mini · Obsidian (นับจุด)',um:7.4,flag:'Stepless ตัวเลขที่ได้คือจำนวนจุดนับจากศูนย์ · ประมาณจากช่วง 0–1400 µm ราว 190 จุด (Honest Coffee Guide) ผู้ผลิตไม่ได้ประกาศ'},
  {id:'x25',b:'Comandante',n:'X25 Trailmaster',um:30,flag:'Honest Coffee Guide ให้ช่วงบดของ X25 เท่ากับ C40 MK4 ทุกวิธีชง แอปจึงคิดแบบเดียวกัน · ถ้าเปลี่ยนเป็นฟัน Tigershark ผงจะไม่เท่า C40'},
  {id:'x25rc',b:'Comandante',n:'X25 Trailmaster + Red Clix',um:15,flag:'คิดแบบ C40 + Red Clix (1 คลิก Red Clix = ครึ่งคลิกมาตรฐาน)'},
@@ -1578,6 +1578,21 @@ const G=[
  {id:'forte',b:'Baratza',n:'Forté BG (นับสเต็ป)',um:3.57,o:279,flag:'ใส่เป็นสเต็ป: (เลขใหญ่ − 1) × 26 + ตัวอักษร (A=0, B=1 … Z=25) เช่น 5G = 4×26+6 = 110 · ปรับเทียบกับ C40 จากชาร์ต Honest Coffee Guide (V60 = 2W–6C) · Forté AP ใช้เฟืองเอสเพรสโซ ค่านี้ใช้ไม่ได้'},
  {id:'r3',b:'MHW-3BOMBER',n:'Blade R3',um:5.77,o:208,cpr:60,cpn:5,flag:'นับคลิกจาก 0: 1 รอบ = 12 เลข × 5 ขีด = 60 คลิก (เช่น 1+6.4 = 60+34 = 94) · ปรับเทียบกับ C40 จากชาร์ต Honest Coffee Guide (V60 = 8.2 – 1+6.4)'},
  {id:'m1',b:'MHW-3BOMBER',n:'Race M1',um:26.2,o:-223,flag:'ยังไม่มีชาร์ต Honest Coffee Guide · ฟิตจากไกด์ผู้ผลิต (เอสเพรสโซ 19–22, ดริป 35–40, French press 40–45 คลิก) ใช้เป็นจุดเริ่มเท่านั้น'},
+ {id:'ode2',b:'Fellow',n:'Ode Gen 2 (นับสเต็ป)',um:30,o:226,df:c=>{const k=Math.max(3,Math.round(c));return `${Math.floor(k/3)}.${k%3}  (เลข.ขีด)`},flag:'ใส่เป็นสเต็ป: เลข × 3 + ขีด เช่น 4.1 = 4×3+1 = 13 (หน้าปัด 1–11 มี 2 ขีดคั่นระหว่างเลข) · ปรับเทียบกับ C40 จากชาร์ต Honest Coffee Guide (V60 = 2.2–5.2) · บดเอสเพรสโซไม่ได้'},
+ {id:'opus',b:'Fellow',n:'Opus (เลขหน้าปัด)',um:94.73,o:179,st:0.25,flag:'ใส่เลขบนหน้าปัดนอก 1–11 ขยับทีละ 0.25 · ปรับเทียบกับ C40 จากชาร์ต Honest Coffee Guide (V60 = 3–6) · คิดตอนวงปรับด้านในอยู่ที่ค่าโรงงาน'},
+ {id:'niche',b:'Niche',n:'Zero (เลขหน้าปัด)',um:12.57,o:40,flag:'ใส่เลขบนหน้าปัด เช่น 45 · ปรับเทียบกับ C40 จากชาร์ต Honest Coffee Guide (V60 = 33–56) · เลขเกิน 50 คือหมุนเลยขีดสุดท้าย นับระยะต่อเอง · ต้องคาลิเบรตจุดศูนย์ก่อน'},
+ {id:'df64',b:'Turin',n:'DF64 Gen 2 (เลขหน้าปัด)',um:9.8,o:226,flag:'ใส่เลขบนหน้าปัด 0–90 · ปรับเทียบกับ C40 จากชาร์ต Honest Coffee Guide (V60 = 23–53) · เปลี่ยนเฟืองแล้วค่านี้ใช้ไม่ได้ ต้องเทียบจุดศูนย์ของเครื่องตัวเองก่อน'},
+ {id:'encore',b:'Baratza',n:'Encore',um:24.61,o:291,flag:'เลขบนหน้าปัด 0–40 = จำนวนคลิก · ปรับเทียบกับ C40 จากชาร์ต Honest Coffee Guide (V60 = 7–18) · ไม่ใช่รุ่น Encore ESP'},
+ {id:'virtuoso',b:'Baratza',n:'Virtuoso+',um:25.54,o:240,flag:'เลขบนหน้าปัด 0–40 = จำนวนคลิก · ปรับเทียบกับ C40 จากชาร์ต Honest Coffee Guide (V60 = 8–20)'},
+ {id:'sette30',b:'Baratza',n:'Sette 30',um:24.68,o:244,flag:'เลขบนหน้าปัด 1–31 = จำนวนคลิก · ปรับเทียบกับ C40 จากชาร์ต Honest Coffee Guide (V60 = 9–20) · หยาบสุดยังไม่ถึงช่วง cold brew'},
+ {id:'specialita',b:'Eureka',n:'Mignon Specialità (เลขหน้าปัด)',um:50.91,o:238,df:c=>{const k=Math.round(c*2)/2,r=Math.floor(k/6);return `${r?r+'+':''}${k-r*6}  (รอบ+เลข)`},flag:'ใส่เลขรวม: รอบ × 6 + เลข เช่น 1+1.5 = 7.5 · ปรับเทียบกับ C40 จากชาร์ต Honest Coffee Guide (V60 = 4.5 ถึง 1+4) · ชาร์ตไม่ได้บอกว่า 1 รอบมีกี่เลข แอปถอดจากช่วงบดได้ 6'},
+ {id:'sgp',b:'Breville / Sage',n:'Smart Grinder Pro',um:10.77,o:230,flag:'เลขบนจอ 1–60 = จำนวนคลิก · ปรับเทียบกับ C40 จากชาร์ต Honest Coffee Guide (V60 = 21–48) · คิดตอนเฟืองบนอยู่ค่าโรงงาน · หยาบสุดยังไม่ถึงช่วง cold brew'},
+ {id:'svart',b:'Wilfa',n:'Svart',um:50.13,o:285,flag:'นับจุดบนหน้าปัด 1–18 จากละเอียดไปหยาบ (1 จุด = 1 คลิกในแอป) · ปรับเทียบกับ C40 จากชาร์ต Honest Coffee Guide (V60 = 3–9)'},
+ {id:'m47',b:'Kinu',n:'M47 Classic (เลขหน้าปัด)',um:167.7,o:40,flag:'ใส่เป็นรอบจากศูนย์ เช่น 3.4 = 3 รอบกับ 4 เลข · ปรับเทียบกับ C40 จากชาร์ต Honest Coffee Guide (V60 = 2.5–4.2)'},
+ {id:'porlex2',b:'Porlex',n:'Mini II',um:62.54,o:1,flag:'ปรับเทียบกับ C40 จากชาร์ต Honest Coffee Guide (V60 = 7–12 คลิก) · คลิกห่าง ค่าอาจคลาดได้ราว 1 คลิก'},
+ {id:'skerton',b:'Hario',n:'Skerton Pro',um:146.2,o:218,flag:'ปรับเทียบกับ C40 จากชาร์ต Honest Coffee Guide (V60 = 2–3 คลิก) · คลิกห่างมาก แปลงได้แค่คร่าวๆ'},
+ {id:'minimill',b:'Hario',n:'Mini Mill Plus',um:65.66,o:171,flag:'ปรับเทียบกับ C40 จากชาร์ต Honest Coffee Guide (V60 = 5–8 คลิก) · คลิกห่าง ค่าอาจคลาดได้ราว 1 คลิก'},
+ {id:'sc064',b:'Timemore',n:'Sculptor 064 (เลขหน้าปัด)',um:58.18,o:404,flag:'ใส่เลขบนหน้าปัด เช่น 3.5 · ปรับเทียบกับ C40 จากชาร์ต Honest Coffee Guide (V60 = 1–5.5) · ละเอียดสุดได้แค่ปลายช่วงเอสเพรสโซ'},
  {id:'custom',b:'',n:'กำหนดเอง (ใส่ µm/คลิกเอง)',um:null}
 ];
 const byId=Object.fromEntries(G.map(g=>[g.id,g]));
@@ -1600,6 +1615,7 @@ if(!byId[gFrom.value])gFrom.value='c40'; if(!byId[gTo.value])gTo.value='k6';
 function umOf(sel,inp){const g=byId[sel.value];return g.id==='custom'?Math.max(0.1,+$(inp).value||0):g.um}
 const offOf=sel=>byId[sel.value].o||0;
 function dial(g,clicks){
+  if(g&&g.df)return g.df(clicks);
   if(!g||!g.cpr)return null;
   const c=Math.round(clicks);const rot=Math.floor(c/g.cpr);const rem=c-rot*g.cpr;
   if(g.numDial){const num=Math.floor(c/g.cpn),cl=c-num*g.cpn;return `${num}.${cl}  (เลข.คลิก)`}
@@ -1640,14 +1656,14 @@ function calcGrind(){
   $('#r-dial').textContent=dial(tg,clicks)||'นับคลิกจากจุดเฟืองชิด';
   $('#r-um').textContent=fmt(um,0)+' µm';
   const lo=Math.floor(clicks),hi=Math.ceil(clicks);
-  $('#r-near').textContent=tD?`หมุนไปที่ ${fmt(clicks,1)} (stepless ปรับละเอียดได้ทีละ 0.1)`:lo===hi?`${lo} คลิก พอดี`:`${lo} (ละเอียดขึ้น) หรือ ${hi} (หยาบขึ้น)`;
+  $('#r-near').textContent=tD&&tg.df?`หมุนไปที่ ${dial(tg,clicks).split('  ')[0]}`:tD&&tg.st?`หมุนไปที่ ${fmt(Math.round(clicks/tg.st)*tg.st,2)} (ขยับทีละ ${tg.st})`:tD?`หมุนไปที่ ${fmt(clicks,1)} (stepless ปรับละเอียดได้ทีละ 0.1)`:lo===hi?`${lo} คลิก พอดี`:`${lo} (ละเอียดขึ้น) หรือ ${hi} (หยาบขึ้น)`;
   const ms=methodsFor(um);$('#r-range').textContent=ms.length?ms.join(', '):'นอกช่วงที่ใช้ทั่วไป';
   const flags=[byId[gFrom.value],tg].filter(g=>g.flag).map(g=>`<b>${g.b} ${g.n}:</b> ${g.flag}`);
   if(tg.lo&&clicks<tg.lo)flags.unshift(`<b style="color:var(--bad)">⚠ ${tg.n} ${dial(tg,clicks).split('  ')[0]||fmt(clicks,1)+' คลิก'}:</b> ${tg.loMsg}`);
   const f=$('#r-flag');f.hidden=!flags.length;f.innerHTML=flags.join('<br>');
   drawScale(um);
   $('#g-all').innerHTML=G.filter(g=>g.id!=='custom').map(g=>{const c=Math.max(0,(um-(g.o||0))/g.um);
-    return `<tr class="${g.id===gTo.value?'hit':''}"><td>${label(g)}</td><td class="n">${g.o?'~'+g.um+'*':g.um}</td><td class="n">${fmt(c,1)}</td><td class="readout" style="font-size:13px;color:var(--muted)">${g.cpr?dial(g,c).split('  ')[0]:'—'}</td></tr>`}).join('');
+    return `<tr class="${g.id===gTo.value?'hit':''}"><td>${label(g)}</td><td class="n">${g.o?'~'+g.um+'*':g.um}</td><td class="n">${fmt(c,1)}</td><td class="readout" style="font-size:13px;color:var(--muted)">${(dial(g,c)||'—').split('  ')[0]}</td></tr>`}).join('');
   store.set('from',gFrom.value);store.set('to',gTo.value);
 }
 $('#g-methods').innerHTML=M.map(m=>`<tr><td>${m.k}</td><td class="n">${m.a}–${m.z}</td><td class="n">${m.a/30}–${m.z/30}</td></tr>`).join('');

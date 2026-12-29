@@ -1,4 +1,4 @@
-# Dial-In Bench — มีอะไรบ้าง (dib-v122 · 21 ธ.ค. 2026)
+# Dial-In Bench — มีอะไรบ้าง (dib-v123 · 29 ธ.ค. 2026)
 
 แอปช่วยซ้อมชงกาแฟแข่ง ใช้บน iPhone เป็น PWA ผ่าน GitHub Pages
 มี 5 แท็บล่าง: **บด · น้ำ · สูตร · เครื่องมือ · สมุด**
@@ -6,13 +6,14 @@
 ---
 
 ## 1. บด (Grind)
-- **แปลงค่าบด** ข้ามเครื่องด้วย µm ต่อคลิก รองรับ **37 เครื่อง** ทุกเครื่องเทียบบนสเกลเดียวกับ C40 (ปรับจากชาร์ต Honest Coffee Guide ไม่ใช้สเปกระยะเฟืองของผู้ผลิตตรงๆ)
+- **แปลงค่าบด** ข้ามเครื่องด้วย µm ต่อคลิก รองรับ **53 เครื่อง** ทุกเครื่องเทียบบนสเกลเดียวกับ C40 (ปรับจากชาร์ต Honest Coffee Guide ไม่ใช้สเปกระยะเฟืองของผู้ผลิตตรงๆ)
   - Comandante: C40 MK4, C40 + Red Clix, C40 Lab Series (Nitro Blade / Tigershark / Hammerhead), C60 Baracuda (คลิกมาตรฐาน / Gold Clix)
   - 1Zpresso: K-Ultra, K-Max / K-Plus / K-Pro, ZP6 Special, J-Ultra, J-Max, JX-Pro / JX-Pro S, X-Pro / X-Pro S, Q2 / J / JE
   - Timemore: Chestnut S3, C3 ESP / ESP Pro, C2, C3 / C3S, Chestnut X Lite
   - KINGrinder: K6 / K4, K2, P2
   - Option-O Lagom: 01, P64, Mini
   - ใหม่ v98: Comandante X25 Trailmaster (+ Red Clix), Timemore S5 Pro, C5 Pro, Sculptor 078, Millab M01, Mahlkönig EK43 (0–16), Baratza Forté BG, MHW-3BOMBER Blade R3, Race M1
+  - ใหม่ v123: Fellow Ode Gen 2, Opus · Niche Zero · Turin DF64 Gen 2 · Baratza Encore, Virtuoso+, Sette 30 · Eureka Mignon Specialità · Breville Smart Grinder Pro · Wilfa Svart · Kinu M47 Classic · Porlex Mini II · Hario Skerton Pro, Mini Mill Plus · Timemore Sculptor 064
   - Exagrind และแบบ "กำหนดเอง" (ใส่ µm/คลิกเอง)
 - **ZP6 Special:** อ่านเบอร์แบบหน้าปัดจริง (เช่น 5.8 = เลข 5 + 8 คลิก) และเตือนเมื่อค่าที่แปลงได้ต่ำกว่า 2.0 เพราะช่วงนั้นเฟืองเสียดกัน ทำเอสเพรสโซไม่ได้
 - **ทุกเครื่อง:** ตารางเทียบค่าบดของทุกเครื่องในที่เดียว
@@ -77,6 +78,7 @@
 ---
 
 ## อัปเดต
+- **v123** เพิ่มเครื่องบด 15 รุ่นในตัวแปลงค่าบด (ค่าจากชาร์ต Honest Coffee Guide รายรุ่น) · แก้ Lagom P64 ที่เคยแปลงหยาบไปราวครึ่งเลข (C40 21 คลิก: 3.9 → 3.4) เพราะใช้สเกลดิบของชาร์ตโดยไม่ได้ปรับเข้าสเกล C40
 - **v122** สูตรน้ำ APAX เพิ่ม 25 สูตร: แชมป์ 9 คน (Javiera NZ AeroPress 2025, Sara Solanas, Tom Tran, Mikołaj Pociecha, Lisa Zancanella, Suki Ma, Raul Rodas, Emiliano Hellmund 2024 และอัปเดต Julijan Markovic เป็นหน้าทางการ), ตารางทางการแยกตามโพรเซส/ระดับคั่ว 7 สูตร, สูตรร้านกาแฟ 9 สูตร (Assembly, Never Home, Fidelity, Black Honey ×2, BETA, Coffee Embassy ×2, Coffee Coaching Club) · Lotus เพิ่ม preset Golden Fleece 4 ตัว · แก้สูตรชง Julijan ที่เขียนผิดว่า Lotus เป็น APAX + น้ำกรอง ZeroWater
 - **v121** Lotus ปรับอัตราส่วนแบบ APAX: ล็อกสัดส่วน + ปุ่มปริมาณน้ำด่วน (300/450/500/900 ml, 1/2 L, 1 แกลลอน, 5 L) เปลี่ยนน้ำแล้วหยดปรับตาม · โชว์สัดส่วนแร่และหยดต่อ 1 L แบบไม่ปัด · เตือนเมื่อปัดหยดแล้วสัดส่วนเพี้ยนและบอกปริมาณน้ำขั้นต่ำที่ควรทำ · เลือกสูตรแล้วคงปริมาณน้ำเดิม
 - **v120** Lotus เลือกหัวหลอดได้ (หัวกลมในชุดมาตรฐาน = ค่าเริ่มต้น · หัวตรง Precision) ใช้ตัวคูณ 0.56 ตามเครื่องคำนวณของ Lotus · ทั้งหน้าตรวจน้ำและหน้าเดินทางคิดหยดตามหัวที่เลือก (จำไว้ใน dib-lotustip) · สูตรตั้งต้นเก็บเป็น ppm แล้วแปลงเป็นหยดตามหัวของผู้ใช้ · เพิ่มสูตรทางการ Bright & Juicy, Rao's (อัปเดต), Ultra Light, The God Shot · สูตรโรงคั่ว SEY House 2025, Golden Fleece True North, Delicate, Five Petal, Subtext, Square Mile ×2, Fiftybeans, Nomad, Vibrant · สูตรแข่ง/คอมมูนิตี้ที่ไม่รู้หัวติดป้าย ⚠️ และใส่หยดตามต้นทาง · เตือนเมื่อปัดหยดใน 1 L แล้วห่างเป้า
